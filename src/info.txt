@@ -1,0 +1,65 @@
+How to Play
+Every white square takes a letter. Each numbered clue, across or down, is for the word that begins at its number.
+The word with the thick frame is the one you are filling in, and the thick square takes the next letter. Its clue is at the top.
+Tap a square to choose its word, at the first empty square. Then tap any square of it to go there, or the thick square for the word that crosses it.
+The arrows beside the clue go to the next word, or back. Tap the clue itself for the list of clues.
+
+Choosing a Puzzle
+Tap New, then a size, then Easy, Medium or Hard. Then tap Start Puzzle! and the Newton makes you a new one.
+If you have begun one of that size and level, tap Continue to go on with it.
+Easy has common words and plain clues. Hard has tricky clues. Medium has some of each.
+One puzzle of each size and level is kept, so you can have several unfinished.
+Tick Show some starting letters to have about one letter in six filled in for you.
+
+Putting In Letters
+Write a capital letter in a square. You can write in several squares, one letter in each.
+Write another letter over one to change it. To remove it, scrub it out: back and forth, three times or more.
+Tap Keyboard for a small keyboard on the screen. Its arrow goes to the next word, and its last key rubs out. Tap its X to put it away.
+A large grid may show only some of its rows. The Newton's scroll arrows move it.
+
+The Buttons
+i: this information, About and My Stats.
+New: choose a size and level, and start a puzzle.
+Clues: all the clues, with a tick by the words filled in. Tap one to go to it.
+Check: check or reveal letters, start again, or make a new puzzle.
+Keyboard: show it or put it away. On a narrow screen the button is a picture of a keyboard.
+Easy Touch: large keys and buttons, for hands that shake or are stiff.
+Envelope: save this puzzle to the Notepad.
+Two bars: pause. They are at the top right.
+X: close Bit Crossword. Your puzzle is saved.
+
+Check and Reveal
+Tap Check for help with a letter, a word or the whole puzzle.
+Check puts a line through letters that are wrong.
+Reveal fills in the answer. Those squares get a black corner and can't be changed.
+Clear puzzle empties the squares so you can start again.
+New puzzle makes another in place of this one.
+
+Pausing
+Tap the two bars at the top right. The clock stops and the puzzle is hidden until you tap Continue.
+The clock also stops by itself while another application is in front, while the Newton is off, and when you close Bit Crossword.
+If you touch nothing for five minutes the puzzle is paused, and those minutes are not counted.
+
+Your Stats
+When you finish, a slip shows your time and what you have solved. My Stats shows it all, by size and level.
+A puzzle counts once. If you reveal the whole puzzle, or more letters than you fill in, it counts as revealed, not solved.
+Best times are only for puzzles solved with no letters revealed.
+
+Save to Notepad
+Tap the envelope beside the X, then Save to Notepad. This makes a note with a picture of the grid as it is now, and all the clues.
+The envelope is there while the grid or the clues are showing.
+The note is a copy. Go on solving in Bit Crossword.
+
+Easy Touch
+Easy Touch is for hands that shake or are stiff. Tap Easy Touch at the bottom, then On.
+To change or stop it later, tap i, then Easy Touch.
+The keys and buttons are large. The one under the pen turns black, and works when you lift the pen, so you can slide to the right one first.
+A second tap within half a second is ignored.
+Undo takes back the last letter, and the ones before it.
+Grid shows the grid without the keys, and Keys brings them back.
+You can change each part, or ask for eight very large letters with the right one always among them.
+
+Saved Puzzles
+Your puzzles are saved as you go, and are here when you come back.
+They stay on the Newton when you delete Bit Crossword, so you can put in a new version and go on.
+To remove them, tap New, then Delete All Puzzles. Your stats stay.

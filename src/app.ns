@@ -1,0 +1,2229 @@
+// Bit Crossword (docs/in-depth.md).
+// Compiled by build.py: newton/script.py says how a source file is written.
+// It uses what NewtonOS 2.0 has, so the same package runs on a MessagePad, an
+// eMate, in Einstein and in newton-re.
+
+part := {app: '|BitCrossword:cmrichmond|, text: "Bit Crossword",
+  icon: {bounds: {left: 0, top: 0, right: 32, bottom: 32},
+         bits: bitmap('bits, "icon-bits.png"),
+         mask: bitmap('bits, "icon-mask.png")},
+  theForm: bcBase,
+  // the package deleted in the Extras Drawer.  The puzzles stay: a new version goes
+  // in only once the old one is deleted, and finds them (DeleteAll is for the rest)
+  DeletionScript: func() UnRegUnionSoup("BitCrossword:cmrichmond", '|BitCrossword:cmrichmond|)};
+
+// A puzzle, as it is kept in the soup and as `game`:
+//   {kind: 'game, size, level (1 easy, 2 medium, 3 hard), made, solved,
+//    sol: the answer, a letter a square, row after row, "." a black one,
+//    fill: the same, as filled in so far, " " an empty square,
+//    mark: the same, "x" checked and wrong, "r" revealed, "q" a starting letter,
+//    solved: true, or 'shown if most of it was revealed; counted: in the statistics,
+//    time: ticks spent on it; helped: letters revealed (puzzles from before the first release may have none of the three)}
+// The statistics are in the settings' entry, as `stats` (Finished).
+// `lay` is what FindWords finds in it: the words, each {cells, no, down}, across ones
+// first, and for each square its number and which word goes across and down.
+bcBase := {_proto: @protoApp, appSymbol: '|BitCrossword:cmrichmond|, title: "Bit Crossword",
+  declareSelf: 'base,
+  // the system's own: closes the application and opens it at the new size
+  ReorientToScreen: @defRotateFunc,
+  viewBounds: {left: 0, top: 0, right: 240, bottom: 320},
+  viewChildren: [|Array|: bcTitle, bcStatus],
+  stepAllocateContext: [|Array|: 'titleView, bcTitle, 'clueView, bcClue, 'gridView, bcGrid, 'footView, bcFoot, 'keysView, bcKeys,
+    'listView, bcList, 'pageView, bcPage, 'statsView, bcStats, 'pausedView, bcPaused, 'infoView, bcInfo, 'touchView, bcTouch,
+    'headView, bcHead, 'padView, bcPad, 'barView, bcBar, 'menuView, bcMenu, 'pauser, bcPauser, 'slipView, bcSlip, 'statusBar, bcStatus],
+  stepChildren: [|Array|: bcClue, bcGrid, bcFoot, bcKeys, bcList, bcPage, bcStats, bcPaused, bcInfo, bcTouch, bcHead, bcPad, bcBar, bcMenu, bcSlip, bcPauser],
+  headView: nil, padView: nil, barView: nil, menuView: nil, touchView: nil, titleView: nil, clueView: nil, gridView: nil, footView: nil, keysView: nil, listView: nil, pageView: nil, statsView: nil, slipView: nil, pausedView: nil, infoView: nil, pauser: nil, statusBar: nil,
+
+  // what build.py packs
+  words: binary('words, "words.bin"), clues: binary('clues, "clues.bin"), clueIndex: binary('index, "index.bin"),
+  pairs: binary('pairs, "pairs.bin"), grids: binary('grids, "grids.bin"),
+  kVersion: bcVersion, kInfo: bcInfoAt, kPages: bcInfoPages, kCount: bcCount, kCommon: bcCommon, kGrids: bcGrids,
+  kLevels: [|Array|: "Easy", "Medium", "Hard"],
+  kBits: [128, 64, 32, 16, 8, 4, 2, 1],
+  kSoup: "BitCrossword:cmrichmond",
+  bold9: {family: 'espy, face: 1, size: 9}, plain9: {family: 'espy, face: 0, size: 9},
+  bold10: {family: 'espy, face: 1, size: 10}, plain10: {family: 'espy, face: 0, size: 10},
+  bold12: {family: 'espy, face: 1, size: 12}, plain12: {family: 'espy, face: 0, size: 12},
+  plain14: {family: 'espy, face: 0, size: 14}, plain18: {family: 'espy, face: 0, size: 18},
+  bold14: {family: 'espy, face: 1, size: 14}, bold18: {family: 'espy, face: 1, size: 18},
+
+  letterDict: nil, soup: nil, settings: nil, game: nil, lay: nil, n: 0, cur: nil, word: nil, unsaved: nil, shown: nil, gen: nil, slip: nil,
+  // the clock (Tick): when it last ticked and the screen was last touched, the time then; what Done goes back to
+  tock: nil, touched: nil, atTouch: 0, back: nil,
+  // Easy Touch (settings.touch): whether it is on; the whole grid shown, not the keys; only the
+  // word shown, for want of room; the menu that is up; the letter under the pen; the letters
+  // put in, for Undo; when the pen was last lifted
+  easy: nil, whole: nil, strip: nil, menu: nil, trying: nil, undos: nil, tapped: nil,
+  // how much the buttons at the foot take, and how tall a button on a page is
+  low: 22, kTall: 18,
+  headBox: {left: 0, top: 0, right: 10, bottom: 10}, padBox: {left: 0, top: 0, right: 10, bottom: 10},
+  barBox: {left: 0, top: 0, right: 10, bottom: 10}, menuBox: {left: 0, top: 0, right: 10, bottom: 10},
+  // the places of things, by Arrange
+  wide: 0, high: 0, cell: 0, left: 0, top: 0, firstRow: 0, rows: 0, clueBox: nil, gridBox: nil, footBox: nil, keysBox: nil,
+
+  viewSetupFormScript: func()
+    begin
+      local p := GetAppParams();
+      self.viewBounds := RelBounds(p.appAreaLeft, p.appAreaTop, p.appAreaWidth, p.appAreaHeight);
+      wide := p.appAreaWidth;
+      high := p.appAreaHeight;
+      soup := RegUnionSoup(appSymbol, {name: kSoup, userName: "Bit Crossword", ownerApp: appSymbol, ownerAppName: "Bit Crossword",
+                userDescr: "Crosswords being solved", indexes: []});
+      settings := soup:Query({validTest: func(e) e.kind = 'settings}):Entry();
+      if not settings then
+        begin
+          // (a store that is full or locked: played with all the same, not kept)
+          settings := {kind: 'settings, size: 9, level: 1, keys: nil, starters: nil};
+          try settings := soup:AddToDefaultStoreXmit(settings, appSymbol) onexception |evt.ex| do nil;
+        end;
+      easy := settings.touch and settings.touch.on;
+      tapped := nil;
+      SetRandomSeed(Ticks() + TimeInSeconds());
+      // the pen reads letters: with the Newton's own dictionary, which has "I" and
+      // "a" and no other word of one letter, an L is an I and a C an a
+      letterDict := NewDictionary('custom);
+      for c := 65 to 90 do AddWordToDictionary(letterDict, "" & Chr(c));
+      gen := nil;
+      unsaved := nil;
+      game := nil;
+      :Load(:Saved(settings.size, settings.level));
+      :Arrange();
+    end,
+  viewSetupDoneScript: func()
+    begin
+      if easy then :Place();
+      :ShowPart(if game then 'grid else 'page);
+    end,
+  viewQuitScript: func()
+    begin
+      gen := nil;
+      :Tick(nil);
+      :Save();
+      game := nil;
+      lay := nil;
+      if letterDict then DisposeDictionary(letterDict);
+      letterDict := nil;
+    end,
+  viewScrollDownScript: func() :Scroll(1),
+  viewScrollUpScript: func() :Scroll(-1),
+  // the scroll arrows: the list, or the grid when it does not all fit, or else the words
+  Scroll: func(way)
+    if shown = 'info then infoView:Turn(way)
+    else if shown = 'touch then touchView:Turn(way)
+    else if shown = 'stats then statsView:Turn(way)
+    else if shown = 'list then listView:Turn(way)
+    else if shown = 'grid then
+      begin
+        if rows >= n then return :NextWord(way);
+        firstRow := Max(0, Min(firstRow + way * (rows - 2), n - rows));
+        gridView:Dirty();
+      end,
+
+  // ---- the puzzles kept: one of each size and level ----
+
+  Saved: func(size, level)
+    soup:Query({validTest: func(e) e.kind = 'game and e.size = size and e.level = level}):Entry(),
+
+  // e written to its soup; a store that is full or locked is told of, once
+  Keep: func(e)
+    try EntryChangeXmit(e, appSymbol)
+    onexception |evt.ex| do
+      if not told then
+        begin
+          told := true;
+          :Tell("The puzzle could not be saved. Is the Newton\u2019s memory full, or its card locked?");
+        end,
+  told: nil,
+  Save: func()
+    if unsaved and game then
+      begin
+        unsaved := nil;
+        :Keep(game);
+      end,
+  // soon: when nothing has been written for two seconds
+  SaveSoon: func()
+    begin
+      unsaved := true;
+      gridView:SetupIdle(2000);
+    end,
+  Tell: func(what) GetRoot():Notify(kNotifyAlert, "Bit Crossword", what),
+
+  // how much of a puzzle is filled in, for the list
+  Progress: func(e)
+    begin
+      if not e then return "New";
+      if e.solved then return if e.solved = 'shown then "Revealed" else "Solved";
+      local full := 0, all := 0, s := e.fill;
+      for i := 0 to StrLen(s) - 1 do
+        begin
+          local c := Ord(s[i]);
+          if c <> 46 then all := all + 1;
+          if c > 46 then full := full + 1;
+        end;
+      NumberStr(full * 100 div all) & "%";
+    end,
+
+  // e as the puzzle to solve (nil: none)
+  Load: func(e)
+    begin
+      game := e;
+      word := nil;
+      cur := nil;
+      lay := nil;
+      tock := nil;
+      whole := nil;
+      undos := [];
+      if e then
+        begin
+          n := e.size;
+          lay := :FindWords(e.sol, n);
+          word := 0;
+          cur := lay.words[0].cells[0];
+          firstRow := 0;
+        end;
+    end,
+
+  // every puzzle deleted; the settings stay
+  DeleteAll: func()
+    begin
+      if not letterDict then return nil;      // (closed since)
+      unsaved := nil;
+      :Load(nil);
+      try
+        foreach e in MapCursor(soup:Query({validTest: func(e) e.kind = 'game}), func(e) e) do EntryRemoveFromSoupXmit(e, appSymbol)
+      onexception |evt.ex| do :Tell("Some puzzles could not be deleted. Is a storage card locked?");
+      :ShowPart('page);
+    end,
+
+  FindWords: func(s, n)
+    begin
+      local a := [], d := [], no := 0, last := n - 1;
+      local nums := Array(n * n, nil), across := Array(n * n, nil), down := Array(n * n, nil);
+      for y := 0 to last do for x := 0 to last do
+        begin
+          local i := y * n + x;
+          if Ord(s[i]) <> 46 then
+            begin
+              local isA := x < last and (x = 0 or Ord(s[i - 1]) = 46) and Ord(s[i + 1]) <> 46;
+              local isD := y < last and (y = 0 or Ord(s[i - n]) = 46) and Ord(s[i + n]) <> 46;
+              if isA or isD then nums[i] := no := no + 1;
+              if isA then
+                begin
+                  local c := [], k := i, end_ := y * n + last;
+                  while k <= end_ and Ord(s[k]) <> 46 do
+                    begin
+                      AddArraySlot(c, k);
+                      across[k] := Length(a);
+                      k := k + 1;
+                    end;
+                  AddArraySlot(a, {cells: c, no: no, down: nil, at: nil});
+                end;
+              if isD then
+                begin
+                  local c := [], k := i;
+                  while k < n * n and Ord(s[k]) <> 46 do
+                    begin
+                      AddArraySlot(c, k);
+                      down[k] := Length(d);
+                      k := k + n;
+                    end;
+                  AddArraySlot(d, {cells: c, no: no, down: true, at: nil});
+                end;
+            end;
+        end;
+      local first := Length(a);
+      for i := 0 to n * n - 1 do if down[i] then down[i] := down[i] + first;
+      foreach w in d do AddArraySlot(a, w);
+      {words: a, nums: nums, across: across, down: down, first: first};
+    end,
+
+  // ---- the words and their clues ----
+
+  // the number of the first word of a length, and where its letters are
+  FirstOf: func(len)
+    begin
+      local first := 0, at := 0;
+      for i := 3 to len - 1 do
+        begin
+          first := first + kCount[i];
+          at := at + kCount[i] * i;
+        end;
+      {first: first, at: at};
+    end,
+
+  // a word's own clue at this level: Medium has some of each
+  ClueOf: func(w)
+    begin
+      local i := :Number(w);
+      if i then :Clue(i, game.level = 3 or (game.level = 2 and BAND(w, 1) = 1)) else "?";     // (one an older list had)
+    end,
+  // which of all the words it is; found once
+  Number: func(w)
+    begin
+      local v := lay.words[w], c := v.cells, len := Length(c);
+      if v.at then return v.at;
+      local f := :FirstOf(len), s := game.sol, a := Ord(s[c[0]]);
+      for k := 0 to kCount[len] - 1 do
+        begin
+          local at := f.at + k * len;
+          if ExtractByte(words, at) = a then
+            begin
+              local same := 1;
+              while same < len and ExtractByte(words, at + same) = Ord(s[c[same]]) do same := same + 1;
+              if same = len then return v.at := f.first + k;
+            end;
+        end;
+      nil;
+    end,
+
+  // word i's clue: from the index's place on, two a word, each ended by a zero
+  Clue: func(i, hard)
+    begin
+      local at := BAND(ExtractWord(clueIndex, i div 8 * 2), 0xFFFF);
+      :Packed(at, BAND(i, 7) * 2 + (if hard then 1 else 0));
+    end,
+  // the text that begins skip zeros on from a place in the clues
+  Packed: func(at, skip)
+    begin
+      while skip > 0 do
+        begin
+          if ExtractByte(clues, at) = 0 then skip := skip - 1;
+          at := at + 1;
+        end;
+      local out := "", c := ExtractByte(clues, at);
+      while c <> 0 do
+        begin
+          out := out & :Unpack(c);
+          at := at + 1;
+          c := ExtractByte(clues, at);
+        end;
+      out;
+    end,
+  // a byte: itself, or the two of the pair it stands for
+  Unpack: func(c)
+    begin
+      if c >= 32 and c < 128 then return "" & Chr(c);
+      local i := if c < 32 then 2 * (c - 1) else 2 * (c - 97);
+      :Unpack(ExtractByte(pairs, i)) & :Unpack(ExtractByte(pairs, i + 1));
+    end,
+
+  Heading: func(w)
+    begin
+      local v := lay.words[w];
+      v.no && (if v.down then "Down" else "Across") && "(" & Length(v.cells) & ")";
+    end,
+
+  // ---- making a puzzle: a grid drawn at random, filled word by word ----
+  // The word with the fewest that can go in it, for the words it crosses, is
+  // filled next with one of those at random; the words it crosses keep only those
+  // with the same letter there.  When one has none left the word is taken out and
+  // another tried.  Too many tries, and it starts again with another grid.
+  // GenRun does a third of a second's work at a time (pageView's idling).
+
+  GenStart: func(size, level)
+    begin
+      local skip := 0;
+      for k := 4 to size - 1 do skip := skip + kGrids[k] * ((k * k + 7) div 8);
+      skip := skip + Random(0, kGrids[size] - 1) * ((size * size + 7) div 8);
+      local s := "";
+      for i := 0 to size * size - 1 do
+        s := s & (if BAND(ExtractByte(grids, skip + i div 8), kBits[BAND(i, 7)]) <> 0 then "." else " ");
+      local l := :FindWords(s, size), list := l.words, sets := Array(10, nil), dom := [], cross := [];
+      foreach j, w in list do
+        begin
+          local len := Length(w.cells);
+          if not sets[len] then
+            begin
+              sets[len] := Array(if level = 1 then kCommon[len] else kCount[len], 0);
+              for k := 1 to Length(sets[len]) - 1 do sets[len][k] := k;
+            end;
+          AddArraySlot(dom, sets[len]);
+          // what it crosses: this one's letter, the other word, that one's letter
+          local x := [];
+          foreach i, c in w.cells do
+            begin
+              local o := if w.down then l.across[c] else l.down[c];
+              if o then AddArraySlot(x, [i, o, if w.down then c - list[o].cells[0] else (c - list[o].cells[0]) div size]);
+            end;
+          AddArraySlot(cross, x);
+        end;
+      local at := [];
+      for len := 0 to 9 do AddArraySlot(at, if len > 2 then :FirstOf(len).at);
+      gen := {size: size, level: level, sol: s, list: list, dom: dom, cross: cross, at: at,
+              done: Array(Length(list), nil), stack: [], tries: 8 * Length(list) + 20, best: 0, look: true,
+              rounds: if gen then gen.rounds + 1 else 0};
+    end,
+
+  // ==> true when it is finished
+  GenRun: func()
+    begin
+      local stop := Ticks() + 20;
+      while Ticks() < stop do
+        if gen.look then
+          begin
+            if Length(gen.stack) = Length(gen.list) then return true;
+            :GenLook();
+          end
+        else if gen.tries <= 0 or not :GenTry() then :GenStart(gen.size, gen.level);
+      nil;
+    end,
+
+  // the next word to fill
+  GenLook: func()
+    begin
+      local least := nil, k := 0, dom := gen.dom, cross := gen.cross, done := gen.done;
+      for i := 0 to Length(dom) - 1 do
+        if not done[i] then
+          begin
+            local many := Length(dom[i]) * 8 div (1 + Length(cross[i]));
+            if not least or many < least then
+              begin
+                least := many;
+                k := i;
+              end;
+          end;
+      gen.best := Max(gen.best, Length(gen.stack));
+      AddArraySlot(gen.stack, {k: k, left: Clone(dom[k]), tries: 12, was: nil});
+      gen.look := nil;
+    end,
+
+  // another word in the last place looked for; ==> nil when nothing is left to try
+  GenTry: func()
+    begin
+      local stack := gen.stack, dom := gen.dom, done := gen.done, letters := words;
+      local top := stack[Length(stack) - 1], k := top.k;
+      // the one tried before taken out
+      if top.was then
+        begin
+          foreach o in top.was do dom[o[0]] := o[1];
+          top.was := nil;
+          done[k] := nil;
+        end;
+      local many := Length(top.left);
+      if many = 0 or top.tries = 0 then
+        begin
+          SetLength(stack, Length(stack) - 1);
+          return Length(stack) > 0;
+        end;
+      top.tries := top.tries - 1;
+      local r := Random(0, many - 1), len := Length(gen.list[k].cells), w := top.left[r];
+      top.left[r] := top.left[many - 1];
+      SetLength(top.left, many - 1);
+      foreach i, d in done do if d = w and Length(gen.list[i].cells) = len then return true;
+      gen.tries := gen.tries - 1;
+      local at := gen.at[len] + w * len, was := [];
+      top.was := was;
+      done[k] := w;
+      foreach x in gen.cross[k] do
+        begin
+          local o := x[1];
+          if not done[o] then
+            begin
+              local olen := Length(gen.list[o].cells), old := dom[o], new := [];
+              local c := ExtractByte(letters, at + x[0]), there := gen.at[olen] + x[2];
+              for i := 0 to Length(old) - 1 do
+                if ExtractByte(letters, there + old[i] * olen) = c then AddArraySlot(new, old[i]);
+              AddArraySlot(was, [o, old]);
+              dom[o] := new;
+              if Length(new) = 0 then return true;      // (taken out next time)
+            end;
+        end;
+      gen.look := true;
+    end,
+
+  // the puzzle made kept, in place of the one of its size and level
+  GenEnd: func()
+    begin
+      local g := gen, s := g.sol;
+      gen := nil;
+      foreach k, w in g.list do
+        begin
+          local len := Length(w.cells), at := g.at[len] + g.done[k] * len;
+          foreach i, c in w.cells do s[c] := Chr(ExtractByte(words, at + i));
+        end;
+      local fill := Clone(s), mark := Clone(s);
+      for i := 0 to StrLen(s) - 1 do
+        if Ord(s[i]) <> 46 then
+          begin
+            // (starting letters, if asked for: one in six)
+            local give := settings.starters and Random(0, 5) = 0;
+            if not give then fill[i] := Chr(32);
+            mark[i] := Chr(if give then 113 else 32);
+          end;
+      local e := :Saved(g.size, g.level);
+      local new := {kind: 'game, size: g.size, level: g.level, made: Time(), solved: nil, counted: nil, time: 0, helped: 0, sol: s, fill: fill, mark: mark};
+      try
+        begin
+          if e then
+            begin
+              foreach slot, v in new do e.(slot) := v;
+              EntryChangeXmit(e, appSymbol);
+            end
+          else e := soup:AddToDefaultStoreXmit(new, appSymbol);
+        end
+      onexception |evt.ex| do
+        begin
+          :Tell("There is no room in the Newton\u2019s memory for a new puzzle.");
+          if e then EntryUndoChanges(e);
+          e := nil;
+        end;
+      :Play(e);
+    end,
+
+  // the puzzle chosen: solved from here on
+  Play: func(e)
+    begin
+      :Save();
+      if not e then return :ShowPart('page);
+      :Load(e);
+      :Arrange();
+      :Place();
+      :ShowPart('grid);
+    end,
+
+  // ---- what is on the screen ----
+
+  // where everything goes, the keyboard there or not
+  // (the clue beside the grid only where that leaves room for squares to write in:
+  // not on a 240 by 320 screen turned sideways)
+  Arrange: func()
+    begin
+      low := if not easy then 22 else if high < 400 then 30 else 34;
+      kTall := if easy and high >= 300 then 28 else 18;
+      if easy then return :ArrangeEasy();
+      local top_ := 18, bottom := high - 22, flat := wide > Max(high, 400), keys := settings.keys, side := Max(n, 4);
+      local tall := if wide < 300 then 48 else 36;
+      local kh := if bottom < 300 then 21 else 23;
+      local khigh := kh * 3 + 19;
+      if flat then
+        begin
+          cell := Min(40, Min((bottom - top_ - 4) div side, (wide - 176) div side));
+          rows := side;
+          left := 3;
+          top := top_ + 2;
+          local x := left + cell * side + 8;
+          clueBox := SetBounds(x, top_ + 3, wide - 3, top_ + 67);
+          keysBox := SetBounds(x, bottom - khigh - 2, wide - 3, bottom - 2);
+          footBox := SetBounds(x, top_ + 73, wide - 3, if keys then bottom - khigh - 5 else bottom - 2);
+        end
+      else
+        begin
+          top := top_ + tall + 6;
+          keysBox := SetBounds(3, bottom - khigh - 1, wide - 3, bottom - 1);
+          // (as large as when the keyboard is away, and never too small to write in:
+          // what does not fit is scrolled to)
+          cell := Min(40, Min(Max(15, (bottom - top - 3) div side), (wide - 6) div side));
+          rows := Min(side, ((if keys then keysBox.top else bottom) - top - 3) div cell);
+          left := (wide - cell * side) div 2;
+          clueBox := SetBounds(3, top_ + 2, wide - 3, top_ + tall);
+          footBox := SetBounds(5, top + rows * cell + 5, wide - 5, if keys then top + rows * cell + 6 else Max(top + rows * cell + 6, bottom - 1));
+        end;
+      // (two pixels more all round: the frame about the word)
+      gridBox := SetBounds(left - 2, top - 2, left + side * cell + 3, top + rows * cell + 3);
+      :Follow();
+    end,
+
+  // Easy Touch: the clue, the grid, the keys and the buttons, all large.  The keys have
+  // about half of what is under the clue; where that leaves the grid too little there is
+  // only the word, and the grid when it is asked for
+  ArrangeEasy: func()
+    begin
+      local side := Max(n, 4), bar := high - low, flat := wide > Max(high, 400), small := wide < 300 or high < 300;
+      local all := whole or (game and game.solved), under := if small or flat then 84 else 100, space;
+      strip := small and not all;
+      barBox := SetBounds(0, bar, wide, high);
+      menuBox := SetBounds(0, if bar < 270 then 0 else bar - 230, wide, bar);
+      if flat then
+        begin
+          cell := Min(40, Min((bar - 6) div side, (wide - (if all then 180 else 232)) div side));
+          rows := side;
+          left := top := 3;
+          headBox := SetBounds(left + cell * side + 6, 0, wide, under);
+          padBox := SetBounds(headBox.left, under + 2, wide, bar - 2);
+        end
+      else
+        begin
+          padBox := SetBounds(0, if strip then under + 29 else bar - 2 - Min(260, (bar - under) * 51 div 100), wide, bar - 2);
+          top := under + 3;
+          space := (if all then bar else padBox.top) - top - 3;
+          // (as many rows of 28 or more as go in, and no room left over)
+          cell := Min(40, Min(if all then Max(15, space div side) else space div Min(side, Max(1, space div 28)), (wide - 6) div side));
+          rows := if strip then n else Min(side, space div cell);
+          left := (wide - cell * side) div 2;
+          headBox := SetBounds(0, 0, wide, if strip then under + 28 else under);
+        end;
+      gridBox := SetBounds(left - 2, top - 2, left + side * cell + 3, top + rows * cell + 3);
+      clueBox := keysBox := footBox := SetBounds(0, 0, 0, 0);
+      :Follow();
+    end,
+
+  // the rows shown include the word, or as much of it as fits, and the square
+  // being filled; ==> true if they moved
+  Follow: func()
+    begin
+      local was := firstRow;
+      if cur then
+        begin
+          local c := lay.words[word].cells;
+          foreach i in [c[Length(c) - 1], c[0], cur] do
+            begin
+              local y := i div n;
+              if y < firstRow then firstRow := y;
+              if y >= firstRow + rows then firstRow := y - rows + 1;
+            end;
+        end;
+      firstRow := Max(0, Min(firstRow, n - rows));
+      firstRow <> was;
+    end,
+
+  Place: func()
+    begin
+      foreach v in [clueView, gridView, footView, keysView, headView, padView, barView, menuView] do SetValue(v, 'viewBounds, :BoxOf(v));
+      foreach v in [listView, pageView, statsView, pausedView, infoView, touchView] do SetValue(v, 'viewBounds, {left: 0, top: 18, right: 0, bottom: -low});
+      SetValue(slipView, 'viewBounds, slipView:Box());
+      pageView:Fit();
+      :Dirty();
+    end,
+  BoxOf: func(v) if v.box = 'clue then clueBox else if v.box = 'grid then gridBox else if v.box = 'foot then footBox
+    else if v.box = 'head then headBox else if v.box = 'pad then padBox else if v.box = 'bar then barBox else if v.box = 'menu then menuBox else keysBox,
+
+  ShowPart: func(what)
+    begin
+      // (as the base's own: a page that calls it has a rows or a Lay that would hide the base's)
+      if self <> base then return base:ShowPart(what);
+      if what <> 'page and gen then gen := nil;
+      :Tick(true);
+      if shown <> 'info and shown <> 'stats and shown <> 'touch then back := shown;
+      shown := what;
+      foreach v in [clueView, gridView, footView, keysView, listView, pageView, statsView, pausedView, infoView, touchView, headView, padView, barView, menuView, slipView, pauser] do v:Hide();
+      menu := nil;
+      if easy then
+        begin
+          statusBar:Hide();
+          barView:Show();
+          if what = 'grid then
+            begin
+              titleView:Hide();
+              :Arrange();
+              :Place();
+            end
+          else titleView:Show();
+        end
+      else
+        begin
+          statusBar:Show();
+          titleView:Show();
+        end;
+      SetValue(pauser, 'viewBounds, if easy and what = 'grid then SetBounds(wide - 54, 2, wide - 3, 32) else SetBounds(wide - 24, 0, wide - 2, 16));
+      if what = 'page then pageView:Show()
+      else if what = 'stats then statsView:Show()
+      else if what = 'info then infoView:Show()
+      else if what = 'touch then touchView:Show()
+      else if what = 'paused then pausedView:Show()
+      else if what = 'list then
+        begin
+          listView:Fresh();
+          listView:Show();
+        end
+      else if easy then
+        begin
+          headView:Show();
+          if not whole and not game.solved then padView:Show();
+          if not strip then
+            begin
+              gridView:Show();
+              try SetKeyView(gridView, 0) onexception |evt.ex| do nil;
+            end;
+        end
+      else
+        begin
+          clueView:Show();
+          gridView:Show();
+          if footBox.bottom - footBox.top >= 28 then footView:Show();
+          if settings.keys then keysView:Show();
+          // a real keyboard's keys (NewtonOS 2.1; earlier ones have no such script)
+          try SetKeyView(gridView, 0) onexception |evt.ex| do nil;
+        end;
+      if :Playing() then
+        begin
+          pauser:Show();
+          pauser:SetupIdle(3000);
+        end;
+      // (what the Action button saves is the puzzle on the screen, never a hidden one)
+      if not easy and (what = 'grid or what = 'list) then statusBar.actionButton:Show() else statusBar.actionButton:Hide();
+      SetValue(titleView, 'text, if what = 'page or what = 'stats or what = 'info or what = 'touch or not game then title
+        else title & ":" && n & "x" & n && kLevels[game.level - 1]);
+    end,
+
+  // New, Clues: there and back
+  Switch: func(what)
+    if shown <> what and (game or what = 'page or what = 'touch) then :ShowPart(what)
+    else if game then :ShowPart('grid),
+
+  ToggleKeys: func()
+    begin
+      settings.keys := not settings.keys;
+      :Keep(settings);
+      :Arrange();
+      :Place();
+      if game then :ShowPart('grid);
+    end,
+
+  // ---- Easy Touch ----
+
+  // what is chosen on its page (made when it is first opened)
+  Touch: func()
+    begin
+      if not settings.touch then settings.touch := {on: nil, eight: nil, wait: 30, lift: true, pen: nil, clock: nil};
+      settings.touch;
+    end,
+  // a tap too soon after the last one: a hand that shook.  By when the pen came down and
+  // was lifted, not by the clock now: the screen may have taken long to draw in between
+  Early: func(unit)
+    begin
+      local gone := if tapped then GetUnitStartTime(unit) - tapped else -1;
+      gone >= 0 and gone < settings.touch.wait;
+    end,
+  // (not GetUnitEndTime: during a tap the ROM has no stroke for it to read, and fails)
+  Lifted: func(unit)
+    begin
+      while not StrokeDone(unit) do Sleep(1);
+      tapped := Ticks();
+    end,
+  // whether times are shown
+  Timed: func() not easy or settings.touch.clock,
+  // a large button; its text is a string or the name of a picture; on: black
+  Big: func(text, l, t, r, b, font, on)
+    begin
+      local x := (l + r) div 2, y := (t + b) div 2;
+      :DrawShape(MakeRoundRect(l, t, r, b, 10), {penSize: 2, fillPattern: if on then 5 else 1});
+      if IsString(text) and StrFontWidth(text, font) > r - l - 6 then font := bold12;
+      if IsString(text) then
+        :DrawShape(MakeText(text, l, t, r, y + font.size div 2 - 1), {font: font, justification: 'center, transferMode: if on then 3 else 1})
+      else if text = 'mail then
+        :DrawShape([MakeRect(x - 9, y - 6, x + 9, y + 6), MakeLine(x - 9, y - 6, x, y + 1), MakeLine(x, y + 1, x + 8, y - 6)],
+          {penSize: 1, fillPattern: 0, transferMode: if on then 3 else 1})
+      else
+        begin
+          local d := if text = 'next then 11 else -11;
+          :DrawShape(MakePolygon([x - d div 2, y - 11, x + d div 2, y, x - d div 2, y + 11, x - d div 2, y - 11]),
+            {fillPattern: if on then 1 else 5, penPattern: 0});
+        end;
+    end,
+  // the whole grid and no keys, or the keys again
+  Turnabout: func()
+    begin
+      whole := not whole;
+      :ShowPart('grid);
+    end,
+  // a menu of large buttons, over the foot of the screen; asked for again, it goes
+  Offer: func(what)
+    begin
+      if gen then return nil;
+      if what = 'check and shown <> 'grid then
+        if game then :ShowPart('grid) else return nil;
+      menu := if menu <> what then what;
+      menuView:Hide();
+      if menu then menuView:Show();
+    end,
+  Chosen: func(does, arg)
+    begin
+      :Offer(menu);
+      if does then Perform(self, does, arg);
+    end,
+  Goto: func(what) if not gen then :Switch(what),
+  Quit: func() AddDeferredSend(self, 'Close, []),
+  // the letter put in last taken back; with none left, the square is emptied
+  TakeBack: func()
+    begin
+      if game.solved then return nil;
+      local k := Length(undos);
+      if k = 0 then
+        begin
+          :Erase();
+          undos := [];
+          return nil;
+        end;
+      local u := undos[k - 1];
+      SetLength(undos, k - 1);
+      :Choose(u[1], u[0]);
+      if :Locked(cur) then return nil;
+      game.fill[cur] := u[2];
+      game.mark[cur] := u[3];
+      gridView:DirtyWord(word);
+      :SaveSoon();
+      :Finished(nil, nil);
+    end,
+  // eight letters to choose from, the right one among them; the same ones each time
+  Eight: func()
+    begin
+      local own := Ord(game.sol[cur]) - 65, all := [own], h := cur * 7 + own * 3 + n, c := h mod 26, by_ := [3, 5, 7, 9, 11][h mod 5];
+      while Length(all) < 8 do
+        begin
+          if c <> own then AddArraySlot(all, c);
+          c := (c + by_) mod 26;
+        end;
+      Sort(all, '|<|, nil);
+    end,
+
+  // ---- solving ----
+
+  // The clock: every three seconds (pauser's idling) and at every touch, the time
+  // since the last is added.  Not while another application is in front, nor a
+  // gap longer than ten seconds: the Newton was off
+  Playing: func() game and not game.solved and (shown = 'grid or shown = 'list),
+  Tick: func(touch)
+    begin
+      local now := Ticks();
+      if :Playing() and game.time then
+        begin
+          local front := GetView('viewFrontMostApp);
+          if tock and front and front.appSymbol = appSymbol then
+            begin
+              game.time := game.time + Max(0, Min(now - tock, 600));
+              unsaved := true;
+            end;
+        end;
+      tock := now;
+      if touch then
+        begin
+          touched := now;
+          if game then atTouch := game.time;
+        end;
+    end,
+  // nothing touched for five minutes: paused, and they are not counted
+  Tend: func()
+    begin
+      :Tick(nil);
+      if :Playing() and Abs(Ticks() - touched) > 18000 then
+        begin
+          if game.time then game.time := atTouch;
+          :Pause();
+        end;
+    end,
+  Pause: func()
+    begin
+      tock := nil;
+      :ShowPart('paused);
+      :Save();
+    end,
+  // ticks as 4:32 or 1:04:32
+  Clock: func(t)
+    begin
+      t := t div 60;
+      local two := func(k) if k < 10 then "0" & k else "" & k;
+      local s := ":" & call two with (t mod 60);
+      if t < 3600 then "" & t div 60 & s else "" & t div 3600 & ":" & call two with (t div 60 mod 60) & s;
+    end,
+
+  At: func(s) Ord(s[cur]),
+  Set: func(s, i, c) s[i] := Chr(c),
+  // a square whose letter was revealed or given
+  Locked: func(i) begin local m := Ord(game.mark[i]); m = 114 or m = 113; end,
+
+  // word w chosen, and square i of it
+  Choose: func(w, i)
+    begin
+      :Tick(true);
+      gridView:DirtyWord(word);
+      word := w;
+      cur := i;
+      if :Follow() then gridView:Dirty() else gridView:DirtyWord(w);
+      clueView:Dirty();
+      footView:Dirty();
+      if easy then
+        begin
+          headView:Dirty();
+          if settings.touch.eight then padView:Dirty();
+        end;
+    end,
+
+  // the first empty square of word w, or i when it is full
+  FirstOpen: func(w, i)
+    begin
+      foreach c in lay.words[w].cells do if Ord(game.fill[c]) = 32 then return c;
+      i;
+    end,
+  // the word through square i the way we are going, or, when i is the one
+  // chosen or none goes that way, the other; nil: a black square
+  Through: func(i)
+    begin
+      if Ord(game.sol[i]) = 46 then return nil;
+      local a := lay.across[i], d := lay.down[i], down := lay.words[word].down;
+      if i = cur then down := not down;
+      if down then (if d then d else a) else (if a then a else d);
+    end,
+  // a square tapped: its word, at the first empty square; or, in the word
+  // chosen already, that very square
+  Tap: func(i)
+    begin
+      local w := :Through(i);
+      if w then :Choose(w, if w = word then i else :FirstOpen(w, i));
+    end,
+
+  // the word way on (1) or back (-1), at its first empty square
+  NextWord: func(way)
+    begin
+      local many := Length(lay.words), w := (word + way + many) mod many;
+      :Choose(w, :FirstOpen(w, lay.words[w].cells[0]));
+    end,
+
+  // one square on (1) or back (-1) in the word; ==> whether there was one
+  Step: func(way)
+    begin
+      local cells := lay.words[word].cells, k := 0;
+      while cells[k] <> cur do k := k + 1;
+      k := k + way;
+      if k < 0 or k >= Length(cells) then return nil;
+      :Choose(word, cells[k]);
+      true;
+    end,
+
+  // an arrow key: the next white square that way, and the word along it
+  Move: func(dx, dy)
+    begin
+      local x := cur mod n + dx, y := cur div n + dy;
+      while x >= 0 and x < n and y >= 0 and y < n do
+        begin
+          local i := y * n + x;
+          if Ord(game.sol[i]) <> 46 then
+            begin
+              local w := if dy = 0 then lay.across[i] else lay.down[i];
+              return :Choose(if w then w else if dy = 0 then lay.down[i] else lay.across[i], i);
+            end;
+          x := x + dx;
+          y := y + dy;
+        end;
+    end,
+
+  // letter c (65 to 90) in the square, or 32 to empty it
+  Put: func(c)
+    begin
+      if game.solved or :Locked(cur) then return nil;
+      local was := :At(game.fill);
+      AddArraySlot(undos, [cur, word, game.fill[cur], game.mark[cur]]);
+      if Length(undos) > 100 then ArrayRemoveCount(undos, 0, 1);
+      :Set(game.fill, cur, c);
+      :Set(game.mark, cur, 32);
+      gridView:DirtyWord(word);
+      :SaveSoon();
+      // (told that it is not right yet when the last square is filled, not at each letter changed)
+      if c <> 32 then :Finished(was = 32, nil);
+    end,
+  Letter: func(c)
+    begin
+      :Put(c);
+      if game and not game.solved then :Step(1);
+    end,
+  Erase: func()
+    begin
+      if :At(game.fill) = 32 or :Locked(cur) then :Step(-1);
+      :Put(32);
+    end,
+
+  // full: solved, or not yet right.  By a letter put in (tell), or by what was revealed
+  Finished: func(tell, gaveUp)
+    begin
+      if StrPos(game.fill, " ", 0) then return nil;
+      if not StrEqual(game.fill, game.sol) then
+        return if tell then :Tell("Every square is full, but not all the letters are right. Check puzzle, in the Check list, shows which.");
+      :Tick(true);
+      local own := 0, helped := if game.helped then game.helped else 0, t := game.time, st := :Stats(), told_ := t and :Timed();
+      foreach i in :Which('puzzle) do if not :Locked(i) then own := own + 1;
+      local won := not gaveUp and own >= helped, k := (n - 4) * 3 + game.level - 1, best := st.best[k], record := nil;
+      // (each puzzle counts once, however often it is cleared)
+      local again := game.counted;
+      if not again then
+        begin
+          if won then
+            begin
+              st.won[k] := st.won[k] + 1;
+              st.run := st.run + 1;
+              st.longest := Max(st.longest, st.run);
+              if t then st.time := st.time + t;
+              if t and helped = 0 and (not best or t < best) then
+                begin
+                  record := best;
+                  st.best[k] := best := t;
+                end;
+            end
+          else
+            begin
+              st.lost := st.lost + 1;
+              st.run := 0;
+            end;
+          :Keep(settings);
+        end;
+      game.counted := true;
+      game.solved := if won then true else 'shown;
+      unsaved := true;
+      :Save();
+      gridView:Dirty();
+      footView:Dirty();
+      pauser:Hide();
+      if easy then :ShowPart('grid);
+      local level := kLevels[game.level - 1], kind := n & "x" & n && level, lines := [];
+      if best and :Timed() then AddArraySlot(lines, ["Best" && kind && "time", if record then "New!" && :Clock(best) else :Clock(best)]);
+      if won and helped > 0 then AddArraySlot(lines, ["Letters revealed", helped]);
+      AddArraySlot(lines, [kind && "solved", st.won[k]]);
+      AddArraySlot(lines, [level && "solved, all sizes", :Won(game.level)]);
+      AddArraySlot(lines, ["All puzzles solved", :Won(nil)]);
+      AddArraySlot(lines, ["Solved in a row", st.run]);
+      slip := {lines: lines, head: if won then "Congratulations!" else "Nice try!",
+        say: (if won then "You solved this" && kind && "puzzle" & (if told_ then " in" && :Clock(t) else "")
+            else "You filled in" && own && "of the" && Length(:Which('puzzle)) && "letters" & (if told_ then " in" && :Clock(t) else ""))
+          & "." & (if again then " It was counted before." else if won then "" else " The next one is waiting!")};
+      slipView:Show();
+    end,
+
+  // ---- the statistics: by size and level, 4x4 Easy first, the puzzles solved and the
+  // best time with nothing revealed; those revealed; how many solved in a row; ticks in all ----
+  Stats: func()
+    begin
+      if not settings.stats then settings.stats := {won: Array(36, 0), best: Array(36, nil), lost: 0, run: 0, longest: 0, time: 0};
+      settings.stats;
+    end,
+  // how many solved of a level (nil: of all)
+  Won: func(level)
+    begin
+      local sum := 0;
+      foreach i, k in :Stats().won do if not level or i mod 3 = level - 1 then sum := sum + k;
+      sum;
+    end,
+  // a line of them, from l to r
+  Line: func(what, much, l, y, r)
+    begin
+      TextBox(what, {font: plain10, justification: 'left}, SetBounds(l, y, r, y + 14));
+      TextBox("" & much, {font: bold10, justification: 'right}, SetBounds(l, y, r, y + 14));
+    end,
+  // the "i" button's: what the application is, and how to play
+  About: func()
+    begin
+      slip := {about: true, head: title, say: "Crosswords made on your Newton, from 4x4 to 15x15, in three levels.",
+        lines: [["Version", kVersion], ["Words", :FirstOf(10).first], ["License", "MIT"]]};
+      slipView:Show();
+      slipView:Dirty();
+    end,
+  Info: func()
+    if not gen and shown <> 'info then
+      begin
+        :ShowPart('info);
+      end,
+  // a button, for DrawShape
+  Button: func(text, l, t, r)
+    [{penSize: 1, fillPattern: 1}, MakeRoundRect(l, t, r, t + kTall, 8), {font: bold10, justification: 'center}, MakeText(text, l, t, r, t + kTall div 2 + 4)],
+
+  // the squares of the letter ('letter), the word or the puzzle
+  Which: func(what)
+    begin
+      if what = 'letter then return [cur];
+      if what = 'word then return lay.words[word].cells;
+      local all := [];
+      for i := 0 to n * n - 1 do if Ord(game.sol[i]) <> 46 then AddArraySlot(all, i);
+      all;
+    end,
+  Check: func(what)
+    begin
+      local wrong := 0;
+      foreach i in :Which(what) do
+        begin
+          local c := Ord(game.fill[i]);
+          if c <> 32 and c <> Ord(game.sol[i]) then
+            begin
+              wrong := wrong + 1;
+              :Set(game.mark, i, 120);
+            end;
+        end;
+      gridView:Dirty();
+      if easy then headView:Dirty();
+      :SaveSoon();
+      if wrong = 0 then :Tell("No wrong letters there.");
+    end,
+  Reveal: func(what)
+    begin
+      if not game.helped then game.helped := 0;
+      foreach i in :Which(what) do
+        if Ord(game.fill[i]) <> Ord(game.sol[i]) then
+          begin
+            game.helped := game.helped + 1;
+            game.fill[i] := game.sol[i];
+            :Set(game.mark, i, 114);
+          end;
+      gridView:Dirty();
+      if easy then headView:Dirty();
+      :SaveSoon();
+      if not game.solved then :Finished(nil, what = 'puzzle);
+    end,
+  Clear: func()
+    begin
+      foreach i in :Which('puzzle) do if Ord(game.mark[i]) <> 113 then
+        begin
+          :Set(game.fill, i, 32);
+          :Set(game.mark, i, 32);
+        end;
+      // (one finished begins afresh; one that is not goes on counting)
+      if game.solved then
+        begin
+          game.time := 0;
+          game.helped := 0;
+        end;
+      game.solved := nil;
+      tock := nil;
+      undos := [];
+      :ShowPart('grid);
+      :SaveSoon();
+    end,
+  // from its page, the one begun replaced
+  StartNew: func() if letterDict and shown = 'page and not gen then pageView:Make(settings.level),
+  // another puzzle of this size and level
+  NewGame: func()
+    begin
+      :Save();
+      settings.size := game.size;
+      settings.level := game.level;
+      :ShowPart('page);
+      pageView:Make(settings.level);
+    end,
+  Ask: func(what, yes)
+    begin
+      local app := self;
+      AsyncConfirm(what, 'okCancel, func(ok) if ok and (app.game or yes = 'DeleteAll or yes = 'StartNew) then Perform(app, yes, []));
+    end,
+
+  // the Check list
+  kChecks: [|Array|: "Check letter", "Check word", "Check puzzle", 'pickseparator, "Reveal letter", "Reveal word", "Reveal puzzle",
+    'pickseparator, "Clear puzzle", "New puzzle"],
+  Checked: func(k)
+    begin
+      if not game or shown <> 'grid then return nil;
+      :Tick(true);
+      local whats := ['letter, 'word, 'puzzle];
+      if k < 3 then :Check(whats[k])
+      else if k < 6 then :Reveal(whats[k - 4])
+      else if k = 6 then :Ask("Show the whole answer?", 'RevealAll)
+      else if k = 8 then :Ask("Empty every square and start this puzzle again?", 'Clear)
+      else if game.solved then :NewGame()
+      else :Ask("Make a new puzzle in place of this one?", 'NewGame);
+    end,
+  RevealAll: func() :Reveal('puzzle),
+
+  // the Action button's list: a method's name, sent to the button.  No target and no
+  // format, so no transport is offered (the note can be mailed, printed or beamed)
+  routeScripts: [|Array|: {title: "Save to Notepad", icon: @routeDuplicateIcon, routeScript: 'SaveNote}],
+  SaveNote: func(target, view) base:ToNotepad(),
+
+  // ---- a note of the puzzle as it is now: the grid, a picture, and all the clues ----
+  ToNotepad: func()
+    begin
+      // (paused, perhaps, while the list was up)
+      if not game or (shown <> 'grid and shown <> 'list) then return nil;
+      :Tick(true);
+      local notes := GetRoot().paperroll;
+      if not notes then return :Tell("This Newton has no Notepad.");
+      try
+        begin
+          // (as wide as the narrowest screen has room for)
+          local c := Min(24, 224 div n), size := n * c + 1, pic := MakeBitmap(size, size, nil);
+          DrawIntoBitmap(MakeRect(0, 0, size, size), {fillPattern: 5}, pic);
+          for i := 0 to n * n - 1 do
+            if Ord(game.sol[i]) <> 46 then
+              begin
+                local l := i mod n * c, t := i div n * c;
+                DrawIntoBitmap(MakeRect(l + 1, t + 1, l + c, t + c), {fillPattern: 1, penPattern: 0}, pic);
+                DrawIntoBitmap(:Marks(i, l, t, c), nil, pic);
+              end;
+          local s := "Across";
+          foreach w, v in lay.words do
+            s := s & (if w = lay.first then "\n\nDown\n" else "\n") & v.no & "." && :ClueOf(w);
+          local name := title & ":" && n & "x" & n && kLevels[game.level - 1];
+          local text := {viewStationery: 'para, text: s, viewFont: plain10, viewBounds: SetBounds(8, size + 16, 232, 0)};
+          text.viewBounds := TotalTextBounds(text, nil);
+          local note := notes:MakeTextNote("", nil);
+          note.title := name;
+          note.data := [{viewStationery: 'pict, icon: pic, viewBounds: RelBounds(8, 8, size, size)}, text];
+          note.height := text.viewBounds.bottom + 16;
+          notes:NewNote(note, nil, nil);
+          :Tell("This puzzle, as it is now, is in the Notepad.");
+        end
+      onexception |evt.ex| do :Tell("The puzzle could not be put in the Notepad. Is the Newton\u2019s memory full?");
+    end,
+  // what is in square i, whose corner is at l, t and which is c wide: its number,
+  // its letter and its mark, for DrawShape
+  Marks: func(i, l, t, c)
+    begin
+      local a := [], no := lay.nums[i], ch := Ord(game.fill[i]), mark := Ord(game.mark[i]);
+      if trying and i = cur and not :Locked(i) then
+        begin
+          ch := trying;
+          mark := 32;
+        end;
+      // (where there is no room for both, the letter)
+      if no and (ch = 32 or c >= 20) then a := [{font: plain9}, MakeText(NumberStr(no), l + 2, t, l + c, t + 8)];
+      if ch <> 32 then
+        begin
+          local up := (c - (if c >= 32 then 13 else if c >= 24 then 11 else if c >= 17 then 9 else 7)) div 2 - 1;    // under it
+          AddArraySlot(a, {font: if c >= 32 then bold18 else if c >= 24 then bold14 else if c >= 17 then bold12 else bold10, justification: 'center});
+          AddArraySlot(a, MakeText("" & Chr(ch), l + 1, t, l + c, t + c - up));
+        end;
+      if mark = 120 then
+        begin
+          AddArraySlot(a, {penSize: 1});
+          AddArraySlot(a, MakeLine(l + 1, t + c - 1, l + c - 1, t + 1));
+        end
+      else if :Locked(i) then
+        begin
+          AddArraySlot(a, {fillPattern: 5, penPattern: 0});
+          AddArraySlot(a, MakePolygon([l + c, t + c - 6, l + c, t + c, l + c - 6, t + c, l + c, t + c - 6]));
+        end;
+      a;
+    end};
+
+// the title, across the top
+bcTitle := {_proto: @protoStaticText, preallocatedContext: 'titleView, viewJustify: vjParentFullH + vjCenterH + vjCenterV + oneLineOnly,
+  viewBounds: {left: 0, top: 0, right: 0, bottom: 16}, viewFont: {family: 'espy, face: 1, size: 12}, text: "Bit Crossword",
+  // (room for the pause button beside the longest)
+  viewSetupFormScript: func() if wide < 300 then self.viewFont := bold10};
+
+// ---- the clue of the word being filled, arrows either side to the next and the one before ----
+bcClue := {preallocatedContext: 'clueView, viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1, box: 'clue,
+  viewBounds: {left: 0, top: 0, right: 10, bottom: 10},
+  viewSetupFormScript: func() self.viewBounds := clueBox,
+  viewDrawScript: func()
+    begin
+      if not game then return nil;
+      local b := :LocalBox(), w := b.right, h := b.bottom, m := h div 2;
+      :DrawShape(MakeRoundRect(0, 0, w, h, 8), {penSize: 1});
+      :DrawShape([MakePolygon([5, m, 12, m - 6, 12, m + 6, 5, m]), MakePolygon([w - 6, m, w - 13, m - 6, w - 13, m + 6, w - 6, m])],
+        {fillPattern: 5});
+      TextBox(:Heading(word), {font: bold10, justification: 'left}, SetBounds(20, 3, w - 18, 17));
+      TextBox(:ClueOf(word), {font: plain12, justification: 'left}, SetBounds(20, 17, w - 18, h - 1));
+    end,
+  viewClickScript: func(unit)
+    begin
+      local x := GetPoint(0, unit) - :GlobalBox().left, w := :LocalBox().right;
+      if x < 30 then :NextWord(-1) else if x > w - 30 then :NextWord(1) else :ShowPart('list);
+      true;
+    end};
+
+// ---- the grid ----
+// The pen writes in it: a tap chooses a square, anything longer goes to the
+// recognizer, whose word (viewWordScript) is put in from where it was written.
+bcGrid := {preallocatedContext: 'gridView, viewClass: 74, box: 'grid, viewFormat: 1,
+  viewFlags: vVisible + vClickable + vClipping + vLettersAllowed + vCustomDictionaries,
+  viewBounds: {left: 0, top: 0, right: 10, bottom: 10},
+  dictionaries: nil, recConfig: nil,
+  // letters only: a reader of whole words (newton-re can have one) would put "I" or
+  // "a" before nearly every letter, and is not asked about such a field
+  kPen: {_proto: @rcDefaultConfig, allowTextRecognition: true, dictionaries: nil, inhibitSymbolsDictionary: true,
+    inputMask: vClickable + vLettersAllowed + vCustomDictionaries, symbolSet: "0123456789|/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
+  viewSetupFormScript: func()
+    begin
+      self.viewBounds := gridBox;
+      dictionaries := letterDict;
+      local pen := Clone(kPen);
+      pen.dictionaries := letterDict;
+      self.recConfig := PrepRecConfig(pen);
+    end,
+  viewIdleScript: func()
+    begin
+      :Save();
+      nil;
+    end,
+
+  // the word's part of the screen, to be drawn again
+  DirtyWord: func(w)
+    begin
+      if strip then return headView:Dirty();
+      local g := :GlobalBox(), c := lay.words[w].cells, a := c[0], z := c[Length(c) - 1];
+      :DirtyBox(SetBounds(g.left + a mod n * cell - 1, g.top + (a div n - firstRow) * cell - 1,
+        g.left + z mod n * cell + cell + 6, g.top + (z div n - firstRow) * cell + cell + 6));
+    end,
+
+  viewDrawScript: func()
+    begin
+      if not game then return nil;
+      // only the squares that need it
+      local g := :GlobalBox(), d := :GetDrawBox(), c := cell, size := n, sol := game.sol, fill := game.fill;
+      local x0 := Max(0, (d.left - g.left - 3) div c), x1 := Min(size - 1, (d.right - g.left) div c);
+      local y0 := Max(0, (d.top - g.top - 3) div c), y1 := Min(rows - 1, (d.bottom - g.top) div c);
+      local white := {fillPattern: 1, penPattern: 0}, black := {fillPattern: 5, penPattern: 0};
+      local v := lay.words[word];
+      :DrawShape(MakeRect(2, 2, size * c + 3, rows * c + 3), black);
+      for y := y0 to y1 do for x := x0 to x1 do
+        begin
+          local i := (y + firstRow) * size + x, ch := Ord(sol[i]);
+          if ch <> 46 then
+            begin
+              local l := 2 + x * c, t := 2 + y * c;
+              :DrawShape(MakeRect(l + 1, t + 1, l + c, t + c), white);
+              :DrawShape(:Marks(i, l, t, c), nil);
+            end;
+        end;
+      // the word framed, and the square
+      local a := v.cells[0], z := v.cells[Length(v.cells) - 1];
+      :DrawShape(MakeRect(a mod size * c + 1, (a div size - firstRow) * c + 1, z mod size * c + c + 4, (z div size - firstRow) * c + c + 4), {penSize: 3});
+      if not game.solved then
+        :DrawShape(MakeRect(cur mod size * c + 2, (cur div size - firstRow) * c + 2, cur mod size * c + c + 3, (cur div size - firstRow) * c + c + 3), {penSize: 3});
+    end,
+
+  // the square at a point of the screen, or nil
+  SquareAt: func(px, py)
+    begin
+      local g := :GlobalBox(), x := (px - g.left - 2) div cell, y := (py - g.top - 2) div cell;
+      if px >= g.left + 2 and py >= g.top + 2 and x < n and y < rows then (y + firstRow) * n + x;
+    end,
+
+  viewClickScript: func(unit)
+    begin
+      if not game then return true;
+      if easy and not settings.touch.pen then
+        begin
+          // no writing: a square is chosen, where the pen leaves it
+          if :Early(unit) then return true;
+          InkOff(unit);
+          :Lifted(unit);
+          local i := :SquareAt(GetPoint(4, unit), GetPoint(5, unit));
+          if i then :Tap(i);
+          return true;
+        end;
+      local x := GetPoint(0, unit), y := GetPoint(1, unit), far := nil, stop := Ticks() + 30;
+      // a tap, or writing: writing goes further, or stays down longer
+      while not far and not StrokeDone(unit) do
+        begin
+          if Abs(GetPoint(4, unit) - x) > 4 or Abs(GetPoint(5, unit) - y) > 4 or Ticks() > stop then far := true;
+          Sleep(1);
+        end;
+      // (asked its bounds while the pen is down, a stroke keeps them as they were)
+      if far then return 'skip;
+      // (an O ends where it began: it is the size of the whole that tells)
+      local b := StrokeBounds(unit);
+      if b.right - b.left > 5 or b.bottom - b.top > 5 then return 'skip;
+      local i := :SquareAt(x, y);
+      if i then :Tap(i);
+      true;
+    end,
+
+  // a scrub: one stroke to and fro.  (The Newton is not asked for scrubs: it takes
+  // an M, an N, a W and even a U for one.)  ==> how many times it goes to and fro
+  ToAndFro: func(unit, b)
+    begin
+      local ink := ExpandUnit(unit), most := 0;
+      if CountStrokes(ink) > 1 then return 0;
+      local p := GetStrokePointsArray(GetStroke(ink, 0), 0), wide := b.right - b.left, high := b.bottom - b.top;
+      for k := 0 to 1 do
+        begin
+          // (a turn is one that goes back half of the whole way or more)
+          local size := if k = 0 then high else wide, half := size div 2, far := p[k], way := 0, times := 0;
+          if 3 * size > Max(wide, high) then
+            for i := k to Length(p) - 1 by 2 do
+              if (p[i] - far) * way > 0 then far := p[i]
+              else if Abs(p[i] - far) >= half then
+                begin
+                  way := if p[i] > far then 1 else -1;
+                  times := times + 1;
+                  far := p[i];
+                end;
+          most := Max(most, times);
+        end;
+      most;
+    end,
+  // the squares under b emptied; ==> nil when they are empty already
+  Scrub: func(b)
+    begin
+      local back := cur, any := nil;
+      for y := b.top + cell div 2 to Max(b.top + cell div 2, b.bottom - cell div 2) by cell do
+        for x := b.left + cell div 2 to Max(b.left + cell div 2, b.right - cell div 2) by cell do
+          begin
+            local i := :SquareAt(x, y);
+            if i and Ord(game.sol[i]) <> 46 and Ord(game.fill[i]) <> 32 then
+              begin
+                any := true;
+                :Tap2(i);
+                :Put(32);
+              end;
+          end;
+      any;
+    end,
+  // that very square chosen, without turning: it was written in
+  Tap2: func(i)
+    begin
+      local w := if i <> cur then :Through(i);
+      if w then :Choose(w, i);
+    end,
+
+  viewWordScript: func(unit)
+    begin
+      if not game then return true;
+      local b := StrokeBounds(unit), w := b.right - b.left, h := b.bottom - b.top, one := w < cell * 3 div 2;
+      local best := nil, rank := 0, times := :ToAndFro(unit, b);
+      foreach word in GetWordArray(unit) do
+        begin
+          // in one square: a letter first, then a figure that looks like one, then
+          // several; else the reading the Newton likes best
+          local l := :Letters(word), many := Length(l);
+          local r := if many = 0 then 0 else if not one or many > 1 then 1 else if StrLen(word) = 1 and Ord(word[0]) >= 65 then 3 else 2;
+          if r > rank then
+            begin
+              best := l;
+              rank := r;
+            end;
+        end;
+      // (an M can go to and fro five times, and a W)
+      if times > 5 or (times = 5 and not (best and (best[0] = 77 or best[0] = 87))) then
+        if :Scrub(b) or times > 5 then return true;
+      if best then
+        begin
+          if one then
+            begin
+              local c := best[0];
+              // (a thin upright is an I, not an L)
+              if c = 76 and 5 * w < h then c := 73
+              else if Length(best) > 1 then
+                begin
+                  // (a letter read as its two halves)
+                  local p := StrPos("ITH TIH TLH LTH IIH ICK LCK IOD LOD VVW UUW", Chr(c) & Chr(best[1]), 0);
+                  if p and p mod 4 = 0 then c := Ord("H   H   H   H   H   K   K   D   D   W   W"[p]);
+                end;
+              best := [c];
+            end;
+          :Write(best, b);
+        end;
+      true;
+    end,
+
+  // the letters of what was read, as capitals; a figure or a sign that looks like a
+  // letter is that letter
+  Letters: func(w)
+    begin
+      local out := [];
+      for k := 0 to StrLen(w) - 1 do
+        begin
+          local c := Ord(w[k]), p := StrPos("01|!/\\2$568(<[&@4+", SubStr(w, k, 1), 0);
+          if c >= 97 and c <= 122 then c := c - 32
+          else if p then c := Ord("OIIIIIZSSGBCCCGAAT"[p]);
+          if c >= 65 and c <= 90 then AddArraySlot(out, c);
+        end;
+      out;
+    end,
+
+  // letters written, b their bounds on the screen: each put in the square it was
+  // written in, or, when they are closer together than that, one after another
+  // from the first one's
+  Write: func(letters, b)
+    begin
+      local many := Length(letters), x := if many = 1 then (b.left + b.right) div 2 else b.left + cell div 3;
+      local i := :SquareAt(x, (b.top + b.bottom) div 2);
+      if i and Ord(game.sol[i]) <> 46 then
+        begin
+          if many > 1 and lay.across[i] then :Choose(lay.across[i], i) else :Tap2(i);
+          local cells := lay.words[word].cells, at := [i], own := many > 1;
+          for k := 1 to many - 1 do
+            begin
+              local next := :SquareAt(x + k * (b.right - cell div 3 - x) div (many - 1), (b.top + b.bottom) div 2);
+              if not next or next <= at[k - 1] or not SetContains(cells, next) then own := nil;
+              AddArraySlot(at, next);
+            end;
+          foreach k, c in letters do
+            if k = 0 then :Put(c)
+            else if own then
+              begin
+                :Choose(word, at[k]);
+                :Put(c);
+              end
+            else if :Step(1) then :Put(c);
+          if not game.solved then :Step(1);
+        end;
+      true;
+    end,
+
+  // a hardware keyboard's key (NewtonOS 2.1)
+  viewKeyDownScript: func(char, flags)
+    begin
+      if not game or BAND(flags, 0x2000000) <> 0 then return nil;       // (a command)
+      local c := Ord(char);
+      if c >= 97 and c <= 122 then c := c - 32;
+      if c >= 65 and c <= 90 then :Letter(c)
+      else if c = 8 then :Erase()
+      else if c = 32 then :Tap(cur)
+      else if c = 9 or c = 13 then :NextWord(1)
+      else if c = 28 then :Move(-1, 0)
+      else if c = 29 then :Move(1, 0)
+      else if c = 30 then :Move(0, -1)
+      else if c = 31 then :Move(0, 1)
+      else return nil;
+      true;
+    end};
+
+// ---- under the grid: the word that crosses here ----
+bcFoot := {preallocatedContext: 'footView, viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1, box: 'foot,
+  viewBounds: {left: 0, top: 0, right: 10, bottom: 10},
+  viewSetupFormScript: func() self.viewBounds := footBox,
+  Crossing: func() if lay.words[word].down then lay.across[cur] else lay.down[cur],
+  viewDrawScript: func()
+    begin
+      if not game then return nil;
+      local b := :LocalBox(), o := :Crossing();
+      if game.solved then TextBox(if game.solved = 'shown then "Revealed" else "Solved!", {font: bold12, justification: 'left}, SetBounds(4, 1, b.right, 18))
+      else if o then
+        begin
+          TextBox("Crossing:" && :Heading(o), {font: bold9, justification: 'left}, SetBounds(4, 1, b.right, 13));
+          TextBox(:ClueOf(o), {font: plain10, justification: 'left}, SetBounds(4, 13, b.right, b.bottom));
+        end;
+    end,
+  viewClickScript: func(unit)
+    begin
+      if game and :Crossing() then :Tap(cur);
+      true;
+    end};
+
+// ---- the keyboard: a letter a tap; the arrow is the next word, the last key rubs out ----
+bcKeys := {preallocatedContext: 'keysView, viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1, box: 'keys,
+  viewBounds: {left: 0, top: 0, right: 10, bottom: 10},
+  viewSetupFormScript: func() self.viewBounds := keysBox,
+  kRows: [|Array|: "QWERTYUIOP", "ASDFGHJKL", ">ZXCVBNM<"],
+  // a row's key k: from how far, and how wide, in halves of a key
+  viewDrawScript: func()
+    begin
+      local b := :LocalBox(), w := b.right, kh := (b.bottom - 18) div 3;
+      :DrawShape(MakeRoundRect(0, 0, w, b.bottom, 8), {fillPattern: 2});
+      :DrawShape(MakeRoundRect(3, 2, 58, 16, 6), {fillPattern: 1, penPattern: 0});
+      TextBox("Keyboard", {font: bold9, justification: 'left}, SetBounds(6, 3, w - 20, 16));
+      :DrawShape(MakeOval(w - 17, 2, w - 3, 16), {fillPattern: 1});
+      :DrawShape([MakeLine(w - 13, 6, w - 7, 12), MakeLine(w - 7, 6, w - 13, 12)], {penSize: 2});
+      foreach r, s in kRows do
+        for k := 0 to StrLen(s) - 1 do
+          begin
+            local l := :EdgeOf(r, k), e := :EdgeOf(r, k + 1), t := 17 + r * kh, c := Ord(s[k]), m := (l + e) div 2, y := t + kh div 2;
+            :DrawShape(MakeRoundRect(l, t, e - 1, t + kh - 1, 6), {fillPattern: 1});
+            if c = 62 then
+              :DrawShape([MakeLine(m - 7, y - 1, m + 5, y - 1), MakeLine(m + 5, y - 1, m + 1, y - 5), MakeLine(m + 5, y - 1, m + 1, y + 3)], {penSize: 2})
+            else if c = 60 then
+              :DrawShape([MakeLine(m + 6, y - 1, m - 6, y - 1), MakeLine(m - 6, y - 1, m - 2, y - 5), MakeLine(m - 6, y - 1, m - 2, y + 3), MakeLine(m + 6, y - 5, m + 6, y + 3)], {penSize: 2})
+            else :DrawShape(MakeText(SubStr(s, k, 1), l, t, e, t + kh div 2 + 4), {font: bold12, justification: 'center});
+          end;
+    end,
+  // where key k of row r begins (one past the last: where that ends)
+  EdgeOf: func(r, k)
+    begin
+      local w := :LocalBox().right - 6;
+      local halves := if r = 0 then 2 * k else if r = 1 then 2 * k + 1 else if k = 0 then 0 else if k = 9 then 20 else 2 * k + 1;
+      3 + w * halves div 20;
+    end,
+  viewClickScript: func(unit)
+    begin
+      local g := :GlobalBox(), x := GetPoint(0, unit) - g.left, y := GetPoint(1, unit) - g.top, kh := (g.bottom - g.top - 18) div 3;
+      if y < 17 then
+        begin
+          if x > g.right - g.left - 30 then :ToggleKeys();
+          return true;
+        end;
+      local r := Min(2, (y - 17) div kh), s := kRows[r];
+      for k := 0 to StrLen(s) - 1 do
+        if x >= :EdgeOf(r, k) and x < :EdgeOf(r, k + 1) then
+          begin
+            local c := Ord(s[k]);
+            if c = 62 then :NextWord(1) else if c = 60 then :Erase() else :Letter(c);
+            return true;
+          end;
+      true;
+    end};
+
+// ---- all the clues ----
+bcList := {preallocatedContext: 'listView, viewClass: 74, viewFlags: vVisible + vClickable + vClipping, viewFormat: 1,
+  viewBounds: {left: 0, top: 18, right: 0, bottom: -22}, viewJustify: vjParentFullH + vjParentFullV,
+  kLine: 15, kEdge: 18, first: 0, items: nil,
+  // a line is a word's number, or the text of a heading; the word being filled in sight
+  Fresh: func()
+    begin
+      self.kLine := if easy then 28 else 15;
+      self.kEdge := if easy then 48 else 18;
+      items := ["Across"];
+      for w := 0 to Length(lay.words) - 1 do
+        begin
+          if w = lay.first then AddArraySlot(items, "Down");
+          AddArraySlot(items, w);
+        end;
+      local at := if word >= lay.first then word + 2 else word + 1;
+      first := Max(0, Min(at - :Fits() div 2, :Last()));
+    end,
+  Fits: func() (high - 22 - low) div kLine,
+  Last: func() Max(0, Length(items) - :Fits()),
+  Turn: func(way)
+    begin
+      first := Max(0, Min(first + way * (:Fits() - 1), :Last()));
+      :Dirty();
+    end,
+  viewDrawScript: func()
+    begin
+      if not game or not items then return nil;
+      local w := wide - kEdge, font := if easy then plain12 else plain10, in_ := (kLine - 15) div 2;
+      for k := 0 to Min(:Fits(), Length(items) - first) - 1 do
+        begin
+          local it := items[first + k], y := 2 + k * kLine;
+          if IsString(it) then TextBox(it, {font: bold12, justification: 'left}, SetBounds(6, y + in_, w, y + kLine))
+          else
+            begin
+              if it = word then :DrawShape(MakeRoundRect(1, y, w, y + kLine + 1, 6), {penSize: 1});
+              local full := true;
+              foreach c in lay.words[it].cells do if Ord(game.fill[c]) = 32 then full := nil;
+              TextBox(NumberStr(lay.words[it].no), {font: bold10, justification: 'right}, SetBounds(2, y + in_ + 2, 22, y + kLine + 1));
+              TextBox(:ClueOf(it), {font: font, justification: 'left}, SetBounds(28, y + (if easy and StrFontWidth(:ClueOf(it), font) > w - 46 then 0 else in_ + 2), w - 14, y + kLine + 1));
+              if full then :DrawShape([MakeLine(w - 11, y + in_ + 6, w - 8, y + in_ + 9), MakeLine(w - 8, y + in_ + 9, w - 2, y + in_ + 2)], {penSize: 2});
+            end;
+        end;
+      // the arrows, when there is more than fits
+      local x := wide - kEdge div 2, b := high - 22 - low, s := kEdge div 3;
+      if first > 0 then :DrawShape(MakePolygon([x, 4, x + s, 4 + s * 3 div 2, x - s, 4 + s * 3 div 2, x, 4]), {fillPattern: 5});
+      if first < :Last() then :DrawShape(MakePolygon([x, b - 2, x + s, b - 2 - s * 3 div 2, x - s, b - 2 - s * 3 div 2, x, b - 2]), {fillPattern: 5});
+    end,
+  viewClickScript: func(unit)
+    begin
+      local g := :GlobalBox(), x := GetPoint(0, unit) - g.left, y := GetPoint(1, unit) - g.top;
+      local k := first + (y - 2) div kLine;
+      if x > wide - kEdge then :Turn(if y > (high - 18 - low) div 2 then 1 else -1)
+      else if k < Length(items) and not IsString(items[k]) then
+        begin
+          local w := items[k];
+          :ShowPart('grid);
+          :Choose(w, :FirstOpen(w, lay.words[w].cells[0]));
+        end;
+      true;
+    end};
+
+// ---- choosing a puzzle: the size, the level, and whether some letters are shown ----
+bcPage := {preallocatedContext: 'pageView, viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1,
+  viewBounds: {left: 0, top: 18, right: 0, bottom: -22}, viewJustify: vjParentFullH + vjParentFullV,
+  // where the lines are; closer together on a 240 by 320 screen turned sideways, larger for Easy Touch
+  kSizes: 20, kSize: 26, kLevelsTop: 97, kRow: 22, kText: 3, kBox: 165, kNews: 181, kDelete: 0, kWide: 320,
+  viewSetupFormScript: func() :Fit(),
+  Fit: func()
+    begin
+      local a := if high < 270 or (easy and high < 300) then [3, 22, 68, 19, 0, 125, 138, 320]
+        else if easy and high >= 400 then [22, 40, 132, 40, 11, 260, 286, wide]
+        else if high >= 350 then [20, 28, 104, 24, 4, 180, 202, 320]
+        else [20, 26, 97, 22, 3, 165, 181, 320];
+      foreach i, slot in ['kSizes, 'kSize, 'kLevelsTop, 'kRow, 'kText, 'kBox, 'kNews, 'kWide] do self.(slot) := a[i];
+      // (halfway to the buttons at the foot, away from them all)
+      self.kDelete := (kNews + high - 18 - low) div 2;
+    end,
+  // size k (from 4): two rows of six
+  BoxOfSize: func(k)
+    begin
+      local w := (Min(wide, kWide) - 14) div 6;
+      RelBounds(8 + (k - 4) mod 6 * w, kSizes + (k - 4) div 6 * (kSize + 4), w - 4, kSize);
+    end,
+  SizeFont: func(on) if wide < 300 then plain9 else if on then bold10 else plain10,
+  viewDrawScript: func()
+    begin
+      local w := Min(wide, kWide) - 8, size := settings.size;
+      if kSizes > 16 then TextBox("Grid size", {font: bold12, justification: 'left}, SetBounds(8, 3, w, 19));
+      for k := 4 to 15 do
+        begin
+          local b := :BoxOfSize(k), on := k = size;
+          :DrawShape(MakeRoundRect(b.left, b.top, b.right, b.bottom, 6), {penSize: if on then 3 else 1, fillPattern: 1});
+          :DrawShape(MakeText(k & "x" & k, b.left, b.top, b.right, b.top + kSize div 2 + 4), {font: :SizeFont(on), justification: 'center});
+        end;
+      TextBox(size & "x" & size && "puzzles", {font: bold12, justification: 'left}, SetBounds(8, kLevelsTop - 17, w, kLevelsTop));
+      // (read once: a puzzle of each level, and whether there is any)
+      local found := [nil, nil, nil], any := nil;
+      foreach e in MapCursor(soup:Query({validTest: func(e) e.kind = 'game}), func(e) if e.size = size then e else e.kind) do
+        begin
+          any := true;
+          if IsFrame(e) then found[e.level - 1] := e;
+        end;
+      foreach j, name in kLevels do
+        begin
+          local y := kLevelsTop + j * kRow, on := settings.level = j + 1, t := y + kText;
+          :DrawShape(MakeRoundRect(8, y, w, y + kRow - 2, 6), {penSize: if on then 3 else 1, fillPattern: 1});
+          TextBox(name, {font: bold12, justification: 'left}, SetBounds(18, t, w, y + kRow));
+          TextBox(:Progress(found[j]), {font: plain12, justification: 'right}, SetBounds(18, t, w - 10, y + kRow));
+        end;
+      :DrawShape(MakeRect(10, kBox, 22, kBox + 12), {penSize: 1});
+      if settings.starters then :DrawShape([MakeLine(12, kBox + 5, 15, kBox + 9), MakeLine(15, kBox + 9, 20, kBox + 2)], {penSize: 2});
+      TextBox("Show some starting letters", {font: plain10, justification: 'left}, SetBounds(28, kBox, w, kBox + 14));
+      if gen then
+        begin
+          local all := Length(gen.list);
+          TextBox("Making a puzzle\u2026", {font: bold12, justification: 'left}, SetBounds(8, kNews, w, kNews + 16));
+          :DrawShape(MakeRect(8, kNews + 18, w - 60, kNews + 30), {penSize: 1});
+          :DrawShape(MakeRect(8, kNews + 18, 9 + (w - 69) * gen.best div all, kNews + 30), {fillPattern: 5});
+          :DrawShape(:Button("Cancel", w - 52, kNews + 15, w), nil);
+        end
+      else
+        begin
+          local e := found[settings.level - 1];
+          :DrawShape(:Button("Start Puzzle!", 8, kNews, 92), nil);
+          if e and not e.solved then :DrawShape(:Button("Continue", 98, kNews, 160), nil);
+          :DrawShape(:Button("My Stats", w - 64, kNews, w), nil);
+          if any then :DrawShape(:Button("Delete All Puzzles", w - 112, kDelete, w), nil);
+        end;
+    end,
+  Any: func() soup:Query({validTest: func(e) e.kind = 'game}):Entry(),
+  // a puzzle of the size and level chosen; asked first if one is begun
+  Start: func()
+    begin
+      local e := :Saved(settings.size, settings.level);
+      if e and not e.solved then
+        base:Ask("You have begun a" && settings.size & "x" & settings.size && kLevels[settings.level - 1] && "puzzle. Make a new one in its place?", 'StartNew)
+      else :Make(settings.level);
+    end,
+  Make: func(level)
+    begin
+      gen := nil;
+      :GenStart(settings.size, level);
+      :Dirty();
+      :SetupIdle(100);
+    end,
+  viewIdleScript: func()
+    begin
+      if not gen then return nil;
+      local was := gen.best;
+      if :GenRun() then
+        begin
+          :GenEnd();
+          return nil;
+        end;
+      if gen.best <> was then
+        begin
+          local g := :GlobalBox();
+          :DirtyBox(SetBounds(g.left, g.top + kNews, g.right, g.top + kNews + 34));
+        end;
+      100;
+    end,
+  viewClickScript: func(unit)
+    begin
+      local g := :GlobalBox(), x := GetPoint(0, unit) - g.left, y := GetPoint(1, unit) - g.top, w := Min(wide, kWide) - 8;
+      if easy then
+        begin
+          if :Early(unit) then return true;
+          :Lifted(unit);
+        end;
+      if gen then
+        begin
+          if y >= kNews + 8 and x >= w - 60 then
+            begin
+              gen := nil;
+              :Dirty();
+            end;
+          return true;
+        end;
+      for k := 4 to 15 do
+        begin
+          local b := :BoxOfSize(k);
+          if x >= b.left and x < b.right + 4 and y >= b.top and y < b.bottom + 4 then settings.size := k;
+        end;
+      if y >= kBox - 4 and y < kBox + 18 then settings.starters := not settings.starters;
+      if y >= kLevelsTop and y < kLevelsTop + 3 * kRow and x < w then settings.level := (y - kLevelsTop) div kRow + 1;
+      :Keep(settings);
+      :Dirty();
+      if y >= kNews - 1 and y < kNews + kTall + 2 then
+        begin
+          local e := :Saved(settings.size, settings.level);
+          if x < 95 then :Start()
+          else if x < 164 then begin if e and not e.solved then base:Play(e); end
+          else if x >= w - 68 and x < w + 4 then :ShowPart('stats);
+          return true;
+        end;
+      if y < kDelete - 2 or y >= kDelete + kTall + 4 then return true;
+      if x >= w - 114 and x < w + 4 and :Any() then
+        :Ask("Delete every saved puzzle? They can\u2019t be brought back.", 'DeleteAll);
+      true;
+    end};
+
+// ---- a page to read: longer than the screen, it scrolls ----
+// Its own: name (what ShowPart calls it), Lay (==> how tall it is) and Paint (drawn
+// from y down); leave is the button at its foot.
+bcScroller := {_proto: @protoUpDownScroller, preallocatedContext: 'scroller,
+  // in lines; an arrow is black when there is more that way
+  Fit: func()
+    begin
+      local room := :Room();
+      self.scrollRect := self.dataRect := SetBounds(0, 0, 0, (Max(tall, room) - room + kLine - 1) div kLine + 1);
+      self.viewRect := SetBounds(0, 0, 0, 1);
+      self.yPos := (off + kLine - 1) div kLine;
+      :SetArrow('up, if off > 0 then 'more else 'normal);
+      :SetArrow('down, if off < tall - room then 'more else 'normal);
+    end,
+  scrollAmounts: [|Array|: 4, 4, 8],           // a tap, held, tapped twice
+  ViewScroll2DScript: func(way, extras)
+    begin
+      :Parent():GoTo(off + extras.amount * kLine);      // (the page's own: it must draw itself again)
+      RefreshViews();
+    end};
+bcScrolled := {viewClass: 74, viewFlags: vVisible + vClickable + vClipping, viewFormat: 1,
+  viewBounds: {left: 0, top: 18, right: 0, bottom: -22}, viewJustify: vjParentFullH + vjParentFullV,
+  stepChildren: [|Array|: bcScroller],
+  off: 0, tall: 0, kLine: 14, kFoot: 26, leave: "Done",
+  Room: func() high - 18 - low - kFoot,
+  viewShowScript: func()
+    begin
+      self.kFoot := kTall + 8;
+      tall := :Lay();
+      :GoTo(0);
+    end,
+  GoTo: func(y)
+    begin
+      off := Max(0, Min(y, tall - :Room()));
+      if tall > :Room() then
+        begin
+          scroller:Fit();
+          scroller:Show();
+        end
+      else scroller:Hide();
+      :Dirty();
+    end,
+  Foot: func() Min(:Room(), tall),
+  viewDrawScript: func()
+    begin
+      if shown <> name or (not game and name = 'paused) then return nil;
+      local y := :Foot(), w := wide - 8;
+      :Paint(-off);
+      // (what hangs over the foot)
+      :DrawShape(MakeRect(0, y, wide, y + kFoot), {fillPattern: 1, penPattern: 0});
+      if tall > y then :DrawShape(MakeLine(8, y, w, y), {penSize: 1});
+      :DrawShape(:Button(leave, :Edge(), y + 5, :Edge() + 64), nil);
+    end,
+  // the button's left: in the middle when all of the page is there
+  Edge: func() if tall > :Room() then wide - 72 else wide div 2 - 32,
+  // where the writing ends, at the right
+  Side: func() if tall > :Room() then wide - 30 else wide - 8,
+  // the scroll arrows: nearly a screen
+  Turn: func(way) :GoTo(off + way * (:Room() - 2 * kLine)),
+  viewClickScript: func(unit)
+    begin
+      local g := :GlobalBox(), x := GetPoint(0, unit) - g.left - :Edge();
+      if GetPoint(1, unit) - g.top >= :Foot() and x > -8 and x < 72 then :ShowPart(if name = 'paused then 'grid else back)
+      // (large enough to hit: the upper half of the page, and the lower)
+      else if easy then :Turn(if GetPoint(1, unit) - g.top > :Foot() div 2 then 1 else -1);
+      true;
+    end};
+
+// ---- the statistics ----
+bcStats := {_proto: bcScrolled, preallocatedContext: 'statsView, name: 'stats,
+  stepAllocateContext: [|Array|: 'scroller, bcScroller], scroller: nil,
+  Lay: func()
+    begin
+      :Save();                                  // (it counts what is saved)
+      97 + 13 * 12;
+    end,
+  Paint: func(y)
+    begin
+      local w := :Side(), st := :Stats(), m := w div 2, c := (w - 46) div 3, won := :Won(nil);
+      local open := Length(MapCursor(soup:Query({validTest: func(e) e.kind = 'game and not e.solved}), func(e) true));
+      :Line("Solved", won, 8, y + 2, m - 4);
+      :Line("Revealed", st.lost, 8, y + 15, m - 4);
+      :Line("Unfinished", open, 8, y + 28, m - 4);
+      :Line("In a row", st.run, 8, y + 41, m - 4);
+      :Line("Longest run", st.longest, m + 4, y + 2, w);
+      if :Timed() then :Line("Average time", if won > 0 and st.time > 0 then :Clock(st.time div won) else "-", m + 4, y + 15, w);
+      if :Timed() then :Line("Total time", :Clock(st.time), m + 4, y + 28, w);
+      TextBox(if :Timed() then "How many solved, and your best time" else "How many solved", {font: plain9, justification: 'left}, SetBounds(8, y + 58, w, y + 70));
+      y := y + 85;
+      :DrawShape(MakeLine(8, y - 1, w, y - 1), {penSize: 1});
+      for j := 0 to 2 do
+        begin
+          local l := 46 + j * c;
+          TextBox(kLevels[j], {font: bold9, justification: 'left}, SetBounds(l, y - 13, l + c, y - 1));
+          for k := 0 to 11 do
+            begin
+              local i := k * 3 + j, t := y + k * 12;
+              if j = 0 then TextBox((k + 4) & "x" & (k + 4), {font: bold9, justification: 'left}, SetBounds(8, t, 46, t + 12));
+              TextBox(if st.won[i] > 0 then "" & st.won[i] else "-", {font: plain9, justification: 'left}, SetBounds(l, t, l + c, t + 12));
+              if st.best[i] and :Timed() then TextBox(:Clock(st.best[i]), {font: plain9, justification: 'right}, SetBounds(l, t, l + c - 8, t + 12));
+            end;
+          TextBox("" & :Won(j + 1), {font: bold9, justification: 'left}, SetBounds(l, y + 144, l + c, y + 156));
+        end;
+      TextBox("All", {font: bold9, justification: 'left}, SetBounds(8, y + 144, 46, y + 156));
+    end};
+
+// ---- paused: the puzzle is hidden ----
+bcPaused := {_proto: bcScrolled, preallocatedContext: 'pausedView, name: 'paused, leave: "Continue",
+  stepAllocateContext: [|Array|: 'scroller, bcScroller], scroller: nil,
+  Lay: func() if :Count().given > 0 then 150 else 134,
+  // the letters that are the player's own (not revealed, nor there from the start):
+  // for how many squares, how many are in, and how many of those are right
+  Count: func()
+    begin
+      local own := 0, full := 0, good := 0, given := 0;
+      foreach i in :Which('puzzle) do
+        if :Locked(i) then given := given + 1
+        else
+          begin
+            own := own + 1;
+            if Ord(game.fill[i]) <> 32 then full := full + 1;
+            if game.fill[i] = game.sol[i] then good := good + 1;
+          end;
+      {given: given, own: own, full: full, good: good};
+    end,
+  // a's percentage of b: 0 and 100 only for none and all of them
+  Percent: func(a, b) if a = 0 then 0 else Max(1, 100 * a div b),
+  Paint: func(y)
+    begin
+      local m := (:Side() + 8) div 2, l := m - 80, r := m + 80, k := :Count();
+      TextBox("Paused", {font: bold18, justification: 'center}, SetBounds(0, y + 16, 2 * m, y + 40));
+      if :Timed() then :Line("Your time so far", if game.time then :Clock(game.time) else "-", l, y + 50, r);
+      :Line("Squares to fill in", k.own, l, y + 66, r);
+      :Line("Filled in", k.full && "(" & :Percent(k.full, k.own) & "%)", l, y + 82, r);
+      local good := :Percent(k.good, k.full);
+      :Line("Right", k.good && "(" & good & "%)", l, y + 98, r);
+      :Line("Wrong", (k.full - k.good) && "(" & (if k.full = 0 then 0 else 100 - good) & "%)", l, y + 114, r);
+      if k.given > 0 then :Line("Shown for you", k.given, l, y + 130, r);
+    end};
+// its button, at the right of the title; it keeps the clock
+bcPauser := {preallocatedContext: 'pauser, viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1,
+  viewBounds: {left: 0, top: 0, right: 10, bottom: 16},
+    viewDrawScript: func()
+    begin
+      if :LocalBox().right > 30 then
+        begin
+          :DrawShape(MakeRoundRect(0, 0, 51, 30, 10), {penSize: 2, fillPattern: 1});
+          return :DrawShape([MakeRect(18, 8, 23, 22), MakeRect(28, 8, 33, 22)], {fillPattern: 5, penPattern: 0});
+        end;
+      :DrawShape(MakeRoundRect(0, 1, 21, 16, 8), {penSize: 1});
+      :DrawShape([MakeRect(6, 4, 9, 13), MakeRect(12, 4, 15, 13)], {fillPattern: 5, penPattern: 0});
+    end,
+  viewClickScript: func(unit)
+    begin
+      :Tick(true);
+      if :Playing() then :Pause();
+      true;
+    end,
+  viewIdleScript: func()
+    begin
+      :Tend();
+      if :Playing() then 3000;
+    end};
+
+// ---- Game Information: src/info.txt, all of it ----
+bcInfo := {_proto: bcScrolled, preallocatedContext: 'infoView, name: 'info,
+  stepAllocateContext: [|Array|: 'scroller, bcScroller], scroller: nil,
+  rows: nil,                                    // [text, font, left, top, right, bottom], down the page
+  viewHideScript: func() rows := nil,           // (made again when it is shown)
+  Add: func(text, font, l, y, r)
+    begin
+      local b := TotalTextBounds({text: text, viewFont: font, viewBounds: SetBounds(l, y, r, y)}, nil);
+      AddArraySlot(rows, [text, font, l, y, r, b.bottom]);
+      b.bottom;
+    end,
+  Lay: func()
+    begin
+      rows := [];
+      local y := 6, r := wide - 30;
+      for k := 0 to kPages - 1 do
+        begin
+          y := :Add(:Packed(kInfo, 2 * k), bold14, 8, y, r) + 3;
+          local s := :Packed(kInfo, 2 * k + 1), at := 0, all := StrLen(s);
+          while at < all do
+            begin
+              local e := StrPos(s, "|", at), c := StrPos(s, ": ", at);
+              if not e then e := all;
+              // (a button's name has a column of its own)
+              if c and c - at < 10 then
+                begin
+                  :Add(SubStr(s, at, c - at), bold10, 8, y, 74);
+                  at := c + 2;
+                  y := :Add(SubStr(s, at, e - at), plain10, 74, y, r) + 3;
+                end
+              else
+                begin
+                  // a bullet to a sentence
+                  c := StrPos(s, ". ", at);
+                  if c and c < e then e := c + 1;
+                  :Add("" & Chr(0x2022), plain10, 8, y, 18);
+                  y := :Add(SubStr(s, at, e - at), plain10, 18, y, r) + 3;
+                end;
+              at := e + 1;
+            end;
+          y := y + 9;
+        end;
+      y;
+    end,
+  Paint: func(y)
+    foreach a in rows do
+      if a[5] + y > 0 and a[3] + y < :Room() then
+        TextBox(a[0], {font: a[1], justification: 'left}, SetBounds(a[2], a[3] + y, a[4], a[5] + y))};
+
+// ---- Easy Touch: large buttons ----
+// What its four views share.  Zones gives the buttons, each [text (nil: Paint draws it),
+// left, top, right, bottom, what it does (a method of the base's), with what]; Paint draws
+// the rest.  The one under the pen is black, and does it when the pen leaves it
+// (settings.touch.lift) or at once.
+bcZoned := {viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1, viewBounds: {left: 0, top: 0, right: 10, bottom: 10},
+  spots: nil, down: nil,
+  viewSetupFormScript: func() self.viewBounds := :BoxOf(self),
+  Paint: func() nil,
+  Font: func() bold12,
+  viewDrawScript: func()
+    begin
+      if not easy or (not game and box <> 'bar and box <> 'menu) then return nil;
+      local g := :GlobalBox(), d := :GetDrawBox(), t := d.top - g.top, b := d.bottom - g.top, l := d.left - g.left, r := d.right - g.left;
+      spots := :Zones();
+      :Paint();
+      foreach k, z in spots do
+        if z[0] and z[1] < r and z[3] > l and z[2] < b and z[4] > t then :Big(z[0], z[1] + 2, z[2] + 2, z[3] - 2, z[4] - 2, :Font(), k = down);
+    end,
+  At_: func(x, y)
+    begin
+      foreach k, z in spots do if x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then return k;
+      nil;
+    end,
+  // button k (nil: none) under the pen
+  Press: func(k)
+    begin
+      if k = down then return nil;
+      local g := :GlobalBox(), was := trying;
+      foreach i in [down, k] do
+        if i then
+          begin
+            local z := spots[i];
+            :DirtyBox(SetBounds(g.left + z[1], g.top + z[2], g.left + z[3], g.top + z[4]));
+          end;
+      down := k;
+      trying := if k and spots[k][5] = 'Letter then spots[k][6][0];
+      if trying <> was then gridView:DirtyWord(word);
+      RefreshViews();
+    end,
+  viewClickScript: func(unit)
+    begin
+      if not easy or :Early(unit) then return true;
+      local g := :GlobalBox();
+      :Tick(true);
+      self.spots := :Zones();
+      self.down := nil;
+      :Press(:At_(GetPoint(0, unit) - g.left, GetPoint(1, unit) - g.top));
+      if settings.touch.lift then
+        begin
+          while not StrokeDone(unit) do
+            begin
+              :Press(:At_(GetPoint(4, unit) - g.left, GetPoint(5, unit) - g.top));
+              Sleep(1);
+            end;
+          :Press(:At_(GetPoint(4, unit) - g.left, GetPoint(5, unit) - g.top));
+          :Lifted(unit);                        // (before what may take long)
+        end;
+      local z := if down then spots[down];
+      :Press(nil);
+      if z then Perform(base, z[5], z[6]);
+      if not settings.touch.lift then :Lifted(unit);
+      true;
+    end};
+
+// the puzzle's name, the clue between its arrows, and the word where the grid has no room
+bcHead := {_proto: bcZoned, preallocatedContext: 'headView, box: 'head,
+  kClue: 36,
+  Size: func() Min(25, (:LocalBox().right - 4) div Length(lay.words[word].cells)),
+  Zones: func()
+    begin
+      local w := :LocalBox().right, a := if w < 300 then 36 else 56, b := if strip then 82 else :LocalBox().bottom - 2;
+      local z := [['back, 1, kClue, a, b, 'NextWord, [-1]], ['next, w - a, kClue, w - 1, b, 'NextWord, [1]], [nil, a, kClue, w - a, b, 'ShowPart, ['list]]];
+      if not game.solved then AddArraySlot(z, [if whole then "Keys" else "Grid", w - 114, 0, w - 56, 34, 'Turnabout, []]);
+      if strip then
+        begin
+          local cells := lay.words[word].cells, c := :Size(), l := (w - c * Length(cells)) div 2;
+          foreach k, i in cells do AddArraySlot(z, [nil, l + k * c, 83, l + k * c + c, 112, 'Choose, [word, i]]);
+        end;
+      z;
+    end,
+  Paint: func()
+    begin
+      local w := :LocalBox().right, a := if w < 300 then 40 else 62, h := if strip then 82 else :LocalBox().bottom, room := w - 2 * a;
+      local name := n & "x" & n && kLevels[game.level - 1], s := :ClueOf(word), font := plain12;
+      if w >= 400 then name := title & ":" && name;
+      if game.solved then name := name & ":" && (if game.solved = 'shown then "Revealed" else "Solved");
+      if w > 220 or game.solved then TextBox(name, {font: bold12, justification: 'left}, SetBounds(8, 9, w - (if game.solved then 4 else 118), 28));
+      TextBox(:Heading(word), {font: if w < 300 then bold10 else bold12, justification: 'left}, SetBounds(a, kClue, w - a, kClue + 16));
+      // (as large as fits on two lines, or one)
+      if h > 90 then
+        begin
+          if StrFontWidth(s, plain18) < room * 7 div 4 then font := plain18
+          else if StrFontWidth(s, plain14) < room * 7 div 4 then font := plain14;
+        end
+      else if StrFontWidth(s, plain14) < room then font := plain14;
+      TextBox(s, {font: font, justification: 'left}, SetBounds(a, kClue + (if w < 300 then 14 else 17), w - a, h + 4));
+      if strip then
+        begin
+          local cells := lay.words[word].cells, c := :Size(), l := (w - c * Length(cells)) div 2, t := 84;
+          foreach k, i in cells do
+            begin
+              :DrawShape(MakeRect(l + k * c, t, l + k * c + c + 1, t + c + 1), {penSize: 1});
+              :DrawShape(:Marks(i, l + k * c, t, c), nil);
+            end;
+          foreach k, i in cells do if i = cur then :DrawShape(MakeRect(l + k * c - 1, t - 1, l + k * c + c + 2, t + c + 2), {penSize: 4});
+        end;
+    end};
+
+// the keys: all the letters, or eight
+bcPad := {_proto: bcZoned, preallocatedContext: 'padView, box: 'pad,
+  Font: func() if :LocalBox().bottom < 150 then bold12 else if wide < 300 then bold14 else bold18,
+  Zones: func()
+    begin
+      local w := :LocalBox().right - 2, h := :LocalBox().bottom, z := [], few := settings.touch.eight;
+      local many := if few then 4 else 7, across := w div many, high_ := if few then h * 2 div 5 else h div 4, x := 1 + (w - many * across) div 2;
+      local eight := if few then :Eight();
+      for k := 0 to if few then 7 else 25 do
+        begin
+          local c := if few then eight[k] else k, l := x + k mod many * across, t := k div many * high_;
+          AddArraySlot(z, ["" & Chr(65 + c), l, t, l + across, t + high_, 'Letter, [65 + c]]);
+        end;
+      AddArraySlot(z, ["Undo", if few then x else x + 5 * across, if few then 2 * high_ else 3 * high_, x + many * across, h, 'TakeBack, []]);
+      z;
+    end};
+
+// the buttons at the foot, in place of the status bar
+bcBar := {_proto: bcZoned, preallocatedContext: 'barView, box: 'bar,
+  Font: func() if wide < 300 then bold10 else bold12,
+  Zones: func()
+    begin
+      local w := wide - 2, h := low, x := [0, 12, 31, 55, 79, 90, 100], z := [];
+      foreach k, a in [["i", 'Offer, ['more]], ["New", 'Goto, ['page]], ["Clues", 'Goto, ['list]], ["Check", 'Offer, ['check]], ['mail, 'Offer, ['note]], ["X", 'Quit, []]] do
+        if k <> 4 or (game and (shown = 'grid or shown = 'list)) then
+          AddArraySlot(z, [a[0], 1 + w * x[k] div 100, 0, 1 + w * x[k + 1] div 100, h, a[1], a[2]]);
+      z;
+    end};
+
+// a menu, over the foot of the screen
+bcMenu := {_proto: bcZoned, preallocatedContext: 'menuView, box: 'menu,
+  Font: func() if wide < 300 then bold10 else bold12,
+  Zones: func()
+    begin
+      if not menu then return [];
+      local many := 2, all, z := [], b := :LocalBox();
+      if menu = 'check then
+        begin
+          all := [];
+          foreach k in [0, 4, 1, 5, 2, 6, 8, 9] do AddArraySlot(all, [kChecks[k], 'Checked, [k]]);
+        end
+      else
+        begin
+          if menu = 'note then many := 1;
+          all := if menu = 'note then [["Save to Notepad", 'ToNotepad, []]]
+            else [["Game Information", 'Info, []], ["My Stats", 'ShowPart, ['stats]], ["Easy Touch", 'ShowPart, ['touch]], ["About", 'About, []]];
+        end;
+      AddArraySlot(all, ["Back", nil, []]);
+      local w := (b.right - 8) div many, h := (b.bottom - 8) div ((Length(all) + many - 1) div many);
+      foreach k, a in all do
+        begin
+          local l := 4 + k mod many * w, t := 5 + k div many * h;
+          AddArraySlot(z, [a[0], l, t, if k = Length(all) - 1 then 4 + many * w else l + w, t + h, 'Chosen, [a[1], a[2]]]);
+        end;
+      z;
+    end,
+  Paint: func()
+    begin
+      local b := :LocalBox();
+      :DrawShape(MakeRect(0, 0, b.right, b.bottom + 4), {penSize: 3, fillPattern: 1});
+    end};
+
+// its page: whether it is on, and how
+bcTouch := {_proto: bcScrolled, preallocatedContext: 'touchView, name: 'touch,
+  stepAllocateContext: [|Array|: 'scroller, bcScroller], scroller: nil, row: 40,
+  // a line: what it says, its slot in settings.touch, the choices and what each stands for
+  kChoices: [|Array|: ["Easy Touch", 'on, ["Off", "On"], [nil, true]],
+    ["Keyboard", 'eight, ["All the letters", "Eight letters"], [nil, true]],
+    ["Seconds to wait after a tap", 'wait, ["None", "Half", "One", "Two"], [0, 30, 60, 120]],
+    ["A button works when the pen", 'lift, ["Touches it", "Lifts from it"], [nil, true]],
+    ["Writing in the squares", 'pen, ["Off", "On"], [nil, true]],
+    ["The time, and best times", 'clock, ["Hide", "Show"], [nil, true]]],
+  Lay: func()
+    begin
+      row := Max(42, Min(66, :Room() div 6));
+      if :Touch().on then row * 6 else row + 74;
+    end,
+  Paint: func(y)
+    begin
+      local t := :Touch(), r := :Side();
+      foreach i, a in kChoices do
+        if (i = 0 or t.on) and y + i * row < :Room() and y + i * row + row > 0 then
+          begin
+            local top_ := y + i * row, w := (r - 6) div Length(a[2]), v := t.(a[1]);
+            TextBox(a[0], {font: bold10, justification: 'left}, SetBounds(8, top_ + 2, r, top_ + 15));
+            foreach j, s in a[2] do :Big(s, 6 + j * w + 2, top_ + 16, 6 + j * w + w - 2, top_ + row - 3, if wide < 300 then bold10 else bold12, a[3][j] = v);
+          end;
+      if not t.on then
+        TextBox("Larger keys and buttons, and time to hit them, for hands that shake or are stiff. When it is on, more choices are here.",
+          {font: plain12, justification: 'left}, SetBounds(8, y + row + 6, r, y + row + 74));
+    end,
+  viewClickScript: func(unit)
+    begin
+      if easy and :Early(unit) then return true;
+      local g := :GlobalBox(), x := GetPoint(0, unit) - g.left - 6, y := GetPoint(1, unit) - g.top, t := :Touch(), i := (y + off) div row;
+      :Lifted(unit);
+      if y >= :Foot() then return inherited:viewClickScript(unit);
+      if i >= (if t.on then 6 else 1) or x < 0 or x >= :Side() - 6 then return true;
+      local a := kChoices[i], many := Length(a[3]);
+      t.(a[1]) := a[3][Min(many - 1, x div ((:Side() - 6) div many))];
+      :Keep(settings);
+      if i = 0 then
+        begin
+          easy := t.on;
+          base:Arrange();
+          base:Place();
+          :ShowPart('touch);
+        end
+      else :Dirty();
+      true;
+    end};
+
+// ---- the slip when a puzzle is finished: `slip`, by Finished ----
+bcSlip := {preallocatedContext: 'slipView, viewClass: 74, viewFlags: vVisible + vClickable, viewFormat: 1,
+  viewBounds: {left: 0, top: 0, right: 224, bottom: 176},
+  // (centered here: with viewJustify, TextBox writes where the view would be without it)
+  viewSetupFormScript: func() self.viewBounds := :Box(),
+  Box: func() RelBounds((wide - 224) div 2, (high - 158 - kTall) div 2, 224, 158 + kTall),
+  viewDrawScript: func()
+    begin
+      if not slip then return nil;
+      :DrawShape(MakeRoundRect(0, 0, 224, 158 + kTall, 12), {penSize: 3, fillPattern: 1});
+      TextBox(slip.head, {font: bold14, justification: 'left}, SetBounds(10, 7, 214, 26));
+      TextBox(slip.say, {font: plain10, justification: 'left}, SetBounds(10, 27, 214, 57));
+      foreach i, x in slip.lines do :Line(x[0], x[1], 10, 61 + i * 14, 214);
+      if slip.about then return :DrawShape(:Button("OK", 176, 150, 216), nil);
+      :DrawShape(:Button("My Stats", 8, 150, 68), nil);
+      :DrawShape(:Button("Look at It", 74, 150, 138), nil);
+      :DrawShape(:Button("Next Puzzle", 144, 150, 216), nil);
+    end,
+  viewClickScript: func(unit)
+    begin
+      if easy and :Early(unit) then return true;
+      local g := :GlobalBox(), x := GetPoint(0, unit) - g.left;
+      if GetPoint(1, unit) - g.top >= 146 then
+        if slip.about then slipView:Hide() else if x < 71 then :ShowPart('stats) else if x < 141 then slipView:Hide() else :NewGame();
+      true;
+    end};
+
+// ---- the status bar: the clock, the i, five buttons, the close box ----
+// (on a screen less than 300 wide there is no room for the clock, nor for the word Keyboard)
+bcStatus := {_proto: @protoStatus, preallocatedContext: 'statusBar,
+  stepAllocateContext: [|Array|: 'actionButton, bcAction], actionButton: nil,
+  kWide: [|Array|: bcAction, bcI, bcNew, bcClues, bcCheck, bcKeyboard, bcEasy],
+  kNarrow: [|Array|: bcAction, {_proto: bcI, viewBounds: {left: 3, top: 3, right: 16, bottom: 16}}, {_proto: bcNew, viewBounds: {left: 18, top: 3, right: 44, bottom: 16}},
+    {_proto: bcClues, viewBounds: {left: 46, top: 3, right: 77, bottom: 16}}, {_proto: bcCheck, viewBounds: {left: 79, top: 3, right: 113, bottom: 16}},
+    bcKeyPicture, {_proto: bcEasy, viewBounds: {left: 140, top: 3, right: 198, bottom: 16}}],
+  kClose: [|Array|: {_proto: @protoCancelButton, viewBounds: {left: -19, top: -16, right: -6, bottom: -3}}],
+  viewSetupChildrenScript: func()
+    if base.wide < 300 then
+      begin
+        self.viewChildren := kClose;
+        self.stepChildren := kNarrow;
+      end
+    else self.stepChildren := kWide};
+// the Action button, left of the close box (its sibling: so it is the first)
+bcAction := {_proto: @protoRoutingSlip, preallocatedContext: 'actionButton,
+  viewJustify: vjCenterH + vjCenterV + vjSiblingLeftH, viewBounds: {left: -21, top: 2, right: -4, bottom: 15}};
+bcI := {_proto: @protoInfoButton, viewJustify: vjCenterH + vjCenterV, viewBounds: {left: 25, top: 3, right: 38, bottom: 16},
+  DoInfoAbout: func() base:About(),
+  GenInfoAuxItems: func() ["Game Information", "My Stats"],
+  DoInfoAux: func(items, k) if k = 0 then base:Info() else if not gen then base:ShowPart('stats)};
+bcNew := {_proto: @protoTextButton, viewJustify: vjCenterH + vjCenterV, viewBounds: {left: 41, top: 3, right: 69, bottom: 16},
+  text: "New", buttonClickScript: func() if not gen then base:Switch('page)};
+bcClues := {_proto: bcNew, viewBounds: {left: 72, top: 3, right: 104, bottom: 16},
+  text: "Clues", buttonClickScript: func() base:Switch('list)};
+bcCheck := {_proto: bcNew, viewBounds: {left: 107, top: 3, right: 141, bottom: 16},
+  text: "Check", buttonClickScript: func() if game and shown = 'grid then :PopupMenu(kChecks, nil),
+  pickActionScript: func(k) base:Checked(k)};
+bcKeyboard := {_proto: bcNew, viewBounds: {left: 144, top: 3, right: 196, bottom: 16},
+  text: "Keyboard", buttonClickScript: func() if shown = 'grid then base:ToggleKeys()};
+bcEasy := {_proto: bcNew, viewBounds: {left: 199, top: 3, right: 259, bottom: 16},
+  text: "Easy Touch", buttonClickScript: func() if not gen then base:Switch('touch)};
+bcKeyPicture := {_proto: @protoKeyboardButton, viewBounds: {left: 115, top: 3, right: 138, bottom: 16},
+  buttonClickScript: func() if shown = 'grid then base:ToggleKeys()};

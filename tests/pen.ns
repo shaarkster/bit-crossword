@@ -1,0 +1,86 @@
+// Letters written in the squares with the pen, read by the Newton's own
+// recognizer.
+HostInclude("drive.ns");
+HostInclude("penhelpers.ns");
+bcFails := 0;
+is := func(what, ok) begin if not ok then bcFails := bcFails + 1; call bcCheckThat with (what, ok); end;
+// the middle of a square, on the screen
+place := func(i)
+  begin
+    local a := call bcApp with (), g := a.gridView:GlobalBox();
+    {x: g.left + 2 + (i mod a.n) * a.cell, y: g.top + 2 + (i div a.n) * a.cell};
+  end;
+wait := func(ticks, andThen)
+  begin
+    local start := Ticks();
+    call waitFor with ("a pause", func() Ticks() - start > ticks, andThen, 20);
+  end;
+fillAt := func(i) SubStr((call bcApp with ()).game.fill, i, 1);
+// (a puzzle with a word across of four letters or more: another until there is one)
+write := func(t)
+  begin
+    local a := call bcApp with (), w := nil;
+    foreach v in a.lay.words do if not w and not v.down and Length(v.cells) >= 4 then w := v.cells;
+    if not w then return call bcMake with (5, 1, write);
+    if a.settings.keys then a:ToggleKeys();
+    a.gridView.Letters := func(w) begin Print("read: " & w); inherited:Letters(w); end;
+    a:Choose(a.lay.across[w[0]], w[0]);
+    local p := call place with (w[0]);
+    call wait with (90, func()
+      begin
+        call penWriteWord with ("t", p.x + 12, p.y + 33);
+        call waitFor with ("a t", func() StrEqual(call fillAt with (w[0]), "T"), func()
+          begin
+            call is with ("a written t is a T in its square", StrEqual(call fillAt with (w[0]), "T"));
+            call is with ("and the next square is chosen", a.cur = w[1]);
+            RefreshViews();
+            ScreenSnapshot("pen.pgm");
+            local q := call place with (w[2]);
+            call penWriteWord with ("o", q.x + 12, q.y + 30);
+            call waitFor with ("an o", func() StrEqual(call fillAt with (w[2]), "O"), func()
+              begin
+                Print(a.game.fill);
+                call is with ("an o in a square not chosen", StrEqual(call fillAt with (w[2]), "O"));
+                call wait with (90, func()
+                  begin
+                    // an upright line: an I
+                    local r := call place with (w[1]);
+                    call penStroke with ([r.x + 20, r.y + 7, r.x + 20, r.y + 14, r.x + 20, r.y + 21, r.x + 20, r.y + 28, r.x + 20, r.y + 34]);
+                    call waitFor with ("an i", func() StrEqual(call fillAt with (w[1]), "I"), func()
+                      begin
+                        call is with ("a line is an I", StrEqual(call fillAt with (w[1]), "I"));
+                        call wait with (90, func()
+                          begin
+                            // a scrub over the first square
+                            local z := call place with (w[0]);
+                            local pts := [];
+                            for k := 0 to 8 do begin AddArraySlot(pts, z.x + 5 + k * 4); AddArraySlot(pts, z.y + (if BAND(k, 1) = 1 then 8 else 34)); end;
+                            call penStroke with (call penPath with (pts));
+                            call waitFor with ("a scrub", func() StrEqual(call fillAt with (w[0]), " "), func()
+                              begin
+                                call is with ("a scrub empties it", StrEqual(call fillAt with (w[0]), " "));
+                                RefreshViews();
+                                ScreenSnapshot("pen2.pgm");
+                                call wait with (90, func()
+                                  begin
+                                    // an H in three strokes, the uprights first
+                                    local h := call place with (w[3]), x := h.x, y := h.y;
+                                    call penStroke with ([x + 10, y + 7, x + 10, y + 14, x + 10, y + 21, x + 10, y + 28, x + 10, y + 34]);
+                                    call penStroke with ([x + 28, y + 7, x + 28, y + 14, x + 28, y + 21, x + 28, y + 28, x + 28, y + 34]);
+                                    call penStroke with ([x + 10, y + 20, x + 16, y + 20, x + 22, y + 20, x + 28, y + 20]);
+                                    call waitFor with ("an h", func() not StrEqual(call fillAt with (w[3]), " "), func()
+                                      begin
+                                        call is with ("an H of three strokes", StrEqual(call fillAt with (w[3]), "H"));
+                                Print("pen: done, " & bcFails & " failed");
+                                HostQuit();
+                                      end, 8);
+                                  end);
+                              end, 8);
+                          end);
+                      end, 8);
+                  end);
+              end, 8);
+          end, 8);
+      end);
+  end;
+call bcOpen with (func() call bcMake with (5, 1, write));

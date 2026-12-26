@@ -1,0 +1,36 @@
+// What the tests share (run_tests.py puts it beside each): the application
+// opened, and taps in it by place.
+HostInclude("common.ns");
+bc := '|BitCrossword:cmrichmond|;
+bcApp := func() GetRoot().(bc);
+bcCheckThat := func(what, ok) Print("CHECK " & (if ok then "ok " else "FAILED ") & what);
+// a tap at a place in a view
+bcTap := func(v, x, y) begin local g := v:GlobalBox(); call tapAt with (g.left + x, g.top + y); end;
+bcSquare := func(i)
+  begin
+    local a := call bcApp with (), g := a.gridView:GlobalBox();
+    if i div a.n < a.firstRow or i div a.n >= a.firstRow + a.rows then a:Choose(0, i);
+    call tapAt with (g.left + 2 + (i mod a.n) * a.cell + a.cell div 2, g.top + 2 + (i div a.n - a.firstRow) * a.cell + a.cell div 2);
+  end;
+// a puzzle made through the page's own taps, then andThen(ticks)
+bcMake := func(size, level, andThen)
+  begin
+    local a := call bcApp with ();
+    if a.shown <> 'page then a:ShowPart('page);
+    local e := a:Saved(size, level);
+    if e then EntryRemoveFromSoup(e);
+    local b := a.pageView:BoxOfSize(size);
+    call bcTap with (a.pageView, b.left + 8, b.top + 8);
+    call bcTap with (a.pageView, 60, a.pageView.kLevelsTop + (level - 1) * a.pageView.kRow + 8);
+    call bcTap with (a.pageView, 40, a.pageView.kNews + 8);
+    local start := Ticks();
+    call waitFor with ("made " & size, func() a.shown = 'grid, func() call andThen with (Ticks() - start), 60);
+  end;
+bcOpen := func(andThen)
+  call waitFor with ("application", func() call bcApp with (),
+    func()
+      begin
+        local a := call bcApp with ();
+        if not a.viewCObject then a:Toggle();       // (as the Extras Drawer does)
+        call waitFor with ("open", func() a.viewCObject and a.shown, andThen, 20);
+      end, 30);

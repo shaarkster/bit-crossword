@@ -1,0 +1,258 @@
+// Easy Touch used as a person does: turned on, its keys, arrows, menus and choices
+// tapped with the pen, and turned off again.
+HostInclude("drive.ns");
+bcFails := 0;
+is := func(what, ok) begin if not ok then bcFails := bcFails + 1; call bcCheckThat with (what, ok); end;
+shot := func(name) begin RefreshViews(); ScreenSnapshot(name & ".pgm"); end;
+done := func() begin Print("easy: done, " & bcFails & " failed"); HostQuit(); end;
+// the button of a view that does this, with this: where its middle is, on the screen
+spot := func(v, does, arg)
+  begin
+    local g := v:GlobalBox();
+    foreach z in v:Zones() do
+      if z[5] = does and (not arg or z[6][0] = arg) then return [g.left + (z[1] + z[3]) div 2, g.top + (z[2] + z[4]) div 2];
+    Print("no button" && does);
+    [0, 0];
+  end;
+hit := func(v, does, arg) begin local p := call spot with (v, does, arg); call tapAt with (p[0], p[1]); end;
+pick := func(text)
+  begin
+    local v := (call bcApp with ()).menuView, g := v:GlobalBox(), at := nil;
+    foreach z in v:Zones() do if StrEqual(z[0], text) then at := z;
+    if at then call tapAt with (g.left + (at[1] + at[3]) div 2, g.top + (at[2] + at[4]) div 2) else Print("not in the menu:" && text);
+  end;
+choice := func(i, j)
+  begin
+    local a := call bcApp with (), v := a.touchView, many := Length(v.kChoices[i][2]), w := (v:Side() - 6) div many;
+    if (i + 1) * v.row - v.off > v:Room() then v:GoTo(9999);
+    call bcTap with (v, 6 + j * w + w div 2, i * v.row - v.off + v.row div 2 + 6);
+    a.tapped := nil;
+  end;
+at := func(s, i) SubStr(s, i, 1);
+
+// every button of a view inside it, none over another, each as large as it should be
+laid := func(v, wide, high)
+  begin
+    local b := v:LocalBox(), z := v:Zones(), ok := Length(z) > 0;
+    foreach i, p in z do
+      begin
+        if p[1] < 0 or p[2] < 0 or p[3] > b.right or p[4] > b.bottom + 1 then ok := nil;
+        if p[0] and (p[3] - p[1] < wide or p[4] - p[2] < high) then ok := nil;
+        for j := 0 to i - 1 do
+          begin
+            local q := z[j];
+            if p[1] < q[3] and q[1] < p[3] and p[2] < q[4] and q[2] < p[4] then ok := nil;
+          end;
+      end;
+    ok;
+  end;
+
+use := func()
+  begin
+    local a := call bcApp with (), w := a.lay.words[0].cells, sol := a.game.sol, touch := a.settings.touch;
+    call is with ("the status bar is away, the large buttons there", not Visible(a.statusBar) and Visible(a.barView) and Visible(a.padView) and Visible(a.headView));
+    call is with ("the grid, or only the word", if a.strip then not Visible(a.gridView) else Visible(a.gridView) and a.rows * a.cell >= 80);
+    call is with ("the keys are large", call laid with (a.padView, 30, 26));
+    call is with ("the arrows are", call laid with (a.headView, 34, 34));
+    call is with ("the buttons are", call laid with (a.barView, 23, 30));
+    call is with ("nothing over anything else", a.headBox.bottom <= a.padBox.bottom and a.padBox.bottom <= a.barBox.top
+      and (a.strip or a.gridBox.bottom <= a.barBox.top + 1));
+    call shot with ("easy-play");
+    // a key, and at once another
+    a:Choose(0, w[0]);
+    a.tapped := nil;
+    call hit with (a.padView, 'Letter, Ord(sol[w[0]]));
+    call is with ("a key fills the square and goes on", a.game.fill[w[0]] = sol[w[0]] and a.cur = w[1]);
+    call hit with (a.padView, 'Letter, 81);
+    call is with ("a tap too soon is not taken", a.cur = w[1] and Ord(a.game.fill[w[1]]) = 32);
+    call hit with (a.headView, 'NextWord, 1);
+    call is with ("nor on another button", a.word = 0);
+    a.tapped := Ticks() - 31;
+    call hit with (a.padView, 'Letter, 81);
+    call is with ("half a second later it is", a.game.fill[w[1]] = $Q);
+    // the Newton slow to do what was tapped: the time that took is no part of the half second
+    a.tapped := nil;
+    a.NextWord := func(way) Sleep(45);
+    call hit with (a.headView, 'NextWord, 1);
+    RemoveSlot(a, 'NextWord);
+    a:Choose(0, w[1]);
+    call hit with (a.padView, 'Letter, 90);
+    call is with ("nor is a tap lost because the last one took long", a.game.fill[w[1]] = $Z);
+    a:TakeBack();
+    a.tapped := Ticks() - 31;
+    // slid from one key to another, then off them all
+    a.tapped := nil;
+    a:Choose(0, w[1]);
+    local p := call spot with (a.padView, 'Letter, 65), q := call spot with (a.padView, 'Letter, 66), k := Length(a.undos);
+    a.padView:Zones();
+    a.padView.spots := a.padView:Zones();
+    a.padView:Press(0);
+    call is with ("the key under the pen shows its letter, and does nothing yet", a.trying = 65 and a.game.fill[w[1]] = $Q);
+    call shot with ("easy-press");
+    a.padView:Press(1);
+    call is with ("slid to the next, that one's", a.trying = 66);
+    a.padView:Press(nil);
+    call is with ("slid off, none", not a.trying and Length(a.undos) = k and a.game.fill[w[1]] = $Q);
+    PenDown(p[0], p[1]); PenMove(q[0], q[1]); PenUp(); IdleStrokes();
+    call is with ("the pen lifted from another key: that one", a.game.fill[w[1]] = $B);
+    a.tapped := nil;
+    // taken back
+    call hit with (a.padView, 'TakeBack, nil);
+    call is with ("Undo gives the letter before", a.game.fill[w[1]] = $Q and a.cur = w[1]);
+    a.tapped := nil;
+    call hit with (a.padView, 'TakeBack, nil);
+    call is with ("again, the empty square", Ord(a.game.fill[w[1]]) = 32);
+    a.tapped := nil;
+    call hit with (a.padView, 'TakeBack, nil);
+    call is with ("and the first letter", Ord(a.game.fill[w[0]]) = 32 and a.cur = w[0]);
+    a.tapped := nil;
+    a:Letter(65);
+    a.undos := [];
+    call hit with (a.padView, 'TakeBack, nil);
+    call is with ("with none to take back it rubs out", Ord(a.game.fill[w[0]]) = 32 and Length(a.undos) = 0);
+    // the arrows and the menus
+    a.tapped := nil;
+    call hit with (a.headView, 'NextWord, 1);
+    call is with ("the arrow is the next word", a.word = 1);
+    touch.wait := 0;
+    call hit with (a.headView, 'NextWord, -1);
+    call is with ("and back", a.word = 0);
+    if a.strip then
+      begin
+        call hit with (a.headView, 'Choose, nil);
+        call is with ("a square of the word tapped", a.cur = w[0]);
+      end;
+    a:Letter(if sol[w[0]] = $Q then 90 else 81);
+    foreach what in ['more, 'note, 'check] do
+      begin
+        call hit with (a.barView, 'Offer, what);
+        call is with ("a menu of large buttons: " & what, a.menu = what and Visible(a.menuView) and call laid with (a.menuView, 70, 30));
+        foreach z in a.menuView:Zones() do if StrFontWidth(z[0], a.menuView:Font()) > z[3] - z[1] - 6 then call is with ("room for " & z[0], nil);
+        call shot with ("easy-menu" & Length(a.menuView:Zones()));
+      end;
+    call pick with ("Check word");
+    call is with ("a wrong letter is marked", Ord(a.game.mark[w[0]]) = 120 and not Visible(a.menuView));
+    call hit with (a.barView, 'Offer, 'check);
+    call pick with ("Back");
+    call is with ("Back puts the menu away", not a.menu and not Visible(a.menuView));
+    call hit with (a.barView, 'Offer, 'check);
+    call hit with (a.barView, 'Offer, 'check);
+    call is with ("and so does its button", not a.menu and not Visible(a.menuView));
+    // the whole grid
+    call hit with (a.headView, 'Turnabout, nil);
+    call is with ("Grid shows it, without the keys", Visible(a.gridView) and not Visible(a.padView) and a.gridBox.bottom <= a.barBox.top + 1);
+    call shot with ("easy-grid");
+    local s := a.lay.words[1].cells[1];
+    call bcSquare with (s);
+    call is with ("a tap chooses a word, at an empty square", SetContains(a.lay.words[a.word].cells, s) and Ord(a.game.fill[a.cur]) = 32);
+    a.tapped := nil;
+    if a.cur <> s then call bcSquare with (s);
+    call is with ("and in it, the square itself", a.cur = s);
+    local g := a.gridView:GlobalBox(), fill := Clone(a.game.fill);
+    PenDown(g.left + 8, g.top + 8); PenMove(g.left + 9, g.top + 30); PenUp(); IdleStrokes();
+    call is with ("writing is not read", StrEqual(a.game.fill, fill));
+    call hit with (a.headView, 'Turnabout, nil);
+    call is with ("Keys brings them back", Visible(a.padView));
+    // eight letters
+    touch.eight := true;
+    a:ShowPart('grid);
+    local ok := true;
+    foreach i in a:Which('puzzle) do
+      begin
+        a.cur := i;
+        local e := a:Eight();
+        if Length(e) <> 8 or not SetContains(e, Ord(sol[i]) - 65) then ok := nil;
+        for k := 1 to 7 do if e[k] <= e[k - 1] then ok := nil;
+      end;
+    call is with ("eight letters, in order, the right one among them", ok);
+    a:Choose(0, w[0]);
+    call is with ("and larger still", call laid with (a.padView, 50, 24));
+    call shot with ("easy-eight");
+    call hit with (a.padView, 'Letter, Ord(sol[w[0]]));
+    call is with ("one put in", a.game.fill[w[0]] = sol[w[0]]);
+    touch.eight := nil;
+    // the other pages
+    call hit with (a.barView, 'Goto, 'list);
+    call is with ("Clues", a.shown = 'list and Visible(a.titleView));
+    call shot with ("easy-clues");
+    call bcTap with (a.listView, 60, 2 + a.listView.kLine * 3 div 2);
+    call is with ("a clue tapped is gone to", a.shown = 'grid and a.word = 0);
+    call hit with (a.barView, 'Goto, 'page);
+    call is with ("New", a.shown = 'page and a.pageView.kDelete + a.kTall + 8 <= a.high - 18 - a.low and a.pageView.kDelete >= a.pageView.kNews + a.kTall + 8);
+    call shot with ("easy-page");
+    a:ShowPart('info); call shot with ("easy-info");
+    local o := a.infoView.off;
+    call bcTap with (a.infoView, 60, a.infoView:Foot() - 10);
+    call is with ("its lower half tapped, it goes on", a.infoView.off > o);
+    a:ShowPart('stats); call shot with ("easy-stats");
+    call play with ();
+  end;
+play := func()
+  begin
+    local a := call bcApp with (), sol;
+    a:ShowPart('grid);
+    call bcTap with (a.pauser, 20, 14);
+    call is with ("the pause button", a.shown = 'paused);
+    call shot with ("easy-paused");
+    call bcTap with (a.pausedView, a.pausedView:Edge() + 30, a.pausedView:Foot() + 12);
+    call is with ("Continue", a.shown = 'grid);
+    // kept, two seconds after a letter
+    a:Choose(1, a.lay.words[1].cells[0]);
+    call hit with (a.padView, 'Letter, 75);
+    call waitFor with ("saved", func() not a.unsaved, func()
+      begin
+        call is with ("saved by itself", not a.unsaved);
+        // every letter but one right: put right over the wrong one, it is solved
+        sol := a.game.sol;
+        local all := a:Which('puzzle);
+        foreach k, i in all do begin a.game.fill[i] := if k = 0 then (if sol[i] = $Q then $Z else $Q) else sol[i]; a.game.mark[i] := Chr(32); end;
+        a:Choose(0, a.lay.words[0].cells[0]);
+        call hit with (a.padView, 'Letter, Ord(sol[a.cur]));
+        call is with ("the wrong letter put right, it is solved", a.game.solved = true and Visible(a.slipView));
+        call is with ("and the keys give way to the grid", Visible(a.gridView) and not Visible(a.padView));
+        call shot with ("easy-solved");
+        local timed := nil;
+        foreach l in a.slip.lines do if StrPos(l[0], "time", 0) then timed := true;
+        call is with ("no time is told", not timed and not StrPos(a.slip.say, " in ", 0));
+        a.slipView:Hide();
+        // its page
+        call hit with (a.barView, 'Offer, 'more);
+        call pick with ("Easy Touch");
+        call is with ("its page", a.shown = 'touch and a.touchView.tall = 6 * a.touchView.row);
+        call shot with ("easy-choices");
+        call choice with (2, 2);
+        call is with ("a second to wait", a.settings.touch.wait = 60);
+        call choice with (5, 1);
+        call is with ("the time shown", a:Timed());
+        call choice with (4, 1);
+        call choice with (3, 0);
+        call is with ("writing, and at a touch", a.settings.touch.pen and not a.settings.touch.lift);
+        // closed and opened
+        a:Close();
+        a:Open();
+        call is with ("kept over a close", a.easy and a.settings.touch.wait = 60 and Visible(a.barView) and not Visible(a.statusBar));
+        a:ShowPart('touch);
+        a.touchView:GoTo(0);
+        call choice with (0, 0);
+        call is with ("turned off", not a.easy and Visible(a.statusBar) and not Visible(a.barView) and a.shown = 'touch and a.low = 22);
+        call shot with ("easy-off");
+        a:ShowPart('grid);
+        call is with ("all as it was", Visible(a.clueView) and Visible(a.gridView) and not Visible(a.headView) and Visible(a.titleView) and a.gridBox.bottom <= a.high - 22);
+        call shot with ("easy-after");
+        call done with ();
+      end, 6);
+  end;
+
+call bcOpen with (func() call bcMake with (9, 1, func(t)
+  begin
+    local a := call bcApp with ();
+    a:ShowPart('touch);
+    call is with ("off at first", not a.easy);
+    call shot with ("easy-first");
+    call choice with (0, 1);
+    call is with ("turned on", a.easy and a.shown = 'touch);
+    call bcTap with (a.touchView, a.touchView:Edge() + 30, a.touchView:Foot() + 10);
+    call is with ("Done goes back", a.shown = 'grid);
+    a.tapped := nil;
+    call use with ();
+  end));

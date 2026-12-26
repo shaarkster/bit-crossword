@@ -1,0 +1,1622 @@
+# Bit Crossword's words: WORD|easy clue|hard clue. A * marks a less common word,
+# which Easy puzzles leave out. 3 to 9 letters, plain ASCII. python3 build.py uses it.
+
+# 3 letters
+ACE|High card|Serve nobody can return
+ACT|Do something|Part of a play
+AGE|How old you are|It only ever goes up
+AGO|In the past|Back in time
+AID|Help|First thing in a medical kit
+AIM|Point at a target|Goal
+AIR|What we breathe|Tune
+ALE|Kind of beer|Pub order
+ANT|Tiny picnic pest|Colony worker
+APE|Gorilla, for example|Copy
+ARC|Part of a circle|Rainbow's shape
+ARM|It has an elbow|Supply with weapons
+ART|Paintings and drawings|Gallery contents
+ASH|What a fire leaves|Tree used for bats
+ASK|Put a question|Not tell
+AWE*|Great wonder|Feeling in a cathedral
+AXE|Wood chopper|Suddenly dismiss
+BAG|Shopping holder|It might be let out of the cat
+BAT|Night flier|Cave hanger
+BAY|Place for ships|Howl at the moon
+BED|You sleep in it|Garden plot
+BEE|Honey maker|Spelling contest
+BET|Gamble|Money on a horse
+BOW|It goes with an arrow|Archer's or violinist's need
+BOX|Cardboard container|Fight with gloves
+BOY|Young man|Buoy sounds like one
+BUD|Flower before it opens|Pal
+BUS|School transport|It has many stops
+CAB|Taxi|Truck driver's place
+CAN|Tin for soup|Is able to
+CAP|Baseball hat|Upper limit
+CAR|It goes in a garage|Part of a train
+CAT|Pet that purrs|Owner of nine lives
+COG*|Tooth on a gear|Minor part of the machine
+COT|Folding bed|Camp sleeper
+COW|Farm animal that moos|Milk source
+CRY|Shed tears|Shout
+CUB|Baby bear|Chicago player
+CUP|Tea holder|Eight ounces
+DAM|Beaver's work|It holds the river back
+DEN*|Lion's home|Family room
+DEW*|Drops on morning grass|Dawn moisture
+DIG|Use a shovel|Archaeologist's project
+DOG|Pet that barks|Follow closely
+DOT|Small round spot|Part of an i
+DRY|Not wet|Like some humor
+DUE|Owed|When the library wants it
+DYE*|Color for cloth|Change locks?
+EAR|You hear with it|It may be on the corn
+EAT|Have a meal|Really bother
+EEL|Long, slippery fish|One hard to hold
+EGG|Hen's product|Urge, with "on"
+EGO*|Sense of self|It may need stroking
+ELF|Santa's helper|Shoemaker's helper
+ELK*|Large deer|Wapiti
+ELM*|Shade tree|Nightmare street
+END|Finish|Last part
+ERA*|Period of history|Long time
+EVE|Day before a holiday|First lady
+EYE|You see with it|Center of a storm
+FAN|It keeps you cool|Cheering supporter
+FAR|Not near|A long way off
+FIG*|Fruit in a cookie|Its leaves were early clothes
+FIN|Shark's back part|Swimmer's steerer
+FIR*|Christmas tree|Evergreen
+FLU|Winter illness|Reason for a shot
+FLY|Travel by air|Unwelcome guest in soup
+FOG|Thick mist|It came on little cat feet
+FOX|Sly red animal|Henhouse raider
+FUN|A good time|Party promise
+GAP|Space between things|Jeans store
+GAS|Fuel for a car|Helium, for one
+GEM|Diamond or ruby|Jeweler's stone
+GUM|You chew it|It holds your teeth
+GYM|Place to exercise|Where to find dumbbells
+HAT|It goes on your head|Magician's prop
+HAY|Food for horses|Make it while the sun shines
+HEN|Mother chicken|She may brood
+HIP|Joint above the leg|Cool
+HOG|Greedy pig|Take more than a share of
+HOP|Jump on one foot|Move like a rabbit
+HUB|Middle of a wheel|Airline's center
+HUG|Warm squeeze|Bear's embrace
+HUT|Small, simple house|Pizza place?
+ICE|Frozen water|Diamonds, in slang
+INK|It is in a pen|Squid's defense
+INN|Small hotel|It was full in Bethlehem
+ION*|Charged particle|Atom that lost or gained
+IVY|Climbing plant|Kind of league
+JAM|Spread for toast|Traffic problem
+JAR|Pickle container|Shake up
+JAW|It moves when you chew|Chin setting
+JET|Fast plane|Deep black
+JOY|Great happiness|Ode subject
+KEG|Small barrel|Party barrel
+KEY|It opens a lock|Piano part
+KIT|Set of parts to build|Baby fox
+LAB|Scientist's room|Popular retriever
+LAP|Where a cat may sit|Once around the track
+LAW|Police uphold it|Attorney's field
+LEG|You stand on it|Part of a journey
+LID|Top of a jar|Blinker
+LIE|Untrue story|Tell tales
+LOG|Fireplace wood|Captain's record
+MAP|It shows the way|Folded guide
+MAT|Wipe your feet on it|Wrestler's surface
+MOP|Floor cleaner|Unruly hair
+MUD|Wet dirt|Pig's delight
+MUG|Coffee holder|Face, in slang
+NAP|Short sleep|Kindergarten break
+NET|It catches fish|Court divider
+NIB*|Point of a pen|Where the ink comes out
+NOD|Say yes without words|Drift off
+NUT|Squirrel's food|Bolt's partner
+OAK|Acorn tree|Tree that starts very small
+OAR|It rows a boat|Galley need
+OAT|Breakfast grain|Bit of horse feed
+OIL|It comes from wells|Squeaky wheel's need
+OLD|Not new|Like Methuselah
+ORB*|Ball or globe|Heavenly body
+ORE*|Rock with metal in it|Miner's find
+OUR|Belonging to us|Not their
+OWE*|Have to pay|Be in the red
+OWL|Bird that hoots|Wise flier
+OWN|Have|Possess
+PAN|You fry in it|Give a bad review
+PAW|Dog's foot|Handle clumsily
+PEA|Small green vegetable|Princess's problem
+PEG*|Tent holder|Cribbage need
+PEN|You write with it|Pigs' place
+PET|Dog or cat|Stroke
+PIE|Apple dessert|Chart type
+PIG|Farm animal that oinks|Mud lover
+PIN|Sharp little fastener|One of ten in an alley
+PIT|Deep hole|Peach's center
+POD|Pea holder|Group of whales
+POT|Cooking container|Poker prize
+PUB|British bar|Darts place
+RAG|Cleaning cloth|Kind of time for Joplin
+RAM|Male sheep|Hit head-on
+RAT|Large relative of a mouse|One leaving a sinking ship
+RAW|Not cooked|Like sushi, often
+RAY|Beam of sunlight|Flat fish
+RED|Color of a tomato|Stop light
+RIB*|Bone in your chest|Tease
+RIM|Edge of a cup|Basketball hoop
+ROD|Fishing need|Part of a reel pair
+ROW|Line of seats|Use oars
+RUB|Polish with a cloth|Genie-calling action
+RUG|Small carpet|One might be pulled out
+RUM|Pirate's drink|Mojito ingredient
+RUN|Go faster than a walk|Stocking problem
+RYE|Bread for a deli sandwich|Catcher's field
+SAP*|Tree's sticky juice|Maple syrup, at first
+SAW|Tool with teeth|Noticed
+SEA|Salty water|There are seven, it is said
+SET|Put down|Part of a tennis match
+SHY|Not bold|Like a violet?
+SIP|Small drink|Not a gulp
+SIR|Polite word for a man|Knight's title
+SKI|Go down a snowy hill|One of a pair on a slope
+SKY|It is blue above you|Limit, in a saying
+SLY|Like a fox|Cunning
+SOB|Cry hard|Weep noisily
+SON|Boy child|Mother's boy
+SPA*|Place to relax|Massage place
+SPY|Secret agent|Bond, for one
+SUM|Answer in addition|Total
+SUN|It shines by day|Our nearest star
+TAP|Water comes from it|Dance with noisy shoes
+TAR|Sticky road stuff|Sailor
+TAX|Money for the government|April payment
+TEA|Hot drink with leaves|Boston Harbor dumping
+TEN|Number after nine|Perfect score
+TIE|Men's neckwear|Result with no winner
+TIN|Metal for cans|Woodman's metal
+TIP|Extra for the waiter|Useful hint
+TOE|One of ten on your feet|Ballerina's support
+TON|Two thousand pounds|Lots
+TOP|Highest part|Spinning toy
+TOY|Child's plaything|Santa's cargo
+TRY|Make an effort|Hear in court
+TUB|Place for a bath|Rub-a-dub-dub place
+TUG|Pull hard|Small, strong boat
+TWO|One plus one|Company, in a saying
+URN*|Large coffee pot|Keats's Grecian subject
+USE|Put to work|Take advantage of
+VAN|Moving vehicle|It is out in front
+VAT*|Large tank|Dyer's container
+VET*|Animal doctor|Check thoroughly
+VOW|Wedding promise|Solemn word
+WAG|Move like a dog's tail|Joker
+WAR|Long fight|Peace partner, for Tolstoy
+WAX|Candle material|Shine a car
+WEB|Spider's trap|Surfer's place
+WET|Covered in water|Like fresh paint
+WIG|False hair|Judge's headgear
+WIN|Come in first|Triumph
+WIT*|Clever humor|Wilde quality
+YAK*|Hairy ox|Chatter
+YAM*|Sweet potato's lookalike|Orange tuber
+YES|Not no|Welcome answer to a proposal
+YET|Up to now|But
+ZIP|Close a jacket|Part of an address
+ZOO|Place to see animals|Lion's city home
+
+# 4 letters
+ABLE|Having the skill|Palindrome's first word
+ACID|Lemon juice, for one|It turns litmus red
+ACRE*|Piece of farmland|640th of a square mile
+AGED|Very old|Like good cheese
+ALSO|As well|Too
+ARCH*|Curved doorway|St. Louis sight
+AREA|Length times width|Region
+ARMY|Soldiers|It marches on its stomach
+ATOM|Tiny bit of matter|Fission need
+AUNT|Mother's sister|Em, to Dorothy
+BABY|Very young child|Crib user
+BAKE|Cook in an oven|Make bread
+BALD|Having no hair|Like our national eagle
+BALL|You throw or kick it|Cinderella's event
+BAND|Music group|Ring
+BANK|Place for money|River's edge
+BARK|Dog's noise|Tree cover
+BARN|Cow's home|Dance site
+BATH|Wash in a tub|Archimedes' thinking spot
+BEAD|Part of a necklace|Drop of sweat
+BEAK|Bird's mouth|Bill
+BEAM|Ray of light|Gymnast's perch
+BEAN|Jack's magic seed|Coffee unit
+BEAR|Animal that likes honey|Put up with
+BEAT|Win against|Drummer's concern
+BELL|It rings|Telephone pioneer
+BELT|It holds up your pants|Karate rank
+BEND|Not keep straight|Curve in the road
+BEST|Better than all others|Gold medalist's place
+BIRD|Animal with feathers|Robin, but not Batman
+BITE|Use your teeth|Mosquito's mark
+BLUE|Color of the sky|Down in the dumps
+BOAT|It floats|Noah's project
+BOLD|Not shy|Heavy type
+BOLT|Nut's partner|Flash of lightning
+BONE|Dog's treat|Skeleton piece
+BOOK|Library item|Reserve
+BOOT|Cowboy's shoe|Start a computer
+BORN|Brought into the world|To the manner ___
+BOTH|The two|Not just one
+BOWL|Cereal holder|Roll for strikes
+BULB|It lights a lamp|Tulip's start
+BUSY|Having a lot to do|Phone signal, once
+CAFE|Coffee shop|Small bistro
+CAGE|Bird's home|Batter's practice place
+CAKE|Birthday dessert|Let them eat it
+CALM|Peaceful|Before the storm
+CAMP|Sleep in a tent|Summer place for kids
+CANE|Walking stick|Sugar source
+CAPE|Superman's wear|Cod, for one
+CARD|Birthday greeting|One of 52
+CART|Shopper's pusher|It should follow the horse
+CASH|Paper money|Johnny in black
+CAVE|Bat's home|Spelunker's spot
+CELL|Prison room|Battery
+CHEF|Restaurant cook|One with a tall white hat
+CHIN|It is under your mouth|Goatee's place
+CHIP|Potato snack|Off the old block
+CITY|Large town|Chicago or Denver
+CLAY|Potter's material|French Open surface
+CLIP|Paper holder|Bit of film
+CLUB|Golfer's need|Black card
+COAL|Black fuel|Bad gift from Santa
+COAT|Winter wear|Layer of paint
+CODE|Secret writing|Programmer's work
+COIN|Penny or dime|Make up a new word
+COLD|Not hot|Reason to sneeze
+COMB|Hair tool|Search closely
+COOK|Make dinner|Captain who sailed the Pacific
+COOL|A little cold|Jazz style
+COPY|Make another of|It comes from a Xerox
+CORD|Lamp's wire|Stack of firewood
+CORK|Wine bottle stopper|Irish city
+CORN|It grows on a cob|Bad jokes
+CRAB|It walks sideways|Grouch
+CREW|Ship's workers|Kind of neckline
+CROP|Farmer's product|Trim a photo
+CROW|Black bird|Boast
+CUBE|Shape of dice|Eight, to two
+DARK|Without light|Like bitter chocolate
+DATE|Day on a calendar|Palm fruit
+DAWN|Start of the day|When roosters crow
+DEAF|Unable to hear|Like Beethoven, later
+DEEP|Not shallow|Profound
+DEER|Animal with antlers|Venison source
+DESK|Student's table|Newspaper section
+DICE|Board game cubes|Cut into small pieces
+DIET|What you eat|Dessert avoider's plan
+DISH|Plate|Satellite catcher
+DIVE|Jump in headfirst|Go off the deep end
+DOCK|Where boats tie up|Hickory dickory follower
+DOOR|You knock on it|Opportunity's place
+DOVE|Bird of peace|Hawk's opposite
+DOWN|Not up|Soft feathers
+DRAW|Make a picture|Wild West contest
+DRUM|You hit it for music|Oil container
+DUCK|Bird that quacks|Lower your head
+DUNE*|Hill of sand|Frank Herbert classic
+DUST|It gathers on shelves|Maid's target
+DUTY|Something you must do|Import tax
+EACH|Every one|Apiece
+EARL*|British nobleman|Grey, of tea
+EARN|Get by working|Deserve
+EAST|Where the sun rises|Right, on a map
+EASY|Not hard|Like Sunday morning
+ECHO|Sound that comes back|Narcissus admirer
+EDGE|Side of a cliff|Slight advantage
+EDIT|Fix some writing|Cut film
+EPIC*|Long, heroic poem|The Odyssey, for one
+EVEN|Like 2, 4 and 6|Not odd
+EVER|At any time|Happily follower
+EVIL|Very bad|Live, backward
+EXAM|Big test|Doctor's work
+EXIT|Way out|Freeway ramp
+FACE|It has eyes and a nose|Clock front
+FACT|Something true|Fiction's opposite
+FAIR|Place with rides|Just
+FARM|Place with a barn|Raise crops
+FAST|Quick|Go without food
+FERN*|Leafy forest plant|Charlotte's Web girl
+FILM|Movie|Thin layer
+FIRE|It burns|Dismiss
+FISH|Animal with gills|Try for compliments
+FLAG|Country's banner|Betsy Ross project
+FLAT|Like a pancake|Tire trouble
+FOAL|Baby horse|Mare's child
+FOAM|Soapy bubbles|Latte topping
+FOLD|Bend paper|Quit a poker hand
+FOLK|Kind of music|People
+FOOD|What you eat|Grocery store stock
+FOOT|It has five toes|Twelve inches
+FORK|Eating tool|Split in the road
+FROG|Animal that croaks|Prince, before a kiss
+GATE|Door in a fence|Airport number
+GIFT|Birthday present|Magi's offering
+GOAT|Farm animal with a beard|One who eats cans, in cartoons
+GOLD|First prize medal|Fort Knox contents
+GOLF|Game with 18 holes|Tiger's game
+GONG*|It is hit with a mallet|Dinner bell
+GOWN|Fancy dress|Graduation wear
+GRAY|Color of elephants|Like a rainy sky
+GRID|Pattern of squares|What you are filling in
+GRIN|Big smile|Cheshire Cat's leftover
+GULF*|Large bay|Mexico's water
+HAIL|Falling balls of ice|Call a cab
+HAIR|It grows on your head|Rock musical
+HALF|50 percent|Better spouse?
+HALL|Passage in a house|Oates's partner
+HAND|It has five fingers|Cards you are dealt
+HARP|Angel's instrument|Keep on, with "on"
+HAWK*|Bird that hunts|War supporter
+HEEL|Back of the foot|Achilles' weak spot
+HERB*|Basil or mint|Trumpeter Alpert
+HERO|Brave person|Long sandwich
+HILL|Small mountain|Jack and Jill's climb
+HIVE|Bees' home|Buzzing place
+HOOF|Horse's foot|Blacksmith's concern
+HOOK|Fishing need|Captain with one hand
+HORN|Car's beeper|Rhino feature
+HOSE|Garden waterer|Fire engine need
+HOUR|Sixty minutes|Sandglass measure
+HUGE|Very big|Enormous
+HYMN*|Church song|Choir's number
+ICON*|Computer screen picture|Religious image
+IDEA|Thought|Light bulb, in cartoons
+IDLE*|Not working|Run in neutral
+INCH|Part of a foot|Move slowly
+IRIS*|Purple flower|Colored part of the eye
+IRON|It smooths clothes|Magnet's attraction
+ISLE*|Small island|Man's place in the Irish Sea
+ITEM|Thing on a list|Couple in the news
+JAZZ|New Orleans music|Utah team
+JOKE|It makes you laugh|Punch line's place
+JURY|Twelve people in court|They may be hung
+KEEN*|Eager|Sharp
+KING|Chess piece|Elvis
+KITE|It flies on a string|Franklin's experiment need
+KNEE|Middle of the leg|Proposal joint
+KNOT|Shoelace tie|Speed at sea
+LACE|Shoe string|Doily material
+LADY|Gentleman's partner|Tramp's love
+LAKE|Water with land around it|Superior, for one
+LAMB|Mary's little pet|Baby on the farm
+LAMP|It lights a room|Genie's home
+LAND|Not sea|Come down from the sky
+LANE|Bowling alley part|Highway division
+LAVA|It comes from a volcano|Kind of 1960s lamp
+LAWN|Grass around a house|Mower's place
+LAZY|Not wanting to work|Like the dog the fox jumped
+LEAF|It falls in autumn|Table extender
+LENS|Part of a camera|Contact, for example
+LILY|Flower on a pond|Easter bloom
+LIME|Green, sour fruit|Key pie ingredient
+LINE|You wait in one|Actor's bit
+LION|King of the jungle|Pride member
+LOAF|Whole bread|Be lazy
+LOCK|It needs a key|Canal feature
+LOFT*|Hay's place|Artist's home, maybe
+LONG|Not short|Yearn
+LOOM*|Weaver's machine|Appear threateningly
+LOUD|Hard on the ears|Like some ties
+LUCK|Four-leaf clover's gift|Lady in Vegas
+LUNG|You breathe with it|One of a chest pair
+MAID|Housekeeper|Marian, for one
+MAIN|Most important|Street in many towns
+MANE|Lion's hair|Horse's locks
+MAZE|Puzzle to walk through|Lab rat's challenge
+MEAL|Lunch or dinner|Square, perhaps
+MENU|List in a restaurant|Computer choices
+MILE|5,280 feet|Bannister's distance
+MILK|White drink|Cookie's partner
+MILL|Place to grind flour|Quixote's foe
+MINE|Belonging to me|Seven dwarfs' workplace
+MINT|Toothpaste flavor|Place where money is made
+MIST|Light fog|Gorillas' surroundings
+MOAT*|Water around a castle|Alligator's place, perhaps
+MOLE|Animal that digs|Double agent
+MONK*|Man in a monastery|Jazz pianist Thelonious
+MOON|It lights the night|Armstrong's destination
+MOSS|Soft green plant|Rolling stone's lack
+MOTH|Insect drawn to light|Sweater eater
+MYTH*|Story about Zeus|It may be busted
+NAIL|Hammer's target|Manicurist's concern
+NAME|What people call you|Mention
+NAVY|Sailors|Dark blue
+NECK|Giraffe's long part|Guitar part
+NEST|Bird's home|Egg's place
+NEWS|Paper contents|No ___ is good ___
+NINE|Three times three|Baseball team
+NOON|Middle of the day|Showdown time
+NOSE|You smell with it|Pinocchio's problem
+NOTE|Short letter|Do, re or mi
+OATH*|Solemn promise|Presidential words
+OBEY|Do as you are told|Heel, for example
+ODDS*|Chances|Bookie's numbers
+OMIT*|Leave out|Skip
+ONCE|One time|Fairy tale opener
+ONTO|Up on top of|Aware of
+OPAL*|Milky gemstone|October birthstone
+OPEN|Not closed|Golf tournament
+OVAL|Egg shape|Kind of office
+OVEN|Cake baker|Gretel's trap
+PACE|Walking speed|Walk back and forth
+PAIR|Two of a kind|Weak poker hand
+PALM|Inside of the hand|Fortune teller's reading
+PARK|Place with swings|Drive's opposite
+PATH|Trail in the woods|Yellow bricks, for Dorothy
+PEAK*|Mountain top|Pike's place
+PEAR|Green, juicy fruit|Partridge's place
+PIER*|Walkway over the water|Otis Redding's dock
+PINE|Tree with cones|Long for
+PINK|Color of bubble gum|Slightly cooked
+PINT|Half a quart|Ice cream amount
+PIPE|Plumber's need|Sherlock's prop
+PLUM|Purple fruit|Professor in Clue
+POEM|It often rhymes|Frost work
+POET|Robert Frost, for one|Person of few words
+POLE|Flag's place|Warsaw resident
+POLO*|Game on horses|Marco of Venice
+POND|Small lake|Thoreau's Walden
+PONY|Small horse|Doodle's ride
+POOL|Place to swim|Game with a cue
+PORT|Place for ships|Left, at sea
+QUIZ|Short test|Game show
+RACE|Fast contest|Tortoise and hare event
+RAFT|Huck Finn's boat|Whitewater craft
+RAIL|Train track|Banister
+RAIN|It falls from clouds|April event
+RAMP|Way up without steps|Skateboarder's need
+RARE|Hard to find|Way to order steak
+RICE|Sushi grain|Wedding toss
+RIDE|Go on a horse|Carnival attraction
+RING|Wedding jewelry|Boxer's place
+ROAD|Cars drive on it|Frost took the less traveled one
+ROBE|You wear it after a bath|Judge's wear
+ROCK|Stone|Kind of music with a roll
+ROOF|Top of a house|Fiddler's place
+ROPE|Cowboy's need|Clue weapon
+ROSE|Flower with thorns|Got up
+RUBY|Red gem|Color of Dorothy's slippers
+RUDE|Not polite|Like an interrupter
+RUIN|Spoil|Acropolis sight
+SAIL|It catches the wind|Yacht feature
+SALT|Pepper's partner|Pinch taken by doubters
+SAND|It is on the beach|Hourglass filler
+SEAL|Animal that claps|Close an envelope
+SEED|Plant's start|Watermelon spit-out
+SHED|Garden tool house|Lose hair, as a dog
+SHOE|It goes over a sock|Old woman's home
+SHOP|Go to the mall|Class for woodworkers
+SIGN|Stop, on the street|Leo or Virgo
+SILK|Worm's cloth|Spider's output
+SING|Use your voice for music|Confess
+SINK|Place for dirty dishes|Go down like the Titanic
+SKIN|It covers your body|Banana peel
+SNOW|White winter weather|Broadcast fuzz
+SOAP|It cleans your hands|Daytime drama
+SOCK|It goes inside a shoe|Dryer's victim
+SOFA|Couch|Place to sleep after a fight
+SONG|Tune with words|Swan's last act
+SOUP|It is eaten with a spoon|Warhol subject
+STAR|It twinkles at night|Hollywood celebrity
+STEM|Flower's stalk|Wine glass part
+STEP|Part of a stairway|Armstrong's small one
+STEW|Thick meat dish|Worry
+SWAN|Bird with a long neck|Ugly duckling, later
+TAIL|Dog's wagger|Follow in secret
+TALE|Story|Canterbury pilgrim's offering
+TAXI|Yellow car for hire|1970s Danny DeVito show
+TEAM|Group of players|It has no I
+TEAR|Drop from an eye|Rip
+TENT|Camper's shelter|Circus need
+TIDE|Sea's rise and fall|The moon controls it
+TILE|Bathroom floor piece|Scrabble need
+TIME|Clocks tell it|It flies when you have fun
+TINY|Very small|Dickens's Tim
+TIRE|Car wheel's rubber|Wear out
+TOAD|Animal like a frog|Mr. ___ of Wind in the Willows
+TOMB*|Mummy's place|Grant's place
+TOOL|Hammer or saw|Workbench item
+TOWN|Small city|Our ___ (Wilder play)
+TRAY|Waiter carries it|Airplane seat feature
+TREE|It has branches|Family diagram
+TRIO|Group of three|The Three Stooges, for example
+TUBA*|Large brass horn|Oompah maker
+TUNA|Sandwich fish|Charlie of ads
+TURF*|Grass on a field|Gang's area
+UGLY|Not pretty|Like the duckling
+UNIT|Part of a course|Inch or pound
+UPON|On top of|Once follower
+URGE*|Strongly suggest|Sudden wish
+VASE|Flower holder|Ming, perhaps
+VEIL|Bride's face cover|Salome dropped seven
+VEST|Part of a three-piece suit|Bulletproof wear
+VINE|Grape plant|Tarzan's transport
+VOID*|Empty space|Written on canceled checks
+VOTE|Choose a president|November duty
+WAND|Harry Potter's need|Bubble blower
+WARM|Between cool and hot|Getting closer
+WASP|Insect that stings|Yellow jacket
+WAVE|Surfer's ride|Sign of goodbye
+WELL|Not sick|Wishing place
+WEST|Where the sun sets|Mae of film
+WHIP|Lion tamer's tool|Beat cream
+WIND|It blows|Kite's need
+WING|Bird's flapper|Buffalo snack
+WIRE|Metal thread|Old telegram
+WOLF|Red Riding Hood's foe|Whistle kind
+WOOL|It comes from sheep|Steel in the kitchen
+WORM|Bird's early catch|Bait
+YARN|Knitter's need|Long story
+YAWN|You do it when sleepy|It is catching
+YEAR|Twelve months|Orbit time
+YOGA|Stretching exercise|Lotus position place
+ZERO|Nothing|Love, in tennis
+ZINC*|Metal in pennies|Sunscreen metal
+ZONE|Area|Twilight place, on TV
+ZOOM|Go fast|Camera lens type
+
+# 5 letters
+ACORN|Oak tree's seed|Squirrel's treasure
+ACTOR|Person in a movie|Lincoln's killer, by trade
+ADDER*|Poisonous snake|Summer?
+AGENT|Secret spy|Ten percent taker
+ALARM|Morning clock's sound|Smoke detector's noise
+ALBUM|Book of photos|Abbey Road, for one
+ALIEN|Being from space|E.T., for one
+ALONE|With nobody else|Home follower, in film
+AMBER*|Yellow-orange color|Fossil fly's prison
+ANGEL|It has wings and a halo|Top of the tree
+ANKLE|Joint above the foot|Sprain site
+APPLE|Teacher's fruit|Newton's inspiration
+APRON|Cook's cover|Front of a stage
+ARENA|Place for a ball game|Gladiator's place
+ARROW|Robin Hood's need|One-way sign symbol
+ASIDE|To one side|Actor's words to the audience
+ATLAS|Book of maps|He held up the sky
+ATTIC|Room under the roof|Place for old trunks
+BACON|Breakfast strips|Eggs' partner
+BADGE|Sheriff's star|Scout's reward
+BAKER|Person who makes bread|One of three men in a tub
+BASIL*|Pesto herb|Sherlock player Rathbone
+BEACH|Sandy place by the sea|Boys' place, in surf music
+BEARD|Hair on a man's chin|Lincoln feature
+BERRY|Straw or blue fruit|Chuck of rock
+BISON*|American buffalo|Old nickel animal
+BLADE|Knife's sharp part|Bit of grass
+BLANK|With nothing on it|Any letter, in Scrabble
+BLAZE*|Large fire|Make a trail
+BOARD|Chess need|Get on the plane
+BOAST|Brag|Talk big
+BRASS|Trumpet's metal|Top officers
+BREAD|Sandwich need|Money, in slang
+BRICK|Third pig's material|Wall unit
+BRIDE|Woman in white|One with a train
+BROOK*|Small stream|Babbler
+BROOM|Witch's ride|Closet sweeper
+BRUSH|Painter's tool|Dentist's advice
+CABIN|Lincoln's log home|Cruise ship room
+CABLE|Kind of TV|San Francisco car type
+CAMEL|Animal with humps|Desert ship
+CANAL|Panama waterway|Venetian street
+CANDY|Halloween treat|Baby's easy loss
+CANOE|Boat with a paddle|Hiawatha's transport
+CARGO*|Ship's load|Pants with big pockets
+CHAIN|Linked metal|Bike part
+CHAIR|You sit on it|Lead a meeting
+CHALK|Blackboard need|Pool player's need
+CHEEK|Side of the face|One turned to a foe
+CHESS|Game with a king and queen|Bobby Fischer's game
+CHEST|Pirate's treasure box|Tarzan pounds it
+CHICK|Baby hen|Peep producer
+CHILD|Boy or girl|Father of the man, to Wordsworth
+CIDER*|Apple drink|Fall mill output
+CLERK|Store worker|Bartleby, for one
+CLIFF|Steep drop|Kind of hanger
+CLOAK|Dagger's partner|Dracula's wear
+CLOCK|It tells the time|It has hands but no fingers
+CLOUD|It brings rain|Nine, when you are happy
+CLOWN|Circus joker|Red-nosed performer
+COACH|Team's teacher|Cinderella's pumpkin
+COBRA|Hooded snake|Charmer's partner
+COCOA|Hot chocolate|Marshmallow's place
+CORAL*|Reef material|Pinkish orange
+CRANE|Tall building machine|Origami bird
+CRATE|Wooden box|Orange shipper
+CREAM|Coffee whitener|Top of the milk
+CROWN|King's headgear|Dentist's work
+DAILY|Every day|Like most newspapers
+DAISY|She loves me flower|Donald's girlfriend
+DANCE|Waltz or tango|Prom activity
+DIARY|Private daily book|Anne Frank's work
+DIVER|Swimmer under the sea|One who may get the bends
+DOZEN|Twelve eggs|Baker's thirteen
+DRAFT|First try at writing|Cold air under a door
+DREAM|Sleeper's story|King had one
+DRESS|Woman's clothing|Prepare a salad
+DRILL|Dentist's tool|Fire practice
+EAGER|Keen to do it|Like a beaver
+EAGLE|America's bird|Two under par
+EARLY|Before time|When the worm is caught
+EARTH|Our planet|Third rock from the sun
+EIGHT|Spider's legs|Skater's figure
+ELBOW|Middle of the arm|Kind of macaroni
+EMPTY|With nothing inside|Pessimist's half
+ENTER|Go in|Computer key
+EQUAL|The same amount|How all are created
+ERROR|Mistake|Shortstop's slip
+ESSAY|Student's writing|Emerson work
+EVENT|Party or concert|Track meet part
+EXTRA|More than needed|Crowd scene actor
+FABLE*|Aesop's story|Tale with a moral
+FAIRY|She has wings and a wand|Tooth collector
+FEAST|Thanksgiving meal|Famine's opposite
+FENCE|It goes around a yard|Seller of stolen goods
+FERRY|It carries cars on water|Staten Island transport
+FEVER|Sign of illness|Peggy Lee hit
+FIELD|Place for football|Sally of Norma Rae
+FLAME|Top of a candle|Moth's attraction
+FLOCK|Group of sheep|Birds of a feather do it
+FLOUR|Bread ingredient|Mill product
+FLUTE|Silver instrument|Champagne glass
+FORTY|Four times ten|Winks in a nap
+FRESH|Just baked|Impudent
+FRUIT|Apple or pear|Labor result
+GHOST|Halloween spook|Hamlet's father
+GIANT|Jack's enemy|New York player
+GLASS|Window material|Cinderella's slipper stuff
+GLOVE|Baseball catcher's need|Hand holder
+GRAPE|Wine fruit|One of a bunch
+GRASS|Lawn plant|It is greener over there
+GREEN|Color of a frog|Putter's place
+GUEST|Party visitor|Hotel customer
+GUIDE|Person who leads a tour|Scout's job
+HABIT|Thing done often|Nun's outfit
+HAPPY|Full of joy|One of the seven dwarfs
+HEART|Valentine shape|Tin Man's wish
+HEDGE|Row of bushes|Avoid a clear answer
+HONEY|Bees make it|Pooh's favorite
+HORSE|Cowboy's ride|Trojan gift
+HOTEL|Place to stay on a trip|Red piece in Monopoly
+HOUSE|Family's home|Congress part
+HUMAN|Person|To err is this
+IGLOO|Snow house|Cold dome
+IMAGE|Picture|Mirror's offering
+INDEX*|List at the back of a book|Pointing finger
+INNER|Not outer|Like some tubes
+IVORY|Elephant tusk stuff|Piano key, once
+JELLY|Peanut butter's partner|Kind of fish or bean
+JEWEL|Diamond or ruby|Crown feature
+JUDGE|Person in charge in court|One with a gavel
+JUICE|Orange drink|It is worth the squeeze
+KNIFE|It cuts|Jack, maybe
+KOALA|Australian tree animal|Eucalyptus eater
+LABEL|It is on a soup can|Record company
+LADLE|Soup spoon|Punch bowl need
+LASER|Beam of light|DVD reader
+LATCH*|Gate fastener|Hold on, with "on"
+LAUGH|Joke's reward|Sound from Santa
+LEDGE*|Narrow shelf|Pigeon's perch
+LEMON|Sour yellow fruit|Bad used car
+LEVEL|Flat|Carpenter's bubble tool
+LIGHT|Lamp's product|Not heavy
+LINEN*|Tablecloth material|Flax fabric
+LLAMA|Woolly animal from Peru|Andes beast with a double start
+LOBBY|Hotel's front room|Try to sway Congress
+LODGE*|Skier's place|Beaver's home
+LUNAR*|Of the moon|Kind of eclipse
+LUNCH|Midday meal|It is never free, they say
+MAGIC|Rabbit in a hat trick|Johnson of basketball
+MANGO*|Juicy tropical fruit|Lassi flavor
+MAPLE|Tree with syrup|Leaf on Canada's flag
+MARCH|Walk like a soldier|Mad hare's month
+MEDAL|Olympic prize|Purple Heart, for one
+MELON|Large, juicy fruit|Honeydew, for one
+MERIT*|Kind of Scout badge|Deserve
+METAL|Iron or gold|Heavy music
+METER|Parking machine|A bit more than a yard
+MODEL|Small toy airplane|Ford's T
+MONEY|Dollars and cents|Root of all evil
+MONTH|May or June|One of twelve on the wall
+MOOSE|Large animal with antlers|Bullwinkle, for one
+MOTOR|It makes a boat go|Detroit's city word
+MOUSE|Cat's prey|Computer clicker
+MOUTH|You talk with it|River's end
+MOVIE|Popcorn's place|Casablanca, for one
+MUSIC|Songs|It soothes the savage breast
+NERVE|It carries feelings|Gall
+NEVER|Not ever|Quoth the raven's more
+NIECE|Brother's daughter|Dorothy, to Aunt Em
+NIGHT|When it is dark|Day follower
+NINTH|After eighth|Beethoven's last symphony
+NOBLE*|Of high birth|Like helium, among gases
+NOISE|Loud sound|Static
+NORTH|Up on a map|Compass direction
+NOVEL|Long story book|New
+NURSE|Hospital worker|Clara Barton, for one
+OASIS*|Desert water|Camel's stop
+OCCUR|Happen|Come to mind
+OCEAN|Pacific or Atlantic|Whale's home
+OLIVE|Pizza topping|Popeye's girl
+ONION|It makes you cry|Food with many layers
+OPERA|Play that is all sung|Phantom's place
+ORBIT*|Path around a planet|What satellites do
+ORDER|Tell a waiter what you want|Law's partner
+ORGAN|Church instrument|Heart or liver
+OTTER*|Playful river animal|One who floats holding hands
+OUNCE*|Small weight|Cure's prevention amount
+OUTER|Not inner|Kind of space
+OWNER|Person who has it|Title holder
+PANDA|Black and white bear|Bamboo eater
+PAPER|You write on it|Rock beater
+PARTY|Birthday event|Democrats, for example
+PASTA|Spaghetti, for one|Shells or bow ties
+PATIO|Backyard eating place|Barbecue spot
+PEACH|Fuzzy fruit|Georgia symbol
+PEARL|Oyster's gem|Harbor of 1941
+PEDAL|Bicycle part|Piano's foot part
+PENNY|One cent|Lincoln's place
+PIANO|It has 88 keys|Softly, in music
+PILOT|Airplane driver|Test episode
+PIZZA|Round food with cheese|Ninja Turtles' food
+PLANE|It flies|Wood smoother
+PLANT|Fern or daisy|Factory
+PLATE|Dinner goes on it|Batter's place
+PLAZA*|Town square|Eloise's hotel
+POPPY|Red flower|Oz field flower
+PRESS|Push a button|Reporters
+PRIDE|Lions' group|It goes before a fall
+PRINT|Not cursive writing|Finger mark
+PRIZE|Winner gets it|Cracker Jack find
+PUPIL|Student|Center of the eye
+PURSE|Woman's handbag|Not made from a sow's ear
+QUEEN|King's wife|She said, "Off with her head!"
+QUERY*|Question|Ask
+QUIET|Not noisy|Library rule
+QUILT|Patchwork bed cover|Bee product
+RADAR|It finds planes|M*A*S*H corporal
+RADIO|You listen to it in a car|Marconi's work
+RANCH|Cowboy's place|Salad dressing
+RAVEN|Large black bird|Poe's visitor
+RAZOR|It is used to shave|Occam's tool
+REACH|Stretch out for|Get to
+RECAP*|Short review|Sum up again
+RELAY*|Race with a baton|Pass along
+RHYME|Cat and hat do it|Reason's partner
+RIDER|Person on a horse|Paul Revere, once
+RIVAL*|Opponent|Coke, to Pepsi
+RIVER|Mississippi, for one|It has a mouth but never eats
+ROBIN|Batman's partner|First sign of spring
+ROBOT|Machine like a person|C-3PO, for one
+ROMAN|Like Julius Caesar|Kind of numeral
+ROUND|Like a ball|Part of a boxing match
+ROUTE|Way to go|66, for one
+ROYAL|Of a king or queen|Kansas City player
+RULER|Twelve-inch stick|Monarch
+SAINT|Holy person|New Orleans player
+SALAD|Lettuce dish|Caesar's dish
+SAUCE|Spaghetti topping|Apple product
+SCALE|It weighs you|Fish cover
+SCARF|Neck warmer|Eat fast, with "down"
+SCENE|Part of a play|What not to make in public
+SCONE*|British tea treat|Clotted cream's place
+SCORE|Points in a game|Twenty years, for Lincoln
+SCOUT|Boy or girl with badges|To Kill a Mockingbird girl
+SHARK|Great white of the sea|Jaws star
+SHEEP|Wool source|Insomniac's count
+SHELF|Place for books|Continent's edge
+SHELL|Snail's home|She sells it by the shore
+SHORE|Edge of the sea|Dinah who sang on TV
+SKATE|Move on ice|Flat fish
+SKIRT|Kilt, for one|Go around
+SLATE*|Blackboard stone|Fred Flintstone's boss
+SLEEP|What you do at night|Macbeth murdered it
+SLICE|Piece of pizza|Golfer's bad shot
+SMALL|Not big|It's a ___ world
+SMILE|Say cheese result|Mona Lisa feature
+SNAIL|Slow animal with a shell|Escargot
+SNAKE|Animal with no legs|Eden tempter
+SOLAR*|Of the sun|Kind of panel
+SOLID|Not liquid|Ice, but not water
+SOUTH|Down on a map|Penguin's pole
+SPACE|Where rockets go|Final frontier
+SPADE|Digging tool|Detective Sam
+SPARE|Extra tire|Bowler's second-best
+SPEAR|Hunter's sharp stick|Asparagus unit
+SPICE|Pepper or cinnamon|Girls' group word
+SPOON|You eat soup with it|The dish ran away with it
+SQUID|Sea animal with ten arms|Calamari
+STAGE|Actors stand on it|All the world, to Shakespeare
+STAIR|Step in a house|One of a flight
+STAMP|Letter's need|Inverted Jenny, for one
+STEAM|It comes from a hot kettle|Old locomotive power
+STEEL|Strong metal|Man like Superman
+STONE|Rock|Rosetta find
+STORM|Thunder and lightning|Calm follower
+STORY|Bedtime request|Floor
+STRAW|Drink through it|First little pig's choice
+SUGAR|It makes things sweet|Sweetheart
+SWING|Playground seat|Benny Goodman's music
+SWORD|Knight's weapon|Pen's weaker rival
+SYRUP|Pancake topping|Vermont product
+TABLE|You eat at it|Put off a motion
+TEETH|You brush them|Comb's points
+TENOR*|High male singer|Pavarotti, for one
+TIGER|Big striped cat|Blake's bright burner
+TOAST|Browned bread|Wedding speech
+TOOTH|Fairy's collection|Saw point
+TORCH|Statue of Liberty holds it|Olympic light
+TOTAL|Whole amount|Wreck completely
+TOWEL|You dry off with it|Loser's toss
+TOWER|Tall building|Rapunzel's home
+TRACE|Copy through thin paper|Tiny amount
+TRACK|Train's path|Album cut
+TRAIL|Hiker's path|Oregon's was long
+TRAIN|It runs on rails|Bride's follower
+TREAT|Trick's partner|Pay for dinner
+TROUT|Stream fish|Schubert quintet
+TRUCK|Big vehicle|Pickup, for one
+TULIP|Dutch flower|Holland bloom
+TWICE|Two times|How often the postman rings
+UNCLE|Mother's brother|Sam, to Americans
+UNDER|Below|Down follower
+UNION|Workers' group|Lincoln's side
+UPPER|Not lower|Kind of crust
+URBAN*|Of the city|Not rural
+USUAL|Same as always|Regular diner's order
+VALVE*|Trumpet part|Flow controller
+VERSE*|Part of a song|Chapter's partner
+VIDEO|YouTube item|It killed the radio star
+VILLA*|Large Italian house|Pancho of Mexico
+VIOLA*|Violin's larger cousin|Twelfth Night heroine
+VISIT|Go to see|Social call
+VITAL*|Very important|Like some signs
+VOICE|You sing with it|What laryngitis takes
+WAGON|Little red toy|Pioneer's transport
+WAIST|Belt's place|Hourglass's narrow part
+WALTZ|Dance in three-four time|Matilda's dance
+WATCH|Clock for your wrist|Look at
+WATER|It comes from a tap|H2O
+WHALE|Biggest sea animal|Moby Dick, for one
+WHEAT|Bread grain|Amber waves, in song
+WHEEL|Car has four of them|Fortune's spinner
+WHITE|Color of snow|Egg part
+WITCH|She rides a broom|Salem figure
+WORLD|Globe|Disney place
+WRIST|Watch place|Carpal tunnel's place
+YACHT|Rich person's boat|America's Cup entry
+YOUNG|Not old|Only the good die so, in song
+ZEBRA|Horse with stripes|Referee, in slang
+
+# 6 letters
+ACTING|Actor's job|Hamlet's skill
+ACTION|Director's shout|It speaks louder than words
+ALMOND|Nut in marzipan|Joy ingredient
+AMOUNT|How much|Total
+ANCHOR|It holds a ship in place|News show host
+ANIMAL|Dog or cat|Muppet drummer
+ANSWER|Question's reply|Pick up the phone
+APIECE|For each one|Per person
+ARMADA*|Fleet of Spanish ships|Drake's foe
+ARTIST|Painter|Picasso, for one
+ASLEEP|In bed with eyes closed|Like a foot, perhaps
+ATTEND|Go to school|Be present at
+AUTUMN|Season when leaves fall|Fall
+AVENUE|Wide street|Fifth, in New York
+BALLAD*|Slow love song|Song with a story
+BALLET|Swan Lake, for one|Dance on tiptoe
+BAMBOO|Panda's food|Fast-growing grass
+BANANA|Yellow fruit with a peel|Split need
+BANKER|Person who works with money|Monopoly player's job
+BARLEY*|Grain in soup|Beer grain
+BARREL|Round wooden container|Niagara daredevil's ride
+BASKET|Easter egg holder|Two points on the court
+BEACON*|Guiding light|Lighthouse, for one
+BEAVER|Animal that builds dams|Cleaver boy's nickname
+BELONG|Be a member|Fit in
+BISHOP*|Chess piece|It moves diagonally
+BLAZER*|School jacket|Portland player
+BORDER|Line between countries|Rio Grande, in part
+BOTTLE|Milk container|Message holder
+BRANCH|Part of a tree|Bank location
+BREEZE|Light wind|Easy task
+BRIDGE|It goes over a river|Card game for four
+BRONZE|Third place medal|Copper and tin
+BUCKET|Water carrier|Jack and Jill's burden
+BUTTER|Bread spread|Flatter, with "up"
+BUTTON|Shirt fastener|It may be on a belly
+CAMERA|It takes pictures|Kodak product
+CANDLE|Birthday cake topper|Something to blow out
+CANYON|Deep valley|Grand sight in Arizona
+CARBON*|Element in coal|Kind of copy
+CARPET|Floor cover|Aladdin's ride
+CARROT|Bugs Bunny's snack|Snowman's nose
+CASTLE|King's home|Sand project
+CATTLE|Cows and bulls|Rustler's target
+CELLAR*|Room under a house|Wine storage place
+CEMENT*|Sidewalk material|Bond firmly
+CEREAL|Breakfast in a bowl|Snap, Crackle and Pop's food
+CHEESE|Mouse's favorite food|Photographer's word
+CHERRY|Sundae topper|Tree in a Washington story
+CHURCH|Place with a steeple|Sunday destination
+CINEMA|Movie theater|Film art
+CIRCLE|Round shape|Shape with a center but no sides
+CIRCUS|Show with clowns|It is held under the big top
+CLOSET|Place to hang clothes|Skeleton's place
+CLOVER*|Lucky four-leaf plant|Bee's favorite field
+COBWEB|Dusty spider's work|Halloween decoration
+COFFEE|Morning hot drink|Joe or java
+COLLAR|Dog's neck wear|Shirt part
+COLONY*|One of 13 before the U.S.|Ants' society
+COMEDY|Funny show|Tragedy's opposite
+COPPER|Penny metal|Statue of Liberty's skin
+COTTON|T-shirt material|Whitney's gin input
+COUSIN|Uncle's child|Itt, to the Addamses
+COYOTE|Road Runner's chaser|Desert howler
+CRADLE|Baby's rocking bed|It will fall when the bough breaks
+CRAYON|Child's coloring stick|Harold's purple tool
+CUSTOM|Usual way of doing things|Made to order
+CYMBAL*|Drum set's crasher|Brass plate
+DAGGER*|Short sword|Macbeth's vision
+DANCER|Ballet performer|One of Santa's reindeer
+DEBATE*|Formal argument|Lincoln and Douglas event
+DECADE|Ten years|The Eighties, for one
+DESERT|Hot, sandy place|Abandon
+DINNER|Evening meal|Guess Who's Coming event
+DOCTOR|She helps the sick|Who on TV
+DOLLAR|One hundred cents|George's place
+DONKEY|Shrek's friend|Democrat's symbol
+DRAGON|It breathes fire|St. George's victim
+DRAWER|Place for socks|Bureau part
+ELEVEN|One more than ten|Football team count
+EMPIRE|New York's State building|What struck back
+ENERGY|Power to do things|E, to Einstein
+ENGINE|It makes a car go|The little one that could
+ENIGMA*|Mystery|Code machine
+ERASER|Pencil's pink end|Mistake remover
+ESCAPE|Get away|Houdini's act
+ESTATE*|Large house and land|Real property
+FABRIC*|Cloth|Quilter's need
+FALCON*|Fast hunting bird|Han Solo's Millennium ship
+FAMILY|Parents and children|Feud group on TV
+FAMOUS|Known by many|Like a celebrity
+FATHER|Dad|Man of the cloth
+FIDDLE|Country violin|Nero's instrument, in legend
+FINGER|Ring's place|One of ten that play piano
+FLOWER|Rose or tulip|Skunk in Bambi
+FOREST|Place with many trees|Robin Hood's Sherwood
+FOSSIL|Dinosaur bone in rock|Paleontologist's find
+FREEZE|Turn to ice|Police officer's order
+GALAXY*|Milky Way, for one|Star group far, far away
+GARAGE|Car's home|Place for a sale
+GARDEN|Place for vegetables|Eden
+GARLIC|It keeps vampires away|Cloves in the kitchen
+GENTLE|Soft and kind|Not rough
+GIGGLE|Little laugh|Silly sound
+GINGER|Spice in some ale|Gilligan's movie star
+GOBLET*|Fancy wine glass|Harry Potter's fire holder
+GUITAR|It has six strings|Hendrix's instrument
+HAMMER|Tool for nails|Thor's weapon
+HARBOR|Safe place for ships|Pearl place
+HAZARD*|Danger|Golfer's sand trap
+HELMET|Bike rider's head cover|Quarterback's wear
+HERMIT*|Person who lives alone|Kind of crab
+HICCUP|Funny sound after eating|Holding your breath may stop it
+HOCKEY|Sport on ice|Game with a puck
+HUNGER|Need for food|Games of book and film
+IGUANA*|Green lizard|Galapagos reptile
+INSECT|Bug with six legs|Ant or bee
+ISLAND|Land with water all around|Hawaii, for example
+JACKET|Light coat|Book cover
+JAGUAR|Spotted wild cat|British car
+JERSEY|Team shirt|New state
+JIGSAW|Puzzle with many pieces|Curve-cutting tool
+JOCKEY*|Race horse rider|Derby participant
+JUNGLE|Tarzan's home|Upton Sinclair novel, with The
+KENNEL*|Dog's place|Boarder's place when you travel
+KETTLE|It boils water for tea|Drum type
+KIDNEY|Kind of bean|One of a filtering pair
+KITTEN|Baby cat|It may lose its mittens
+LADDER|Firefighter's climber|Bad luck to walk under
+LAGOON*|Shallow blue water|Creature's Black place
+LAWYER|Person in court|Perry Mason, for one
+LEAGUE*|Group of teams|One of 20,000 under the sea
+LEGEND|Robin Hood's story|Map key
+LESSON|Piano student's hour|What a fable teaches
+LETTER|A, B or C|It needs a stamp
+LIZARD|Gecko, for one|Sunning reptile
+LOCKET*|Heart-shaped necklace|Tiny photo's place
+LUMBER|Wood for building|Move heavily
+MAGNET|It sticks to the fridge|It has two poles
+MARBLE|Small glass ball|Michelangelo's material
+MARGIN*|Edge of a page|Notebook doodle place
+MARKET|Place to buy food|Where one little piggy went
+MEADOW|Grassy field|Wildflower place
+MELODY|Tune|Part you hum
+MEMORY|What you remember|Computer chip's capacity
+MIRROR|You see yourself in it|Snow White's stepmother's adviser
+MITTEN|Glove with no fingers|Michigan's shape
+MONKEY|Animal that likes bananas|Curious George, for one
+MOSAIC*|Picture made of tiles|Roman floor art
+MUSCLE|It makes you strong|Biceps, for one
+MUSEUM|Place for old art|Night place for Ben Stiller
+NAPKIN|Wipe your mouth with it|Lap cover
+NARROW|Not wide|Straight's partner
+NATURE|Trees, birds and flowers|Nurture's opposite
+NEEDLE|Sewing tool|Haystack loss
+NEPHEW|Sister's son|Huey, to Donald
+NICKEL|Five cents|Jefferson's place
+NOODLE|Chicken soup strip|Pool float
+NOTICE|See|Bulletin board item
+NUMBER|Six or seven|It may be up
+NUTMEG*|Eggnog spice|Connecticut's state nickname
+OBJECT|Thing|Courtroom shout, with "I"
+OCTAVE*|Eight notes|Do to do
+OFFICE|Place to work|Dunder Mifflin show, with The
+ORANGE|Fruit and color|Word with no perfect rhyme
+ORCHID*|Fancy corsage flower|Nero Wolfe's flower
+ORIGIN*|Beginning|Darwin subject
+OUTFIT|Set of clothes|Shirt and pants together
+OXYGEN|Gas we breathe|Element number eight
+OYSTER|Pearl's home|What the world may be
+PADDLE|Ping-Pong need|Canoe mover
+PALACE|Queen's home|Buckingham, for one
+PARADE|Thanksgiving march|Something not to rain on
+PARROT|Bird that talks|Long John Silver's pet
+PASTRY|Baker's sweet treat|Danish, perhaps
+PEBBLE|Small stone|Shoe annoyance
+PENCIL|It has an eraser|Number 2, on test day
+PEPPER|Salt's partner|Beatles sergeant
+PERSON|Human being|Third, for he or she
+PICKLE|Sour cucumber|Sticky situation
+PICNIC|Meal in the park|Yogi Bear's target
+PIGEON|City park bird|Statue sitter
+PILLOW|Bed head rest|Tooth fairy's place
+PIRATE|Man with an eye patch|Pittsburgh player
+PLANET|Mars or Venus|What Pluto used to be
+POCKET|Place for keys|Pool table corner
+POETRY|Verse|Slam contents
+POISON|Snake's weapon|What did in Romeo
+POLICE|They stop speeders|Sting's band, with The
+POTATO|It makes French fries|Idaho product
+POTTER|Harry of Hogwarts|Clay worker
+POWDER|Baby's dry stuff|Skier's delight
+PRINCE|King's son|Purple Rain singer
+PUBLIC|Open to all|Kind of library
+PUDDLE|Rain leaves it|Splashing spot
+PUPPET|Kermit, for one|Pinocchio, at first
+PUZZLE|Crossword, for example|Baffle
+RABBIT|Animal with long ears|Alice's late leader
+RADISH|Small, red salad root|Hot, crunchy root
+RATTLE|Baby's noisy toy|Snake's warning
+REASON|Why you do something|Rhyme's partner
+RECIPE|Cook's directions|Card in a kitchen box
+RESCUE|Save from danger|Coast Guard mission
+RIBBON|Bow material|Blue one for first place
+RIDDLE|Tricky question|Sphinx's challenge
+RIPPLE|Small wave on a pond|Stone skipper's result
+ROCKET|It goes to space|Houston player
+SADDLE|Horse rider's seat|Bicycle seat
+SAFARI*|African animal trip|Mac's browser
+SAILOR|Popeye, for one|Navy member
+SALMON|Pink fish|Upstream swimmer
+SANDAL|Summer shoe|Roman's footwear
+SCHOOL|Teacher's workplace|Group of fish
+SEASON|Summer or winter|Add salt and pepper
+SECRET|Something not to tell|What you keep or let out
+SENIOR|Last-year student|Discount getter
+SHADOW|It follows you in the sun|Peter Pan's loss
+SHIELD|Knight's protection|Captain America's need
+SHOWER|Quick way to get clean|Psycho scene place
+SHRIMP|Small pink seafood|Bubba Gump's business
+SIGNAL|Traffic light|Bat-shaped light, for one
+SILVER|Second place medal|Lone Ranger's horse
+SINGER|Person with a microphone|Sewing machine name
+SISTER|Girl in the family|Nun
+SKETCH|Quick drawing|Etch A toy
+SLEEVE|Arm cover|Place for a trick
+SPIDER|Animal with eight legs|Miss Muffet's visitor
+SPIRAL|Notebook binding|Perfect pass, in football
+SPRING|Season for flowers|Slinky, really
+SQUARE|Shape with four equal sides|Nine, for one
+STABLE|Horse's home|Not shaky
+STATUE|Lady with a torch|Rodin's Thinker, for one
+STREAM|Small river|Watch online
+STREET|Sesame's place|Place for a car
+STUDIO*|Artist's workplace|Movie maker's place
+SUMMER|Hottest season|School's out time
+SUNSET|End of the day|Hollywood boulevard
+SUPPER|Evening meal|Da Vinci's last
+SWITCH|It turns on a light|Nintendo game player
+SYMBOL|Dollar sign, for one|Heart for love, for example
+TABLET|iPad, for one|Aspirin
+TAILOR|He makes suits|Hem maker
+TATTOO|Ink on skin|Sailor's anchor, maybe
+TEMPLE|Greek ruin|Side of the forehead
+TENNIS|Sport with a racket|Game that starts with love
+THIRST|Need for water|What lemonade quenches
+THREAD|Needle's partner|Online chat's string
+THRONE|King's chair|Game prize, on HBO
+TICKET|Movie need|Speeder's punishment
+TIMBER*|Lumberjack's shout|Wood
+TISSUE|Nose wiper|Sneezer's need
+TOMATO|Ketchup ingredient|Fruit thought to be a vegetable
+TONGUE|You taste with it|Shoe part
+TREATY*|Agreement to end a war|Versailles product
+TROPHY|Winner's cup|Mantel item for a champ
+TUNNEL|Road through a mountain|Light's place at the end
+TURKEY|Thanksgiving bird|Istanbul's country
+TURTLE|Slow animal with a shell|Hare's rival's cousin
+VELVET*|Soft, smooth cloth|Elvis painting material
+VIOLET|Purple flower|Last color in the rainbow
+VIOLIN|It is played with a bow|Stradivarius made it
+VOLUME|How loud it is|Encyclopedia book
+WALNUT|Hard brown nut|Brain-shaped nut
+WALRUS*|Sea animal with tusks|Carpenter's companion
+WEASEL*|It goes pop|Sneaky person
+WINDOW|You look out of it|Microsoft product piece
+WINTER|Season for snow|Shakespeare tale time
+WISDOM|Owl's quality|Kind of tooth
+WIZARD|Merlin, for one|Man behind the curtain in Oz
+YELLOW|Color of a banana|Submarine color
+YOGURT|Cold snack with fruit|Parfait layer
+ZIPPER|Jacket closer|It has many teeth but cannot bite
+
+# 7 letters
+ACADEMY*|Police school|Oscar's giver
+ADMIRAL*|Top navy officer|Kind of butterfly
+AIRPORT|Place for planes|O'Hare, for one
+ALCHEMY*|Turning lead into gold|Early chemist's dream
+AMATEUR*|Not a professional|Olympian, once
+ANCIENT|Very, very old|Like the pyramids
+ANTENNA*|Ant's feeler|Old TV's rabbit ears
+ANTIQUE*|Old and valuable thing|Roadshow item
+APRICOT*|Small orange fruit|Peach's little cousin
+ARSENAL*|Place for weapons|London soccer team
+ARTICLE|Newspaper story|A, an or the
+ARTWORK|Painting or drawing|Gallery stock
+ATHLETE|Sports player|Kind of foot problem
+AUCTION*|Sale with bids|Gavel's place
+BAGPIPE*|Scottish instrument|Player with a kilt squeezes it
+BALANCE|Tightrope walker's need|Checkbook figure
+BALLOON|Party decoration|Phileas Fogg's transport, in film
+BANQUET*|Big, fancy dinner|Awards meal
+BARGAIN*|Great price|Haggle
+BATTERY|Flashlight need|Pitcher and catcher
+BEDROOM|Place to sleep|Dresser's place
+BICYCLE|Ride with two wheels|Wright brothers' shop item
+BISCUIT|Gravy's partner|Racehorse film's second half
+BLANKET|Warm bed cover|Linus's security
+BLOSSOM|Spring flower on a tree|Come into bloom
+BLOWING|Making bubbles|Dylan's answer's action
+BROTHER|Boy in the family|Orville, to Wilbur
+BUFFALO|Animal on the plains|Bills' home
+CABBAGE|Coleslaw vegetable|Patch for dolls
+CARAVAN*|Group of camels|Desert parade
+CARTOON|Mickey Mouse show|New Yorker feature
+CEILING|Top of a room|Sistine Chapel work
+CENTURY|One hundred years|Age in modern history
+CHAMBER*|Judge's private room|Kind of music for a few
+CHANNEL|TV choice|English swimmer's challenge
+CHAPTER|Part of a book|Eleven, for the bankrupt
+CHIMNEY|Santa's way in|Mary Poppins sweep's place
+CITIZEN|Voter|Kane of film
+CLARITY*|Clearness|One of a diamond's four C's
+CLASSIC|Old book still read|Coke's comeback name
+CLIMATE*|Usual weather|Subject of change
+COCONUT|Palm tree's fruit|Pina colada flavor
+COLLECT|Save stamps or coins|Kind of old phone call
+COMPASS|It points north|Circle maker
+CONCERT|Band's show|Woodstock, for one
+COTTAGE|Small house|Kind of cheese
+COUNTRY|France or Spain|Nashville's music
+CRICKET|Insect that chirps|Pinocchio's conscience
+CRYSTAL*|Fancy glass|Ball material for a psychic
+CURTAIN|It covers a window|Final call place
+CUSHION|Sofa's soft part|Lost change's place
+DECIMAL*|Point in 3.5|Dewey's system
+DEGREES|Thermometer units|There are 360 in a circle
+DESSERT|Sweet end of a meal|Stressed, backward
+DIAMOND|Hard gem|Baseball field
+DOLPHIN|Flipper, for one|Miami player
+ECLIPSE*|When the sun goes dark|Moon shadow event
+EDITION*|First printing of a book|Newspaper extra
+ELASTIC*|Rubber band material|Able to snap back
+ELDERLY|Old|Senior
+ELEMENT*|Gold or oxygen|Periodic table entry
+EMERALD*|Green gem|City at the end of Oz's road
+EMPEROR*|Ruler with new clothes|Largest penguin
+EQUATOR*|Line around the Earth|Zero latitude
+EVENING|Time for dinner|Making smooth
+EXAMPLE|Sample|For instance
+EXPLORE|Look around a new place|What Columbus did
+EXPRESS|Fast train|Pony mail
+FACTORY|Place where things are made|Wonka's place
+FASHION|Clothing style|Vogue subject
+FEATHER|Bird's cover|Yankee Doodle's cap decoration
+FICTION|Made-up stories|Tarantino's Pulp
+FIREFLY|Bug that lights up|Summer jar catch
+FIREMAN|Hydrant user|Ladder climber in a red hat
+FORTUNE|Cookie message|Wheel's place on TV
+FREEDOM|Liberty|What Mel Gibson yells in Braveheart
+FREIGHT*|Train's load|Trucker's load
+GALLERY|Place to see paintings|Peanut spectators' place
+GAZELLE*|Fast African animal|Lion's quick meal
+GENERAL|Army leader|Not specific
+GENUINE*|Real|Not fake
+GIRAFFE|Animal with a long neck|Toys R Us mascot
+GLACIER*|Slow river of ice|National park in Montana
+GONDOLA*|Boat in Venice|Ski lift
+GORILLA|Largest ape|Koko, for one
+GRAMMAR|English class subject|Rules for speaking
+GRANITE*|Hard stone|New Hampshire's state nickname
+GRAVITY|What makes things fall|Newton's law subject
+GROCERY|Food store|Kind of list
+HABITAT*|Animal's natural home|Humanity's home builder
+HAMMOCK*|Bed between two trees|Lazy summer spot
+HARNESS*|Horse's straps|Rock climber's safety gear
+HARVEST|Pick the crops|Neil Young moon
+HISTORY|Study of the past|It repeats itself, they say
+HOLIDAY|Day off from school|Billie of jazz
+HORIZON*|Where earth meets sky|Sunset line
+HUNDRED|Ten times ten|C, to Caesar
+ICEBERG|It sank the Titanic|Kind of lettuce
+IMAGINE|Make up in your mind|John Lennon song
+INITIAL*|First letter of a name|Monogram part
+INSPECT|Look over closely|Do Clouseau's job
+JOURNEY|Long trip|Don't Stop Believin' band
+JUSTICE*|Supreme Court member|Lady with a blindfold
+KETCHUP|Red topping for fries|Heinz product
+KINGDOM|Land ruled by a monarch|Animal or vegetable
+KITCHEN|Room with a stove|Where to go if you like heat
+LANTERN|Camper's light|Green superhero
+LEATHER|Cowboy boot material|Material for many wallets
+LEOPARD|Big cat with spots|One that can't change its spots
+LETTUCE|Salad green|BLT part
+LIBRARY|Place to borrow books|Ben Franklin's Philadelphia idea
+LOBSTER|Red seafood with claws|Maine catch
+MACHINE|Car or computer|It has moving parts
+MAGENTA*|Purplish red|Printer ink color
+MEASURE|Use a ruler|Cook's cup or spoon
+MERMAID|Ariel, for one|Starbucks figure, nearly
+MESSAGE|Note in a bottle|Text
+MILLION|Number with six zeros|Dr. Evil's small demand
+MINERAL*|Rock hunter's find|Quartz, for one
+MONARCH*|King or queen|Orange and black butterfly
+MONSTER|Frankenstein's creation|Cookie eater on Sesame Street
+MORNING|Start of the day|Good time for toast
+MUSICAL|Cats or Grease|Play with songs
+MUSTARD|Yellow hot dog topping|Clue's colonel
+MYSTERY|Sherlock Holmes story|Scooby-Doo's Machine
+NATURAL|Not made by people|Neither sharp nor flat
+NECKTIE|Father's Day gift|Windsor knot's place
+NETWORK|ABC or CBS|Connected computers
+NOTHING|Zero|Seinfeld's subject
+NOVELTY*|New and unusual thing|Kind of silly song
+NURSERY|Baby's room|Where to buy plants
+OATMEAL|Hot breakfast|Raisin cookie base
+OBSERVE*|Watch|Do what a scientist does
+OCTOPUS|Sea animal with eight arms|Ringo's garden owner
+OPENING|Hole|Night for a new play
+ORCHARD|Apple trees' place|Johnny Appleseed's legacy
+OSTRICH*|Bird that cannot fly|One with its head in the sand
+OUTSIDE|Not in the house|Where recess is held
+PACKAGE|Mail carrier's box|UPS delivery
+PAINTER|Artist|Sistine Chapel's Michelangelo, for one
+PANCAKE|Breakfast with syrup|Flapjack
+PANTHER|Pink cat of cartoons|Carolina player
+PARSLEY*|Green plate decoration|Sage's partner in song
+PASSAGE*|Secret way in a castle|Bit of a book
+PEACOCK|Bird with a colorful tail|NBC's symbol
+PELICAN*|Bird with a big bill|New Orleans hoopster
+PENGUIN|Black and white bird|Batman's foe with an umbrella
+PIANIST|Person at a keyboard|Billy Joel, for one
+PICTURE|Drawing or photo|It is worth 1,000 words
+PILGRIM|Mayflower passenger|John Wayne's address to a man
+PLUMBER|Person who fixes sinks|Mario's job
+POPCORN|Movie snack|Orville Redenbacher's product
+POSTAGE|Letter's cost|Stamp's worth
+POTTERY|Clay bowls and jugs|Kiln products
+PRESENT|Birthday gift|Here, in class
+PRIMATE*|Monkey or human|Archbishop
+PROBLEM|Math class question|Houston's report from Apollo 13
+PUMPKIN|Jack-o'-lantern|Cinderella's coach, at midnight
+PYRAMID|Egyptian tomb|Dollar bill building
+QUARTER|25 cents|Fourth of a football game
+RACCOON|Animal with a mask|Trash can thief
+RAINBOW|It has seven colors|Judy Garland's over place
+RECEIPT|Paper from a store|Need for a return
+RECITAL*|Piano student's show|Dance school event
+REDWOOD|Giant California tree|Tallest tree
+REPTILE|Snake or lizard|Cold-blooded animal
+REUNION*|Family get-together|High school class event
+SAILING|Traveling by yacht|Christopher Cross hit
+SANDBOX|Playground digging place|Cat's outdoor delight
+SARDINE*|Fish in a can|One packed in tight
+SATCHEL*|School bag|Pitcher Paige
+SCIENCE|Class with experiments|Bill Nye's subject
+SCOOTER|Two-wheeler you stand on|Vespa, for one
+SEASIDE|Beach area|Asbury Park's place
+SERPENT*|Snake|Eve's tempter
+SEVENTY|Number after 69|Septuagenarian's age
+SHELTER|Place for lost dogs|Gimme this, to the Stones
+SILENCE|No noise at all|Golden thing
+SIXTEEN|Sweet birthday|Ounces in a pound
+SOLDIER|Army member|G.I. Joe, for one
+SPARROW|Small brown bird|Captain Jack
+SPINACH|Popeye's food|Florentine ingredient
+STADIUM|Football place|Wembley, for one
+STATION|Train stop|Grand Central, for one
+STOMACH|Food goes there|Tolerate
+STUDENT|Person in class|One with homework
+SUNBEAM|Ray of light|Dust shows up in it
+SUNRISE|Start of the day|Tequila drink
+SURGEON*|Operating doctor|Hawkeye Pierce, for one
+SWEATER|Warm wool top|Mister Rogers's wear
+TEACHER|Person with an apple|Socrates, to Plato
+THIMBLE|Sewer's finger cover|Old Monopoly piece
+THUNDER|Lightning's partner|Oklahoma City player
+TORNADO|Dorothy's way to Oz|Alley happening
+TOURIST|Person on vacation|One with a camera and a map
+TRACTOR|Farm machine|John Deere product
+TRAFFIC|Cars on the road|Rush hour problem
+TRUMPET|Louis Armstrong's horn|Elephant's sound
+TWELFTH*|December, among months|Shakespeare's Night
+UNICORN|Horse with one horn|Rare animal of tapestries
+UNIFORM|Police officer's clothes|U, to a pilot
+VAMPIRE|Dracula, for one|Creature with no reflection
+VANILLA|Ice cream flavor|Plain
+VILLAGE|Small town|It takes one to raise a child
+VINEGAR|Salad dressing part|Volcano project need
+VOLCANO|It erupts|Vesuvius, for one
+VOYAGER*|Space probe of 1977|Star Trek ship
+VULTURE*|Bird that eats dead animals|Desert circler
+WALKING|Going on foot|What boots are made for
+WEATHER|Rain or snow|Small talk subject
+WELCOME|Word on a mat|Reply to thanks
+WHISPER|Talk very softly|Library talk
+WHISTLE|Referee's noise maker|Dwarfs do it while they work
+WINDOWS|Glass openings in a house|Bill Gates's system
+
+# 8 letters
+AARDVARK|Animal that eats ants|First animal in the dictionary
+ABSOLUTE*|Total|Zero type, for coldness
+AIRCRAFT|Planes and helicopters|Carrier's load
+AIRPLANE|Pilot's vehicle|Leslie Nielsen spoof
+ALPHABET|A to Z|Soup letters
+AMBITION*|Strong wish to succeed|Caesar's flaw, to Brutus
+ANTEATER|Animal with a long tongue|Picnic guest who would help
+ANTELOPE*|Fast animal with horns|The deer's playmate, in song
+AQUARIUM|Fish tank|Dolphins' city home
+ASTEROID*|Rock in space|Old arcade target
+BACKPACK|Student's book carrier|Hiker's load
+BARNACLE*|It sticks to ships|Hull hanger-on
+BASEBALL|Game with bats|National pastime
+BATHROBE|Wear after a shower|Hugh Hefner's garb
+BIRTHDAY|Day for cake and candles|July 4, for the U.S.
+BLIZZARD|Big snowstorm|Dairy Queen treat
+BROCCOLI|Green vegetable like a tree|President Bush's hated food
+BUILDING|House or school|Empire State, for one
+BULLDOZE*|Knock down with a machine|Flatten
+CALENDAR|It shows the months|Place to mark a date
+CAMPFIRE|Marshmallow toaster|Ghost story place
+CARDINAL*|Red bird|Pope chooser
+CARNIVAL|Fair with rides|Rio event
+CHAMPION|Winner|Queen's We Are the ___
+CHILDREN|Boys and girls|Old Woman in the Shoe's problem
+CHIPMUNK|Small striped animal|Alvin, for one
+CINNAMON|Toast spice|Bark in the kitchen
+COMPUTER|Mac or PC|HAL, for one
+CRESCENT*|Moon shape|Kind of roll
+CUCUMBER|Pickle, at first|Cool vegetable
+CUPBOARD|Old Mother Hubbard's bare place|Dish storage
+DAUGHTER|Girl child|Chelsea, to Bill
+DAYLIGHT|Sun's gift|Kind of saving time
+DINOSAUR|Animal like T. rex|Barney, for one
+DIRECTOR|Movie boss|Hitchcock, for one
+DOORBELL|Visitor's ringer|Avon's sound
+DOUGHNUT|Round treat with a hole|Homer Simpson's snack
+DOWNTOWN|City center|Petula Clark hit
+ELECTRIC|Like many guitars|Ben Franklin's kite discovery
+ELEPHANT|Animal with a trunk|Republican symbol
+ELEVATOR|It goes up and down|Otis invention
+ENVELOPE|Letter holder|Oscar night need
+ESPRESSO*|Strong Italian coffee|Tiny cupful
+EXERCISE|Jogging, for one|Work out
+EXPLORER|Columbus, for one|Dora's job
+EYESIGHT|What glasses help|20/20, if perfect
+FESTIVAL|Music event over days|Cannes event
+FIRESIDE|Warm place in winter|FDR's chat place
+FLAMINGO|Pink bird on one leg|Florida lawn ornament
+FOOTBALL|Super Bowl game|Pigskin
+FOUNTAIN|Coin-tossing place|Trevi in Rome
+GARDENER|Person who grows roses|Mary, quite contrary, for one
+GASOLINE|Car's drink|Pump output
+GOLDFISH|Pet in a bowl|Snack that smiles back
+GRAPHITE*|Pencil lead|Soft form of carbon
+HANDBALL|Game played against a wall|Soccer foul
+HEDGEHOG|Small prickly animal|Sonic, for one
+HEIRLOOM*|Grandma's ring, perhaps|Kind of tomato
+HOSPITAL|Place for sick people|General soap setting
+IDENTITY*|Who you are|Bourne's loss
+INDUSTRY*|Making things in factories|Hollywood, to insiders
+INNOCENT|Not guilty|Until proven guilty, one is this
+KANGAROO|Animal with a pouch|Bush jumper
+KEYBOARD|You type on it|Piano's 88
+LADYBIRD*|LBJ's wife|Beetle, in Britain
+LEMONADE|Kids' summer stand drink|What to make of life's lemons
+MAGAZINE|Time or People|Bullet holder
+MARATHON|26-mile race|Boston event
+MARIGOLD*|Orange garden flower|Downton Abbey baby
+MEDICINE|Doctor's order|Spoonful of sugar helps it
+MERIDIAN*|Line on a globe|Greenwich line
+MIDNIGHT|Cinderella's time to leave|Paul Revere's time
+MOLASSES*|Dark, sticky syrup|Slow stuff in January
+MOSQUITO|Bug that bites|Malaria carrier
+MOUNTAIN|Everest, for one|What Mohammed went to
+MUSHROOM|Pizza topping|Mario's power-up
+NECKLACE|Pearls on a string|Tiffany box item
+NEGATIVE*|Less than zero|Old photo need
+NOTEBOOK|Student's paper holder|Nicholas Sparks tearjerker, with The
+OBSERVER*|Person who watches|Telescope user
+ORNAMENT|Christmas tree decoration|Tree hanger
+OVERCOAT|Winter wear|Gogol story, with The
+PAINTING|Mona Lisa, for one|Framed work
+PAVEMENT|Hard road surface|Sidewalk
+PENDULUM*|Grandfather clock's swinger|The pit's partner, to Poe
+PLATYPUS*|Animal with a duck's bill|Mammal that lays eggs
+PORRIDGE*|Three bears' food|Goldilocks's breakfast
+PRINCESS|Cinderella, later|Leia's title
+RAINDROP|Bit of wet weather|One falls on B.J. Thomas's head
+REINDEER|Rudolph, for one|Sleigh puller
+REPUBLIC*|Plato's work, with The|What the flag stands for
+RESIDENT*|Person who lives there|Hospital trainee
+ROSEMARY*|Herb for lamb|Baby's mother, in a horror film
+SANDWICH|Bread and meat lunch|Earl's invention
+SCISSORS|Paper cutter|Rock's victim
+SCORPION|Desert stinger|Mortal Kombat fighter
+SEAHORSE|Tiny fish that swims upright|Fish whose dad gives birth
+SENTENCE|It ends with a period|Judge's words
+SHOELACE|Sneaker string|It may need a double knot
+SKELETON|All your bones|Head-first Olympic sled
+SNOWBALL|Winter fight need|Orwell's pig
+SOLUTION*|Answer|Salt water, for one
+SOMEBODY|Person not named|Queen wanted one to love
+SOUVENIR*|Thing to remember a trip|T-shirt from Paris, perhaps
+SPECTRUM*|Rainbow's range of colors|Prism's product
+STAIRWAY|Steps in a house|Led Zeppelin's way to heaven
+STARFISH|Five-armed sea animal|SpongeBob's pal Patrick, for one
+STRAIGHT|Not curved|It beats three of a kind
+SUITCASE|Traveler's need|Carousel item at the airport
+SUNLIGHT|Plant's need|Vampire's danger
+SUNSHINE|Bright weather|Florida's nickname
+SWIMMING|Pool sport|Michael Phelps's sport
+TEASPOON|Small measure for a cook|Third of a larger one
+TELEGRAM*|Old message by wire|Singing delivery
+THOUSAND|Ten hundreds|Grand
+TOMORROW|Day after today|Annie's song
+TREASURE|Pirate's buried chest|Stevenson's Island
+TREETOPS|Rock-a-bye baby's place|Where giraffes graze
+TRIANGLE|Shape with three sides|Bermuda mystery
+TROPICAL|Hot and full of palm trees|Kind of storm
+UMBRELLA|Rainy day need|Mary Poppins's transport
+UNIVERSE|All of space|Miss with a sash
+VACATION|Time off from work|Griswold family film
+VINEYARD*|Place where grapes grow|Martha's Massachusetts place
+VOLCANIC*|Like lava|How Hawaii was made
+WILDLIFE|Animals in nature|Safari sight
+WINDMILL|Dutch landmark|Don Quixote's giant
+WOODWIND*|Flute or clarinet|Orchestra section
+WORKSHOP|Santa's elves' place|Class for writers
+YEARBOOK|Student photo collection|Place to sign for classmates
+YOURSELF|You alone|Do-it follower
+
+# 9 letters
+ACCORDION*|Squeezed instrument|Lawrence Welk show sound
+ADVENTURE|Exciting trip|Huck Finn's story
+AFTERNOON|Time from lunch to dinner|Matinee time
+ALGEBRAIC*|Like x + y = z|Kind of equation
+ALLIGATOR|Florida swamp animal|One you see later
+APARTMENT|Home in a tall building|Jack Lemmon film, with The
+ARCHITECT*|Person who plans houses|Frank Lloyd Wright, for one
+ARTICHOKE*|Green vegetable with a heart|Food eaten leaf by leaf
+ASTRONAUT|Space traveler|Sally Ride, for one
+AVALANCHE*|Skier's danger|Colorado hockey player
+BEEKEEPER|Honey farmer|One who works with a smoker
+BLUEBERRY|Pancake or muffin fruit|Violet's fate in Wonka's factory
+BREAKFAST|Eggs and toast time|Tiffany's meal
+BUTTERFLY|Caterpillar, later|Swimmer's stroke
+CARTWHEEL|Sideways gymnastics move|Wagon part
+CELEBRITY|Famous person|Paparazzi's target
+CENTIPEDE*|Bug with many legs|Arcade game with a crawler
+CHAMELEON*|It changes its color|Karma, to Culture Club
+CHOCOLATE|Hershey's product|Gift in a heart-shaped box
+CHRISTMAS|Santa's holiday|December 25
+CLASSROOM|Teacher's place|Blackboard's place
+CLOCKWORK*|Gears and springs|Orange in a Burgess title
+COASTLINE|Edge of the land|Map of the shore
+CROCODILE|Captain Hook's foe|Dundee's nickname
+CROSSWORD|What you are solving|Will Shortz's puzzle
+DANDELION|Yellow lawn weed|Bradbury's wine
+DETECTIVE|Sherlock Holmes, for one|One looking for clues
+DRAGONFLY|Thin insect near ponds|Mosquito hunter with four wings
+ELSEWHERE*|In another place|St. of 1980s TV
+EMERGENCY|Time to call 911|Kind of brake or exit
+EVERGREEN|Pine or fir|Washington state's nickname
+EVERYBODY|All people|Raymond's lovers
+EXECUTIVE*|Top company person|President's branch
+FIREPLACE|Where logs burn in a house|Stocking's hanging spot
+FLAGSTONE*|Garden path piece|Patio paver
+FURNITURE|Tables and chairs|Ikea stock
+GEOGRAPHY|Study of maps|Trivial Pursuit's blue category
+GLADIATOR*|Roman fighter|Russell Crowe role
+GYMNASIUM*|School basketball place|Full name for a workout place
+HANDSHAKE|Way to say hello|Deal sealer
+HAPPINESS|Joy|A warm puppy, to Charles Schulz
+HARMONICA|Bob Dylan's mouth instrument|Mouth organ
+HURRICANE|Big ocean storm|Katrina, for one
+IMPORTANT|That matters a lot|Like a VIP
+INVISIBLE|That cannot be seen|Like Wonder Woman's plane
+JELLYFISH|Stinging sea animal|Peanut butter's partner, at sea
+LANDSCAPE*|Painting of the country|Sideways page setting
+LIMOUSINE*|Long, fancy car|Prom night ride
+MAGNESIUM*|Metal that burns bright white|Mg
+MARMALADE*|Orange toast spread|Paddington's sandwich
+METEORITE*|Rock that falls from space|Tunguska visitor
+MICROWAVE|It heats food fast|Popcorn maker
+MILKSHAKE|Cold drink with ice cream|It brings the boys to the yard
+MOONLIGHT|Night glow|Beethoven sonata
+MOUSETRAP|Cheese holder with a spring|Agatha Christie play, with The
+MYTHOLOGY*|Stories about Zeus|Joseph Campbell's subject
+NEWSPAPER|Daily reading|Fish and chips wrapper, once
+NOSTALGIA*|Love of the good old days|Reunion feeling
+ORCHESTRA|Large group of musicians|Seats near the stage
+OURSELVES|You and me|We, reflexively
+PARACHUTE|Sky diver's need|D.B. Cooper's exit gear
+PASSENGER|Person on a train|One who rides but doesn't drive
+PINEAPPLE|Spiky Hawaiian fruit|SpongeBob's home
+PORCUPINE*|Animal with sharp quills|Prickly North American
+PROFESSOR|College teacher|Gilligan's inventor
+RASPBERRY|Small red fruit|Rude tongue noise
+RECORDING|Studio's product|Voice mail message
+RECTANGLE|Door's shape|Square, technically
+SAILBOATS|Regatta entries|Craft that need wind
+SAXOPHONE|Jazz horn|Bill Clinton's instrument
+SCARECROW|Straw man in a field|Oz man who wanted a brain
+SCIENTIST|Marie Curie, for one|Person in a lab coat
+SCULPTURE*|Statue|Rodin's art
+SEASHELLS|Beach collection|She sells them, in a tongue twister
+SEVENTEEN|Age before voting|Sweet sixteen, a year later
+SIGNATURE|Your name in writing|John Hancock
+SKYROCKET*|Fourth of July sight|Go up fast, like prices
+SNOWFLAKE|Tiny winter crystal|One of a kind from the sky
+SPAGHETTI|Long, thin pasta|Kind of Eastwood western
+STARLIGHT|Night sky glow|Broadway's Express
+STOPWATCH|Runner's timer|60 Minutes symbol
+SUBMARINE|Ship that goes under water|Long sandwich
+SUNFLOWER|Tall yellow bloom|Van Gogh subject
+SUPERSTAR|Very famous person|Jesus Christ, on Broadway
+TANGERINE|Small, easy-peel orange|Led Zeppelin fruit
+TELESCOPE|Star watcher's need|Galileo's tool
+TIGHTROPE|Circus walker's path|High-wire act's place
+TOOTHPICK|Olive holder|After-dinner stick
+TRADEMARK*|Company's special sign|Nike's swoosh, for one
+UNIVERSAL*|True for everyone|Orlando studio
+VEGETABLE|Carrot or pea|Twenty Questions category
+VOLUNTEER|Unpaid helper|Tennessee athlete
+WATERFALL|Niagara, for one|TLC says not to chase it
+WONDERFUL|Great|It's a ___ Life
+XYLOPHONE|Instrument you hit with sticks|X in alphabet books
+YESTERDAY|Day before today|Beatles song

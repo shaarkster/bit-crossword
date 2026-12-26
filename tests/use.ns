@@ -1,0 +1,375 @@
+// The application used as a person does: puzzles made at every size and level,
+// tapped, written in, typed in, checked, solved, closed and opened again.
+HostInclude("drive.ns");
+HostInclude("penhelpers.ns");
+bcFails := 0;
+is := func(what, ok) begin if not ok then bcFails := bcFails + 1; call bcCheckThat with (what, ok); end;
+done := func() begin Print("use: done, " & bcFails & " failed"); HostQuit(); end;
+// what must hold of any puzzle: every word is one of the list's, none twice
+sound := func()
+  begin
+    local a := call bcApp with (), seen := [], ok := true;
+    foreach j, w in a.lay.words do
+      begin
+        local s := "";
+        foreach c in w.cells do s := s & SubStr(a.game.sol, c, 1);
+        foreach o in seen do if StrEqual(o, s) then ok := nil;
+        AddArraySlot(seen, s);
+        if StrLen(a:ClueOf(j)) < 2 then ok := nil;
+      end;
+    ok;
+  end;
+// a tap on a key of the keyboard
+key := func(ch)
+  begin
+    local v := (call bcApp with ()).keysView, kh := ((v:LocalBox()).bottom - 18) div 3;
+    foreach r, s in v.kRows do
+      begin
+        local k := StrPos(s, ch, 0);
+        if k then call bcTap with (v, (v:EdgeOf(r, k) + v:EdgeOf(r, k + 1)) div 2, 17 + r * kh + kh div 2);
+      end;
+  end;
+notes := func() MapCursor(GetUnionSoup("Notes"):Query({}), func(e) e);
+letterAt := func(i) SubStr((call bcApp with ()).game.fill, i, 1);
+
+// a button of the status bar tapped, by its name
+bar := func(name)
+  begin
+    local a := call bcApp with ();
+    foreach v in a.statusBar:ChildViewFrames() do
+      if (if name = 'keyboard and a.wide < 300 then v.viewBounds.left = 115 else if name = 'keyboard then v.text and StrEqual(v.text, "Keyboard") else v.text and StrEqual(v.text, name)) then
+        begin local g := v:GlobalBox(); call tapAt with ((g.left + g.right) div 2, (g.top + g.bottom) div 2); end;
+  end;
+sizes := func(k, andThen)
+  if k > 15 then call andThen with ()
+  else call bcMake with (k, 1 + k mod 3, func(t)
+    begin
+      local a := call bcApp with ();
+      Print("made " & k & "x" & k & " in " & t & " ticks");
+      call is with ("a sound puzzle of " & k, a.n = k and call sound with ());
+      call is with ("the grid of " & k & " on the screen", a.gridBox.left >= 0 and a.gridBox.right <= a.wide and a.gridBox.bottom <= a.high - 22 and a.cell >= 15);
+      RefreshViews();
+      ScreenSnapshot("size" & k & ".pgm");
+      call sizes with (k + 1, andThen);
+    end);
+
+// every letter put in
+fillIn := func()
+  begin
+    local a := call bcApp with ();
+    for i := 0 to a.n * a.n - 1 do
+      if Ord(a.game.sol[i]) <> 46 then
+        begin
+          a:Choose(if a.lay.across[i] then a.lay.across[i] else a.lay.down[i], i);
+          a:Put(Ord(a.game.sol[i]));
+        end;
+  end;
+// the puzzle kept of a size (made by sizes) gone on with
+play := func(size)
+  begin
+    local a := call bcApp with ();
+    a:Play(a:Saved(size, 1 + size mod 3));
+  end;
+
+solve := func()
+  begin
+    local a := call bcApp with (), w := a.lay.words[0].cells;
+    // by the keyboard
+    if a.settings.keys then a:ToggleKeys();
+    call bar with ('keyboard);
+    call is with ("the Keyboard button brings it up", a.settings.keys and Visible(a.keysView));
+    call bcSquare with (w[0]);
+    if a.lay.words[a.word].down then call bcSquare with (w[0]);
+    call is with ("a tap chooses the word", a.word = 0 and a.cur = w[0]);
+    call key with (SubStr(a.game.sol, w[0], 1));
+    call is with ("a key fills the square and goes on", StrEqual(call letterAt with (w[0]), SubStr(a.game.sol, w[0], 1)) and a.cur = w[1]);
+    call key with ("<");
+    call is with ("the rub-out goes back", a.cur = w[0] or a.cur = w[1]);
+    call key with (">");
+    call is with ("the arrow is the next word", a.word = 1);
+    RefreshViews();
+    ScreenSnapshot("typed.pgm");
+    // put away by its own X
+    local v := a.keysView;
+    call bcTap with (v, (v:LocalBox()).right - 10, 9);
+    call is with ("the X puts the keyboard away", not a.settings.keys and not Visible(a.keysView));
+    // a word chosen begins at its first empty square; in it, a tap is for the square itself
+    local far := w[Length(w) - 1], other := nil;
+    foreach k, v in a.lay.words do if not other and k > 0 and not v.down then other := k;
+    a:Choose(0, w[0]);
+    a:Letter(Ord(a.game.sol[w[0]]));
+    a:Choose(other, a.lay.words[other].cells[0]);
+    call bcSquare with (far);
+    call is with ("a word tapped begins at its first empty square", a.word = 0 and a.cur = w[1]);
+    call bcSquare with (far);
+    call is with ("the square tapped next is chosen itself", a.word = 0 and a.cur = far);
+    call bcSquare with (w[0]);
+    call is with ("a full one too", a.word = 0 and a.cur = w[0]);
+    call bcSquare with (w[0]);
+    call is with ("and again, the word across it", a.lay.words[a.word].down = not not a.lay.down[w[0]]);
+    a:Choose(other, a.lay.words[other].cells[0]);
+    a.gridView:Tap2(far);
+    call is with ("but writing goes where it is written", a.cur = far);
+    // a wrong letter, checked
+    a:Choose(0, w[0]);
+    a:Letter(if Ord(a.game.sol[w[0]]) = 81 then 90 else 81);
+    a:Check('word);
+    call is with ("a wrong letter is marked", Ord(a.game.mark[w[0]]) = 120);
+    a:Choose(0, w[0]);
+    a:Reveal('letter);
+    call is with ("shown, it is right", Ord(a.game.mark[w[0]]) = 114 and a.game.fill[w[0]] = a.game.sol[w[0]]);
+    a:Letter(81);
+    call is with ("and stays", a.game.fill[w[0]] = a.game.sol[w[0]]);
+    RefreshViews();
+    ScreenSnapshot("checked.pgm");
+    // the clues
+    call bar with ("Clues");
+    call is with ("Clues shows the list", a.shown = 'list);
+    RefreshViews();
+    ScreenSnapshot("clues.pgm");
+    call bcTap with (a.listView, 100, 3 + 15 * 2 + 5);
+    call is with ("a clue tapped is gone to", a.shown = 'grid);
+    call is with ("at an empty square", Ord(a.game.fill[a.cur]) = 32);
+    // hardware keys
+    a:Choose(0, w[0]);
+    a.gridView:viewKeyDownScript(Chr(29), 0);
+    call is with ("the right arrow key", a.cur = w[1]);
+    a.gridView:viewKeyDownScript($e, 0);
+    call is with ("a typed letter is a capital", StrEqual(call letterAt with (w[1]), "E"));
+    // closed and opened: as it was
+    local was := Clone(a.game.fill), size := a.n;
+    a:Close();
+    a:Open();
+    call is with ("kept over a close", a.game and a.n = size and StrEqual(a.game.fill, was));
+    // solved
+    call fillIn with ();
+    call is with ("solved", a.game.solved);
+    call is with ("and says so in the list", StrEqual(a:Progress(a.game), "Solved"));
+    RefreshViews();
+    ScreenSnapshot("solved.pgm");
+    // the slip, and the statistics: 15x15 Easy, one letter revealed
+    local st := a:Stats();
+    call is with ("congratulated", Visible(a.slipView) and StrEqual(a.slip.head, "Congratulations!"));
+    call is with ("counted", st.won[33] = 1 and a:Won(nil) = 1 and a:Won(1) = 1 and a:Won(2) = 0 and st.run = 1);
+    call is with ("a revealed letter is no best time", not st.best[33] and a.game.helped = 1);
+    call bcTap with (a.slipView, 100, 158);
+    call is with ("Look at It puts the slip away", not Visible(a.slipView) and a.shown = 'grid);
+    call is with ("no pause button once solved", not Visible(a.pauser));
+    // (the first square as if given at the start)
+    local given := a.lay.words[0].cells[0];
+    a.game.mark[given] := $q;
+    a:Clear();
+    call is with ("cleared, it begins afresh", a.game.time = 0 and not a.game.solved and Visible(a.pauser) and a.atTouch = 0);
+    call is with ("but for a starting letter", a.game.fill[given] = a.game.sol[given] and Ord(a.game.fill[given + 1]) = 32);
+    call fillIn with ();
+    call is with ("and solved again it is not counted again", a.game.solved and a:Won(nil) = 1 and not st.best[33]);
+    call play with (12);
+    a.game.time := 7200;
+    call fillIn with ();
+    call is with ("the best time", st.best[24] and st.best[24] >= 7200 and st.best[24] < 9000 and st.time >= st.best[24] and st.run = 2);
+    // gone on with, left at once, and paused by itself: the time it had stays
+    call play with (11);
+    a.game.time := 5000;
+    a:ShowPart('page);
+    call play with (11);
+    local had := a.game.time;                    // (a tick or two may have passed)
+    a.touched := Ticks() - 19000;
+    a:Tend();
+    call is with ("the time it had kept", a.shown = 'paused and a.game.time = had and had >= 5000 and had < 5060);
+    a.game.time := 0;
+    a:ShowPart('grid);
+    // the clock: a gap (switched off), another application in front, nothing touched
+    a.tock := Ticks() - 1000000;
+    a:Tick(true);
+    call is with ("a gap is not counted", a.game.time < 700);
+    local t := a.game.time, pad := GetRoot().paperroll;
+    a.tock := Ticks() - 300;
+    a:Tick(nil);
+    call is with ("three seconds are", a.game.time >= t + 300 and a.game.time < t + 400);
+    pad:Open();
+    pad:MoveBehind(nil);
+    t := a.game.time;
+    a.tock := Ticks() - 300;
+    a:Tick(nil);
+    call is with ("nor when another application is in front", a.game.time = t);
+    pad:Close();
+    a.touched := Ticks() - 19000;
+    a.game.time := t + 18000;
+    a.atTouch := t;
+    a:Tend();
+    call is with ("paused by itself, and that not counted", a.shown = 'paused and a.game.time = t and not Visible(a.gridView) and not Visible(a.pauser));
+    call bcTap with (a.pausedView, a.pausedView:Edge() + 30, a.pausedView:Foot() + 12);
+    call is with ("Continue goes on", a.shown = 'grid and Visible(a.pauser));
+    call bcTap with (a.pauser, 10, 8);
+    call is with ("the pause button", a.shown = 'paused);
+    // two right and one wrong
+    local own := a:Which('puzzle);
+    for k := 0 to 2 do begin a.game.fill[own[k]] := if k < 2 then a.game.sol[own[k]] else $q; a.game.mark[own[k]] := Chr(32); end;
+    foreach i in own do if i > own[2] then a.game.fill[i] := Chr(32);
+    local c := a.pausedView:Count(), p := a.pausedView;
+    call is with ("right and wrong", c.full = 3 and c.good = 2 and c.own + c.given = Length(own));
+    call is with ("percentages", p:Percent(2, 3) = 66 and p:Percent(0, 0) = 0 and p:Percent(1, 999) = 1 and p:Percent(998, 999) = 99 and p:Percent(5, 5) = 100);
+    p:Dirty();
+    RefreshViews();
+    ScreenSnapshot("paused.pgm");
+    a.tock := Ticks() - 300;
+    a:Tick(nil);
+    call is with ("the clock stands", a.game.time < t + 200);
+    a:ShowPart('grid);
+    a:Choose(1, a.lay.words[1].cells[0]);
+    a:Letter(Ord(a.game.sol[a.cur]));
+    a:Reveal('puzzle);
+    call is with ("consoled", Visible(a.slipView) and StrEqual(a.slip.head, "Nice try!"));
+    call is with ("counted as revealed", st.lost = 1 and st.run = 0 and st.longest = 2 and a:Won(nil) = 2 and StrEqual(a:Progress(a.game), "Revealed"));
+    // most of it word by word is no different
+    call play with (10);
+    foreach w, v in a.lay.words do if not a.game.solved then begin a:Choose(w, v.cells[0]); a:Reveal('word); end;
+    call is with ("revealed word by word", a.game.solved = 'shown and st.lost = 2);
+    // one without the slots for time and help
+    call play with (8);
+    foreach slot in ['time, 'helped, 'counted] do RemoveSlot(a.game, slot);
+    call fillIn with ();
+    call is with ("one without a time", a.game.solved = true and st.won[14] = 1 and not st.best[14]);
+    call is with ("times", StrEqual(a:Clock(0), "0:00") and StrEqual(a:Clock(272 * 60), "4:32") and StrEqual(a:Clock(3872 * 60), "1:04:32"));
+    call bcTap with (a.slipView, 30, 158);
+    call is with ("My Stats shows them", a.shown = 'stats and Visible(a.statsView) and not Visible(a.slipView));
+    call is with ("it scrolls when it must", a.statsView.tall = 253 and Visible(a.statsView.scroller) = (a.high - 66 < 253));
+    RefreshViews();
+    ScreenSnapshot("stats.pgm");
+    call bar with ("New");
+    call is with ("New goes to the page", a.shown = 'page);
+    call bcTap with (a.pageView, Min(a.wide, 320) - 30, a.pageView.kNews + 8);
+    call is with ("the page's own button", a.shown = 'stats);
+    // the i button's
+    a:About();
+    call is with ("About", Visible(a.slipView) and a.slip.about);
+    call bcTap with (a.slipView, 195, 158);
+    call is with ("put away", not Visible(a.slipView));
+    a:Info();
+    // one page: every row under the one before it, on the page's width, and none lost
+    local v := a.infoView, y := 0, ok := true, heads := 0;
+    foreach r in v.rows do
+      begin
+        if r[3] < y or r[5] <= r[3] or r[4] > a.wide - 30 or StrPos(r[0], "|", 0) then ok := nil;
+        if r[1] = a.bold14 then heads := heads + 1;
+        if r[4] > 100 then y := r[5];
+      end;
+    call is with ("Game Information is laid out", ok and heads = a.kPages and v.tall > v:Room() and y <= v.tall);
+    call is with ("at its top", v.off = 0 and v.scroller:GetArrow('up) = 'normal and v.scroller:GetArrow('down) = 'more);
+    RefreshViews();
+    ScreenSnapshot("info0.pgm");
+    local b := v.scroller:LocalBox();
+    v.Dirty := func() if self = v then v.redrawn := true;    // (the page itself, not its arrows alone)
+    v.redrawn := nil;
+    call bcTap with (v.scroller, b.right div 2, b.bottom - 6);
+    call is with ("its arrow scrolls four lines", v.off = 4 * v.kLine);
+    call is with ("and the page is drawn again", v.redrawn);
+    RemoveSlot(v, 'Dirty);
+    call bcTap with (v.scroller, b.right div 2, 6);
+    call is with ("and back", v.off = 0);
+    a:Scroll(1);
+    call is with ("the Newton's a screen", v.off = v:Room() - 2 * v.kLine);
+    for k := 1 to 20 do a:Scroll(1);
+    call is with ("to the end", v.off = v.tall - v:Room() and v.scroller:GetArrow('down) = 'normal);
+    RefreshViews();
+    ScreenSnapshot("info1.pgm");
+    call bcTap with (v, v:Edge() + 30, v:Foot() + 12);
+    call is with ("Done goes back", a.shown = 'page and not v.rows);
+    a:Close();
+    a:Open();
+    call is with ("the statistics kept over a close", a:Won(nil) = 3 and a:Stats().lost = 2);
+    // the puzzle put in the Notepad, by the Action button's list
+    a:Load(a:Saved(9, 1 + 9 mod 3));
+    a:Arrange();
+    a:Place();
+    a:ShowPart('grid);
+    local b := a.statusBar.actionButton, x := b:GlobalBox();
+    local s := a.statusBar:ChildViewFrames(), ok := Visible(b);
+    foreach v in s do foreach w in s do
+      begin
+        local p := v:GlobalBox(), q := w:GlobalBox();
+        if v <> w and v.viewFlags and w.viewFlags and p.right > p.left and q.right > q.left and p.left <= q.left and p.right > q.left then ok := nil;
+        if v.text = w.text and v.text and StrFontWidth(v.text, a.bold9) > p.right - p.left - 2 then ok := nil;
+      end;
+    call is with ("the envelope and every other button of the bar has its place", ok);
+    call is with ("no longer in the Check list", Length(a.kChecks) = 10 and StrEqual(a.kChecks[9], "New puzzle"));
+    foreach what in ['page, 'stats, 'info, 'paused] do
+      begin
+        a:ShowPart(what);
+        call is with ("nothing to save while it shows " & what, not Visible(b));
+      end;
+    call is with ("nor from a list still up when it paused", call func() begin local k := Length(call notes with ()); a:ShowPart('paused); a:ToNotepad(); Length(call notes with ()) = k; end with ());
+    a:ShowPart('list);
+    call is with ("there with the clues", Visible(b));
+    a:ShowPart('grid);
+    call is with ("and with the grid", Visible(b));
+    local before := Length(call notes with ()), fill := Clone(a.game.fill);
+    call tapAt with ((x.left + x.right) div 2, (x.top + x.bottom) div 2);
+    call is with ("its list has the one thing", b.actionList and Length(b.actionList) = 1 and StrEqual(b.actionList[0].title, "Save to Notepad"));
+    RefreshViews();
+    ScreenSnapshot("action.pgm");
+    local p := b.popupForm:GlobalBox();
+    Sleep(20);                                   // (a tap at the instant it opens is not taken)
+    call tapAt with ((p.left + p.right) div 2, (p.top + p.bottom) div 2);
+    ScreenSnapshot("noted.pgm");
+    local all := call notes with (), note := all[Length(all) - 1];
+    call is with ("a note more", Length(all) = before + 1);
+    call is with ("called after the puzzle", StrEqual(note.title, "Bit Crossword: 9x9 Easy"));
+    call is with ("a picture, and under it the clues", note.data[0].viewStationery = 'pict and note.data[0].icon
+      and note.data[1].viewBounds.top > note.data[0].viewBounds.bottom and note.height > note.data[1].viewBounds.bottom);
+    local lines := 1, s := note.data[1].text;
+    for i := 0 to StrLen(s) - 1 do if Ord(s[i]) = 13 or Ord(s[i]) = 10 then lines := lines + 1;
+    call is with ("every clue, two headings and a space", lines = Length(a.lay.words) + 3);
+    call is with ("and the puzzle as it was", StrEqual(a.game.fill, fill) and a.shown = 'grid);
+    // closed with a size chosen that has no puzzle, and opened
+    EntryRemoveFromSoup(a:Saved(6, 1));
+    a.settings.size := 6;
+    a.settings.level := 1;
+    a:Close();
+    a:Open();
+    call is with ("opened with no puzzle", not a.game and a.shown = 'page);
+    // one begun: gone on with, or another made once that is confirmed
+    local p := a.pageView, old := a:Saved(9, 1), b := p:BoxOfSize(9);
+    call bcTap with (p, b.left + 8, b.top + 8);
+    call bcTap with (p, 60, p.kLevelsTop + 8);
+    call bcTap with (p, 60, p.kDelete + 8);
+    call is with ("beside Delete nothing happens", a.shown = 'page and p:Any());
+    call is with ("a level tapped is only chosen", a.shown = 'page and not a.gen and a.settings.size = 9 and a.settings.level = 1);
+    call bcTap with (p, 130, p.kNews + 8);
+    call is with ("Continue goes on with it", a.shown = 'grid and StrEqual(a.game.sol, old.sol));
+    a:ShowPart('page);
+    call bcTap with (p, 40, p.kNews + 8);
+    call is with ("Start asks before it replaces one", a.shown = 'page and not a.gen);
+    a:StartNew();
+    call is with ("and then makes another", a.gen);
+    a.gen := nil;
+    p:Dirty(); RefreshViews(); ScreenSnapshot("begun.pgm");
+    a:Play(old);
+    call is with ("the one begun still there until it is made", a.shown = 'grid and StrEqual(a.game.sol, a:Saved(9, 1).sol));
+    // all deleted
+    a:DeleteAll();
+    call is with ("every puzzle deleted", not a.pageView:Any() and not a.game and a.shown = 'page);
+    call is with ("the statistics not", a:Won(nil) = 3);
+    call is with ("the settings kept", a.soup:Query({validTest: func(e) e.kind = 'settings}):Entry());
+    RefreshViews();
+    ScreenSnapshot("none.pgm");
+    // (not by taps: the slips told of above are in front)
+    a.settings.size := 5;
+    a.pageView:Make(1);
+    call waitFor with ("one more", func() a.shown = 'grid, func()
+      begin
+        call is with ("and a new one made", a.n = 5 and call sound with ());
+        call done with ();
+      end, 20);
+  end;
+
+call bcOpen with (func()
+  begin
+    RefreshViews();
+    ScreenSnapshot("page.pgm");
+    local p := (call bcApp with ()).pageView, b := p:BoxOfSize(15);
+    call is with ("Delete is away from the other buttons", p.kDelete >= p.kNews + 18 + 8 and p.kDelete + 18 + 8 <= (p:LocalBox()).bottom);
+    call is with ("the whole page is on the screen", p.kDelete + 18 <= (p:LocalBox()).bottom and p.kNews + 33 <= (p:LocalBox()).bottom);
+    call is with ("the sizes fit their buttons", StrFontWidth("15x15", p:SizeFont(true)) < b.right - b.left);
+    call sizes with (4, solve);
+  end);

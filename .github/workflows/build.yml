@@ -1,0 +1,40 @@
+# Every push: the tests, and the package built.  A tag vN, N the VERSION in build.py: it becomes the release vN.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the package's version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "$GITHUB_REF_NAME" = "v$(python3 -c 'import build; print(build.VERSION)')"
+      - run: python3 run_tests.py
+      - run: python3 build.py
+      - run: sha256sum build/BitCrossword.pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BitCrossword
+          path: build/BitCrossword.pkg
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BitCrossword
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Bit Crossword ${GITHUB_REF_NAME#v}" --generate-notes BitCrossword.pkg
+        env:
+          GH_TOKEN: ${{ github.token }}
