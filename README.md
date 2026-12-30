@@ -14,8 +14,8 @@ shake or are stiff.
 
 ## Status
 
-It has been tried in the Einstein emulator and in newton-re, both running
-NewtonOS 2.1. It has **not yet been tried on a real Newton**, nor on NewtonOS 2.0.
+It has been tested on a real Apple MessagePad 2100, and in the Einstein emulator
+and newton-re, all running NewtonOS 2.1. It has **not yet been tried on NewtonOS 2.0**.
 
 ## Build it
 

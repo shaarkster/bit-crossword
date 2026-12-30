@@ -92,7 +92,7 @@ This is `GenStart`, `GenLook`, `GenTry` and `GenEnd` in `app.ns`.
 
 It works a third of a second at a time, between the Newton's other work, so the bar moves and **Cancel** can be tapped.
 
-In Einstein on a PC a 15x15 took 1.1 seconds. The time on a real Newton is not known.
+In Einstein on a PC a 15x15 took 1.1 seconds. On a real MessagePad 2100 it took under 2 seconds.
 
 ## The program
 
@@ -234,4 +234,6 @@ All the pages, and a 15x15, were looked at in Einstein at 240x320, 320x240, 320x
 
 Easy Touch was tried by hand in Einstein at 320x240 and 480x640: turning it on, sliding between keys, tapping quickly, a scribble on the grid, Undo, the menus, and saving to the Notepad.
 
-**Not tested:** Easy Touch by anyone it is meant for, a real Newton, NewtonOS 2.0, a storage card, and a real keyboard on a Newton.
+It has also been tested successfully on a real MessagePad 2100.
+
+**Not tested:** Easy Touch by anyone it is meant for, NewtonOS 2.0, a storage card, and a real keyboard on a Newton.

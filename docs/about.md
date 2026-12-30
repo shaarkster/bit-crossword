@@ -35,7 +35,7 @@ in different puzzles.
 
 ## What it needs
 
-- NewtonOS 2.0 or later. It was tested on 2.1 only, and won't run on 1.x.
+- NewtonOS 2.0 or later. It was tested on 2.1 only (on a MessagePad 2100 and in emulators), and won't run on 1.x.
 - About 120 KB of free space for the application, and a little for your puzzles.
 
 ## Your privacy
